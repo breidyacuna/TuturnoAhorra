@@ -1,7 +1,65 @@
 {
-  "updatedAt": "2026-12-01T21:18:49.735Z",
+  "updatedAt": "2026-12-01T21:24:53.914Z",
   "members": {},
   "cooperatives": [
+    {
+      "id": "COOP-5600",
+      "title": "SAM DE 100$ mensual para recibir 1000$",
+      "frequency": "Quincenal (cada 15 días)",
+      "currency": "USD",
+      "quotaAmount": 100,
+      "amountUsd": 100,
+      "amountBs": 0,
+      "totalSlots": 11,
+      "startDate": "2027-01-15",
+      "slots": [
+        {
+          "slotNumber": 1,
+          "email": ""
+        },
+        {
+          "slotNumber": 2,
+          "email": ""
+        },
+        {
+          "slotNumber": 3,
+          "email": ""
+        },
+        {
+          "slotNumber": 4,
+          "email": ""
+        },
+        {
+          "slotNumber": 5,
+          "email": ""
+        },
+        {
+          "slotNumber": 6,
+          "email": ""
+        },
+        {
+          "slotNumber": 7,
+          "email": ""
+        },
+        {
+          "slotNumber": 8,
+          "email": ""
+        },
+        {
+          "slotNumber": 9,
+          "email": ""
+        },
+        {
+          "slotNumber": 10,
+          "email": ""
+        },
+        {
+          "slotNumber": 11,
+          "email": ""
+        }
+      ],
+      "createdAt": "1/12/2026"
+    },
     {
       "id": "COOP-8271",
       "title": "COOPERATIVA NUEVO AÑO",
