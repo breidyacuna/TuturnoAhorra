@@ -3,157 +3,137 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TuTurnoAhorra — Cooperativas y Sanes</title>
+  <title>TuTurnoAhorra — Cooperativas y Ahorro por Turnos</title>
   <style>
     :root {
-      --bg-a: #f4f0ff;
-      --bg-b: #ffeef6;
-      --bg-c: #eef9f5;
-      --card: rgba(255, 255, 255, 0.92);
-      --card-solid: #ffffff;
-      --soft-pink: #fce7f1;
-      --soft-lilac: #efe9ff;
-      --soft-mint: #e6f7f0;
-      --text: #241b29;
-      --muted: #6f6078;
-      --primary: #7c3aed;
-      --primary-dark: #5b21b6;
-      --rose: #db2777;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #d97706;
+      --bg: #f4f7f6;
+      --card: rgba(255, 255, 255, 0.94);
+      --text: #132a2e;
+      --muted: #52686c;
+      --border: #d7e3e0;
       --ok: #15803d;
       --warn: #b45309;
-      --border: #e5daf5;
-      --radius: 22px;
-      --shadow: 0 18px 42px rgba(91, 33, 182, 0.12);
+      --danger: #b91c1c;
+      --radius: 16px;
+      --shadow: 0 12px 30px rgba(15, 42, 46, 0.08);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       color: var(--text);
+      background: var(--bg);
       min-height: 100vh;
-      line-height: 1.55;
-      overflow-x: hidden;
       position: relative;
+      overflow-x: hidden;
     }
 
     .gif-bg {
       position: fixed;
       inset: 0;
       z-index: -2;
-      background-image: url("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2U5Z2x0aW80eG56eG56eG56eG56eG56eG56eG56eG56eG56/26uf2JHNV0Tq3gK6A/giphy.gif");
       background-size: cover;
       background-position: center;
-      background-repeat: no-repeat;
+      opacity: 0.16;
+      filter: saturate(1.1);
       pointer-events: none;
     }
 
-    .gif-veil {
+    .gif-overlay {
       position: fixed;
       inset: 0;
       z-index: -1;
-      background: linear-gradient(
-        135deg,
-        rgba(244, 240, 255, 0.85),
-        rgba(255, 238, 246, 0.85) 52%,
-        rgba(238, 249, 245, 0.85)
-      );
+      background: linear-gradient(180deg, rgba(244, 247, 246, 0.86) 0%, rgba(244, 247, 246, 0.95) 100%);
       pointer-events: none;
     }
 
-    .hidden {
-      display: none !important;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: rgba(255, 255, 255, 0.90);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      padding: 13px 20px;
-    }
-
-    .header-inner {
-      max-width: 1100px;
+    .container {
+      max-width: 980px;
       margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    header.topbar {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
     }
 
-    .secret-brand {
-      display: inline-flex;
+    .brand {
+      display: flex;
       align-items: center;
       gap: 12px;
       cursor: pointer;
       user-select: none;
-      padding: 6px 14px 6px 8px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, var(--soft-lilac), var(--soft-pink));
-      border: 1px solid var(--border);
     }
 
-    .brand-badge-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--primary), var(--rose));
-      color: #ffffff;
+    .brand-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      display: grid;
+      place-items: center;
       font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.25);
+      font-size: 1.05rem;
+      letter-spacing: 0.5px;
     }
 
-    .brand-name {
-      font-weight: 800;
-      font-size: 1.08rem;
+    .brand h1 {
+      margin: 0;
+      font-size: 1.35rem;
       color: var(--primary-dark);
-      display: block;
     }
 
-    .brand-tag {
-      font-size: 0.75rem;
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
       color: var(--muted);
-      display: block;
     }
 
-    main {
-      max-width: 1100px;
-      margin: 24px auto 64px;
-      padding: 0 18px;
+    .rate-pill {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: var(--primary-dark);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
     }
 
     .card {
       background: var(--card);
-      backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px;
+      padding: 22px;
       box-shadow: var(--shadow);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .card-title {
-      font-size: 1.28rem;
-      font-weight: 800;
-      margin-bottom: 6px;
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
     }
 
     .card-sub {
-      font-size: 0.92rem;
+      margin: 0 0 16px;
+      font-size: 0.9rem;
       color: var(--muted);
-      margin-bottom: 14px;
     }
 
     .grid-2 {
@@ -162,638 +142,538 @@
       gap: 14px;
     }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
-    }
-
-    .mv-box {
-      background: var(--card-solid);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-    }
-
-    .mv-box h3 {
-      font-size: 1rem;
-      color: var(--primary-dark);
-      margin-bottom: 6px;
-    }
-
-    .bcv-calc-box {
-      background: linear-gradient(135deg, var(--soft-mint), var(--soft-lilac));
-      border: 1px solid #cce7dd;
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 20px;
-    }
-
-    .bcv-result-display {
-      margin-top: 6px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.95);
-      border: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .bs-amount {
-      font-size: 1.55rem;
-      font-weight: 900;
-      color: var(--primary-dark);
-    }
-
     label {
       display: block;
       font-size: 0.85rem;
-      font-weight: 700;
+      font-weight: 600;
       margin-bottom: 5px;
+      color: var(--text);
     }
 
     input, select, textarea {
       width: 100%;
-      padding: 11px 13px;
-      border-radius: 13px;
+      padding: 10px 12px;
       border: 1px solid var(--border);
-      background: var(--card-solid);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fff;
       color: var(--text);
-      font-size: 0.94rem;
       margin-bottom: 12px;
+      font-family: inherit;
     }
 
     input:focus, select:focus, textarea:focus {
-      outline: 3px solid rgba(124, 58, 237, 0.16);
+      outline: 2px solid rgba(15, 118, 110, 0.25);
       border-color: var(--primary);
-    }
-
-    .terms-trigger-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: var(--soft-pink);
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
-    }
-
-    .terms-check-inline {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0;
-      cursor: pointer;
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-
-    .terms-check-inline input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      flex: 0 0 18px;
-      margin: 0;
-      accent-color: var(--primary);
-    }
-
-    .terms-modal-body {
-      background: #faf7ff;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      font-size: 0.9rem;
-      margin-bottom: 16px;
-      line-height: 1.6;
-    }
-
-    .terms-modal-body p {
-      margin-bottom: 10px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 11px 18px;
-      border-radius: 13px;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
       border: none;
       font-weight: 700;
       font-size: 0.92rem;
       cursor: pointer;
-      transition: transform 0.12s ease;
+      transition: transform 0.06s ease, opacity 0.15s ease;
     }
 
-    .btn:hover {
-      transform: translateY(-1px);
+    .btn:active { transform: scale(0.99); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #e6efed; color: var(--primary-dark); }
+    .btn-danger { background: #fee2e2; color: var(--danger); }
+    .btn-sm { padding: 7px 12px; font-size: 0.82rem; }
+
+    .calc-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 8px;
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--primary), var(--rose));
-      color: #ffffff;
-      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.24);
-    }
-
-    .btn-secondary {
-      background: #ffffff;
+    .calc-result {
+      font-size: 1.45rem;
+      font-weight: 800;
       color: var(--primary-dark);
-      border: 1px solid var(--border);
+      margin-top: 6px;
     }
 
-    .btn-sm {
-      padding: 7px 12px;
-      font-size: 0.83rem;
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
       border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
     }
 
     .badge {
       display: inline-block;
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 999px;
       font-size: 0.78rem;
-      font-weight: 800;
+      font-weight: 700;
     }
 
-    .badge-ok {
-      background: rgba(21, 128, 61, 0.14);
-      color: var(--ok);
-    }
-
-    .badge-warn {
-      background: rgba(180, 83, 9, 0.14);
-      color: var(--warn);
-    }
-
-    .badge-base {
-      background: var(--soft-lilac);
-      color: var(--primary-dark);
-    }
+    .badge-ok { background: #dcfce7; color: var(--ok); }
+    .badge-warn { background: #fef3c7; color: var(--warn); }
+    .badge-base { background: #e0f2fe; color: #0369a1; }
 
     .item-card {
-      background: var(--card-solid);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 15px;
+      border-radius: 12px;
+      padding: 14px;
+      background: #fff;
       margin-bottom: 10px;
     }
+
+    .terms-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .terms-check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 0;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .terms-check-label input[type="checkbox"] {
+      width: auto;
+      margin-bottom: 0;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 10000;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: var(--radius);
+      max-width: 560px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+    }
+
+    .hidden { display: none !important; }
 
     .toast {
       position: fixed;
       bottom: 20px;
       right: 20px;
-      background: #241b29;
-      color: #ffffff;
-      padding: 13px 18px;
-      border-radius: 14px;
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 600;
       font-size: 0.9rem;
+      box-shadow: var(--shadow);
       z-index: 9999;
-      max-width: 360px;
-      box-shadow: 0 12px 28px rgba(36, 27, 41, 0.3);
-    }
-
-    .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(36, 27, 41, 0.55);
-      backdrop-filter: blur(5px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 1000;
-      overflow-y: auto;
-    }
-
-    .modal-card {
-      background: #fdfbff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      max-width: 840px;
-      width: 100%;
-      max-height: 88vh;
-      overflow-y: auto;
-      padding: 24px;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      max-width: 340px;
     }
   </style>
 </head>
 <body>
   <div class="gif-bg"></div>
-  <div class="gif-veil"></div>
+  <div class="gif-overlay"></div>
 
-  <header>
-    <div class="header-inner">
-      <div class="secret-brand" id="secretAdminTrigger" title="Doble clic para acceso administrativo">
-        <div class="brand-badge-icon">TA</div>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand" id="brandTrigger" title="TuTurnoAhorra">
+        <div class="brand-logo">TA</div>
         <div>
-          <span class="brand-name">TuTurnoAhorra</span>
-          <span class="brand-tag">Cooperativas y Sanes Organizados • Base USD / BCV</span>
+          <h1>TuTurnoAhorra</h1>
+          <p>Cooperativas y ahorro por turnos • Conversión automática a Bs.</p>
         </div>
       </div>
+      <div class="rate-pill" id="bcvRateBadge">Tasa BCV del día: Bs. 0,00</div>
+    </header>
 
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-secondary btn-sm hidden" id="btnLogoutUser">Cerrar sesión</button>
+    <!-- PANEL DE ANUNCIOS / INFORMACIÓN EDITABLE -->
+    <section class="card" id="announcementSection">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+        <h2 class="card-title" style="margin-bottom:0;" id="publicAnnouncementTitle">Avisos y Novedades</h2>
+        <span class="badge badge-base">Información Oficial</span>
       </div>
-    </div>
-  </header>
-
-  <main>
-    <!-- CALCULADORA RÁPIDA USD -> BOLÍVARES BCV (SOLO MONTO EN DÓLARES VISIBLE) -->
-    <section class="bcv-calc-box">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
-        <div>
-          <h2 style="font-size:1.12rem; font-weight:800; color:var(--primary-dark);">Calculadora de Cuota / Pago en Bolívares (Tasa BCV)</h2>
-          <p class="card-sub" style="margin-bottom:0;">Escribe la cantidad en dólares (USD) y verás automáticamente cuánto es en bolívares según la tasa del Banco Central de Venezuela.</p>
-        </div>
-        <span class="badge badge-ok" id="bcvRateBadge">Tasa BCV del día: Bs. 0,00</span>
-      </div>
-
-      <div>
-        <label for="calcUsdInput">Cantidad a pagar en Dólares (USD)</label>
-        <input type="number" step="0.01" min="0" id="calcUsdInput" placeholder="Ej: 10" value="" autocomplete="off" />
-      </div>
-
-      <div class="bcv-result-display">
-        <div>
-          <span style="font-size:0.84rem; color:var(--muted); display:block;">Total a pagar en Bolívares:</span>
-          <span class="bs-amount" id="calcBsResult">Bs. 0,00</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- INTRODUCCIÓN, QUIÉNES SOMOS, MISIÓN Y VISIÓN -->
-    <section class="card" id="introSection">
-      <span class="badge badge-base" style="margin-bottom:8px;">Quiénes Somos &amp; Qué Buscamos</span>
-      <h1 class="card-title" style="font-size:1.5rem;">TuTurnoAhorra: Cooperativas y Sanes con Reglas Claras</h1>
-      <p class="card-sub">
-        Creamos un espacio ordenado para participar en cooperativas y sanes por turnos, tanto en tu entorno cercano como con personas de otras localidades que cumplan con verificación real y compromiso de pago. Cada cuota se calcula en base al dólar y se refleja en bolívares a la tasa del Banco Central de Venezuela (BCV) para mantener claridad en cada aporte.
+      <p class="card-sub" style="margin-bottom:0; white-space:pre-line;" id="publicAnnouncementText">
+        Bienvenidas a TuTurnoAhorra. Revisa los grupos disponibles, mantén tu perfil verificado y respeta las fechas de cada turno.
       </p>
+    </section>
 
-      <div class="grid-3">
-        <div class="mv-box">
-          <h3>Misión y Objetivo</h3>
-          <p style="font-size:0.88rem; color:var(--muted);">
-            Organizar grupos de ahorro y cooperativas por turnos con fechas definidas, validación de identidad y reglas transparentes para que cada participante cumpla y reciba su turno sin improvisaciones.
-          </p>
-        </div>
-        <div class="mv-box">
-          <h3>Visión a Corto Plazo</h3>
-          <p style="font-size:0.88rem; color:var(--muted);">
-            Consolidar los primeros grupos activos con socias puntuales, trazabilidad de cada pago y entregas claras, generando confianza inmediata en cada ciclo.
-          </p>
-        </div>
-        <div class="mv-box">
-          <h3>Visión a Largo Plazo</h3>
-          <p style="font-size:0.88rem; color:var(--muted);">
-            Expandir una comunidad confiable de cooperativas y sanes en distintas zonas, escalando montos y beneficios según el historial de cumplimiento de cada integrante.
-          </p>
-        </div>
+    <!-- CALCULADORA RÁPIDA PÚBLICA (SOLO USD -> BS.) -->
+    <section class="card" id="publicCalculatorCard">
+      <h2 class="card-title">Calculadora de Equivalencia en Bolívares</h2>
+      <p class="card-sub">Consulta cuánto equivale un monto en dólares según la tasa BCV vigente.</p>
+      <div class="calc-box">
+        <label for="calcUsdInput">Cantidad a pagar en Dólares (USD)</label>
+        <input type="number" step="0.01" min="0" id="calcUsdInput" placeholder="Ej: 20" autocomplete="off" />
+        <div style="font-size:0.85rem; color:var(--muted);">Equivalente estimado en Bolívares:</div>
+        <div class="calc-result" id="calcBsResult">Bs. 0,00</div>
       </div>
     </section>
 
-    <!-- ACCESO Y REGISTRO INICIAL CON CÓDIGO -->
+    <!-- ACCESO DE PARTICIPANTES (REGISTRO CON CÓDIGO O INGRESO POR CORREO) -->
     <section class="card" id="authCard">
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
-        <button type="button" class="btn btn-primary btn-sm" id="tabRegister">Crear cuenta y validar correo</button>
-        <button type="button" class="btn btn-secondary btn-sm" id="tabLogin">Entrar solo con mi correo</button>
+      <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary btn-sm" id="tabRegister">Registrarme y validar correo</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="tabLogin">Ya tengo cuenta (entrar con mi correo)</button>
       </div>
 
       <div id="registerPanel">
-        <h2 class="card-title">Bienvenida a TuTurnoAhorra — Registro Inicial</h2>
-        <p class="card-sub">Completa tus datos básicos, lee y acepta los términos y valida tu correo con un código de 6 dígitos.</p>
-
+        <h2 class="card-title">Crear cuenta de participante</h2>
+        <p class="card-sub">Te enviaremos un código de 6 dígitos a tu correo para validar tu registro.</p>
         <div class="grid-2">
           <div>
-            <label for="regNombre">Nombre</label>
-            <input type="text" id="regNombre" placeholder="Tu nombre" value="" autocomplete="off" />
+            <label for="regNombre">Nombres</label>
+            <input type="text" id="regNombre" placeholder="Ej: María" autocomplete="given-name" />
           </div>
           <div>
-            <label for="regApellido">Apellido</label>
-            <input type="text" id="regApellido" placeholder="Tu apellido" value="" autocomplete="off" />
+            <label for="regApellido">Apellidos</label>
+            <input type="text" id="regApellido" placeholder="Ej: Pérez" autocomplete="family-name" />
           </div>
         </div>
-
         <div class="grid-2">
           <div>
             <label for="regCedula">Cédula de identidad</label>
-            <input type="text" id="regCedula" placeholder="V-12345678" value="" autocomplete="off" />
+            <input type="text" id="regCedula" placeholder="Ej: V-12345678" autocomplete="off" />
           </div>
           <div>
-            <label for="regTelefono">Número de teléfono</label>
-            <input type="text" id="regTelefono" placeholder="0412-0000000" value="" autocomplete="off" />
+            <label for="regTelefono">Teléfono / WhatsApp</label>
+            <input type="tel" id="regTelefono" placeholder="Ej: 0414-0000000" autocomplete="tel" />
           </div>
         </div>
-
         <label for="regEmail">Correo electrónico</label>
-        <input type="email" id="regEmail" name="new_member_email_field" placeholder="correo@ejemplo.com" value="" autocomplete="new-password" />
+        <input type="email" id="regEmail" placeholder="tu-correo@ejemplo.com" autocomplete="off" />
 
-        <!-- BOTÓN PARA ABRIR TÉRMINOS Y CONDICIONES EN VENTANA APARTE -->
-        <div class="terms-trigger-row">
-          <label class="terms-check-inline" for="acceptTermsCheckbox">
+        <div class="terms-row">
+          <label class="terms-check-label" for="acceptTermsCheckbox">
             <input type="checkbox" id="acceptTermsCheckbox" />
-            <span>Acepto los <strong>Términos, Condiciones y Políticas</strong> de TuTurnoAhorra.</span>
+            <span>Acepto los Términos y Condiciones de TuTurnoAhorra</span>
           </label>
           <button type="button" class="btn btn-secondary btn-sm" id="btnOpenTermsModal">Leer términos y condiciones</button>
         </div>
 
         <button type="button" class="btn btn-primary" id="btnSendOtp">Enviar código de verificación</button>
 
-        <div id="otpBox" class="hidden" style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
-          <label for="otpInput">Ingresa el código de 6 dígitos</label>
-          <input type="text" id="otpInput" maxlength="6" placeholder="123456" value="" autocomplete="off" />
-          <button type="button" class="btn btn-primary" id="btnVerifyOtp">Confirmar código y crear cuenta</button>
+        <div id="otpBox" class="hidden" style="margin-top:14px; padding-top:14px; border-top:1px dashed var(--border);">
+          <label for="otpInput">Código de 6 dígitos enviado a tu correo</label>
+          <input type="text" id="otpInput" maxlength="6" placeholder="123456" autocomplete="one-time-code" />
+          <button type="button" class="btn btn-primary" id="btnVerifyOtp">Validar código y continuar</button>
         </div>
       </div>
 
       <div id="loginPanel" class="hidden">
-        <h2 class="card-title">Ingresar con tu correo electrónico</h2>
-        <p class="card-sub">Entra con tu correo para completar tu verificación de perfil y ver tus cooperativas.</p>
-        <label for="loginEmailInput">Correo electrónico</label>
-        <input type="email" id="loginEmailInput" name="member_login_email_field" placeholder="correo@ejemplo.com" value="" autocomplete="new-password" />
-        <button type="button" class="btn btn-primary" id="btnLoginOnlyEmail">Entrar con mi correo</button>
+        <h2 class="card-title">Iniciar sesión con tu correo</h2>
+        <p class="card-sub">Ingresa el correo con el que te registraste para ver tu perfil, verificación y cooperativas.</p>
+        <label for="loginEmailInput">Correo electrónico registrado</label>
+        <input type="email" id="loginEmailInput" placeholder="tu-correo@ejemplo.com" autocomplete="off" />
+        <button type="button" class="btn btn-primary" id="btnLoginOnlyEmail">Entrar a mi cuenta</button>
       </div>
     </section>
 
-    <!-- ÁREA DE LA PARTICIPANTE: VERIFICACIÓN COMPLETA + COOPERATIVAS -->
-    <section id="memberWorkspace" class="hidden">
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-          <div>
-            <h2 class="card-title" id="memberGreeting">Hola</h2>
-            <p class="card-sub" style="margin-bottom:0;" id="memberSummaryLine"></p>
-          </div>
-          <span class="badge badge-warn" id="memberKycBadge">Verificación pendiente</span>
+    <!-- ESPACIO DE TRABAJO DE LA PARTICIPANTE -->
+    <section class="card hidden" id="memberWorkspace">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <div>
+          <h2 class="card-title" id="memberGreeting">Hola</h2>
+          <div id="memberKycBadge"></div>
         </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnLogoutUser">Cerrar sesión</button>
       </div>
 
-      <!-- COMPLETAR VERIFICACIÓN DE PERFIL -->
-      <div class="card">
-        <h2 class="card-title">Completar Verificación de Perfil</h2>
-        <p class="card-sub">Para participar en cooperativas o sanes, completa tus datos de verificación, adjunta tus respaldos e indica tu preferencia de moneda.</p>
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-mtab="mTabProfile">Mi Verificación y Datos</button>
+        <button type="button" class="tab-btn" data-mtab="mTabGroups">Cooperativas Disponibles</button>
+      </div>
 
+      <div id="mTabProfile">
+        <p class="card-sub">Completa tus datos personales y adjunta tus documentos (cédula, selfie y RIF) para tu expediente.</p>
         <div class="grid-2">
           <div>
-            <label for="kycOccupation">Actividad / Ocupación</label>
+            <label for="kycOccupation">Ocupación / Actividad</label>
             <select id="kycOccupation">
-              <option value="Empleado">Empleado(a)</option>
-              <option value="Comerciante">Comerciante</option>
-              <option value="Emprendedor / Independiente">Emprendedor(a) / Independiente</option>
-              <option value="Otro">Otro</option>
+              <option value="Emprendedora / Comercio">Emprendedora / Comercio</option>
+              <option value="Empleada / Sector Público o Privado">Empleada / Sector Público o Privado</option>
+              <option value="Profesional independiente">Profesional independiente</option>
+              <option value="Otra actividad">Otra actividad</option>
             </select>
           </div>
           <div>
-            <label for="kycWorkplace">Lugar donde trabaja / Nombre del negocio</label>
-            <input type="text" id="kycWorkplace" placeholder="Empresa, local o actividad" autocomplete="off" />
+            <label for="kycWorkplace">Lugar donde trabaja o ejerce</label>
+            <input type="text" id="kycWorkplace" placeholder="Ej: Centro de la ciudad / Empresa" autocomplete="off" />
           </div>
         </div>
-
         <label for="kycAddress">Dirección exacta de habitación</label>
-        <input type="text" id="kycAddress" placeholder="Estado, ciudad, sector, calle, casa/edificio y punto de referencia" autocomplete="off" />
+        <input type="text" id="kycAddress" placeholder="Sector, calle, casa o edificio" autocomplete="street-address" />
 
         <div class="grid-2">
           <div>
-            <label for="kycCurrencyPref">Modalidad de cooperativa preferida</label>
+            <label for="kycCurrencyPref">Preferencia de aporte</label>
             <select id="kycCurrencyPref">
-              <option value="En Bolívares al precio del dólar BCV">En Bolívares al precio del dólar BCV</option>
-              <option value="En Dólares (USD)">En Dólares (USD)</option>
-              <option value="Ambas opciones">Ambas opciones</option>
+              <option value="Bolívares (tasa BCV del día)">Bolívares (tasa BCV del día)</option>
+              <option value="Dólares (USD)">Dólares (USD)</option>
             </select>
           </div>
           <div>
-            <label for="kycEmergencyContact">Contacto de respaldo / Teléfono alternativo</label>
-            <input type="text" id="kycEmergencyContact" placeholder="Nombre y teléfono de referencia" autocomplete="off" />
+            <label for="kycEmergencyContact">Contacto de respaldo (nombre y teléfono)</label>
+            <input type="text" id="kycEmergencyContact" placeholder="Ej: Ana Gómez — 0412-0000000" autocomplete="off" />
           </div>
         </div>
 
-        <div class="grid-3">
+        <div class="grid-2">
           <div>
-            <label for="kycCedulaFile">Escaneo / Foto de Cédula</label>
+            <label for="kycCedulaFile">Foto de cédula de identidad</label>
             <input type="file" id="kycCedulaFile" accept="image/*,.pdf" />
           </div>
           <div>
-            <label for="kycSelfieFile">Selfie actual de verificación</label>
+            <label for="kycSelfieFile">Foto selfie sosteniendo cédula</label>
             <input type="file" id="kycSelfieFile" accept="image/*" />
           </div>
-          <div>
-            <label for="kycRifFile">Copia de RIF</label>
-            <input type="file" id="kycRifFile" accept="image/*,.pdf" />
-          </div>
         </div>
+        <label for="kycRifFile">Foto o PDF del RIF actualizado</label>
+        <input type="file" id="kycRifFile" accept="image/*,.pdf" />
 
-        <button type="button" class="btn btn-primary" id="btnSaveMemberKyc">Guardar y enviar mi verificación</button>
-        <p class="card-sub" id="kycStatusDetail" style="margin-top:10px; margin-bottom:0;"></p>
+        <button type="button" class="btn btn-primary" id="btnSaveMemberKyc">Guardar verificación</button>
       </div>
 
-      <!-- COOPERATIVAS / SANES DISPONIBLES Y ASIGNADOS -->
-      <div class="card">
-        <h2 class="card-title">Cooperativas y Sanes Activos</h2>
-        <p class="card-sub">Revisa los grupos abiertos, solicita un cupo o consulta tu turno y el monto en bolívares a tasa BCV.</p>
+      <div id="mTabGroups" class="hidden">
+        <p class="card-sub">Grupos de ahorro activos. Al solicitar un cupo se te asigna el siguiente turno disponible.</p>
         <div id="memberGroupsList"></div>
       </div>
     </section>
-  </main>
 
-  <!-- VENTANA APARTE (MODAL) DE TÉRMINOS Y CONDICIONES -->
-  <div id="termsModal" class="modal-bg hidden">
-    <div class="modal-card" style="max-width:640px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <h2 class="card-title" style="margin-bottom:0;">Términos, Condiciones y Políticas — TuTurnoAhorra</h2>
-        <button type="button" class="btn btn-secondary btn-sm" id="btnCloseTermsModal">Cerrar</button>
+    <!-- PANEL PRIVADO DE ADMINISTRACIÓN -->
+    <section class="card hidden" id="secretAdminPanel">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <div>
+          <h2 class="card-title">Panel Privado de Administración</h2>
+          <p class="card-sub" style="margin:0;">Gestiona cooperativas, turnos, participantes, anuncios y tasa BCV.</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnCloseSecretPanel">Cerrar panel</button>
       </div>
 
-      <div class="terms-modal-body">
-        <p><strong>1. Base en Dólares y Tasa BCV:</strong> Los montos de referencia en TuTurnoAhorra se manejan en dólares (USD). Al realizar aportes en bolívares, el monto se calcula según la tasa oficial del Banco Central de Venezuela (BCV) vigente publicada en la plataforma para el ciclo correspondiente.</p>
-        <p><strong>2. Compromiso de Turno y Puntualidad:</strong> Al reservar y aceptar un puesto en una cooperativa o sane, cada participante se compromete a realizar sus aportes puntualmente en las fechas acordadas y a respetar el calendario de entrega de cada turno.</p>
-        <p><strong>3. Incumplimiento, Mora o Abandono:</strong> Los retrasos injustificados, el incumplimiento de cuotas o la falta de comunicación tras haber recibido un turno o durante el desarrollo de la cooperativa implicarán penalizaciones, suspensión inmediata, registro en el historial de cumplimiento y las medidas administrativas o legales necesarias para proteger el capital del grupo.</p>
-        <p><strong>4. Veracidad de Documentos y Datos Personales:</strong> La información suministrada (cédula de identidad, selfie, RIF, dirección exacta, lugar de trabajo y contacto de respaldo) debe ser auténtica y verificable. TuTurnoAhorra se reserva el derecho de aprobar o rechazar solicitudes que no cumplan con los requisitos de seguridad.</p>
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-stab="sTabGroups">Cooperativas y Turnos</button>
+        <button type="button" class="tab-btn" data-stab="sTabMembers">Participantes y Expedientes</button>
+        <button type="button" class="tab-btn" data-stab="sTabStorage">Anuncios, Tasa BCV y Respaldos</button>
       </div>
 
-      <div style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-secondary" id="btnCancelTermsModal">Cancelar</button>
-        <button type="button" class="btn btn-primary" id="btnConfirmTermsModal">He leído y acepto las condiciones</button>
+      <!-- TAB 1: CREAR COOPERATIVAS / SANES Y CONTROL DE TURNOS -->
+      <div id="sTabGroups">
+        <h3 style="margin-bottom:10px;">Crear nueva cooperativa o sane</h3>
+        <div class="grid-2">
+          <div>
+            <label for="grpTitle">Nombre del grupo / cooperativa</label>
+            <input type="text" id="grpTitle" placeholder="Ej: Grupo Impulso Quincenal #1" autocomplete="off" />
+          </div>
+          <div>
+            <label for="grpFrequency">Frecuencia</label>
+            <select id="grpFrequency">
+              <option value="Semanal">Semanal</option>
+              <option value="Quincenal (cada 15 días)" selected>Quincenal (cada 15 días)</option>
+              <option value="Mensual">Mensual</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="grpAmountUsd">Monto en Dólares (USD) — opcional si es en Bs.</label>
+            <input type="number" step="0.01" min="0" id="grpAmountUsd" placeholder="Ej: 10" autocomplete="off" />
+          </div>
+          <div>
+            <label for="grpAmountBs">Monto en Bolívares (Bs.) — opcional si es en USD</label>
+            <input type="number" step="0.01" min="0" id="grpAmountBs" placeholder="Ej: 500" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="grpSlots">Cantidad de puestos / turnos</label>
+            <input type="number" min="2" max="50" id="grpSlots" placeholder="Ej: 10" autocomplete="off" />
+          </div>
+          <div>
+            <label for="grpStartDate">Fecha de inicio</label>
+            <input type="date" id="grpStartDate" />
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="btnCreateCooperative">Publicar cooperativa</button>
+
+        <h3 style="margin:20px 0 10px;">Cooperativas creadas (editar, eliminar o gestionar turnos)</h3>
+        <div id="adminGroupsList"></div>
       </div>
-    </div>
+
+      <!-- TAB 2: PARTICIPANTES -->
+      <div id="sTabMembers" class="hidden">
+        <div id="adminMembersList"></div>
+      </div>
+
+      <!-- TAB 3: ANUNCIOS EDITABLES, TASA BCV Y RESPALDOS -->
+      <div id="sTabStorage" class="hidden">
+        <h3>Anuncio / Panel Informativo Público</h3>
+        <label for="cfgAnnouncementTitle">Título del anuncio</label>
+        <input type="text" id="cfgAnnouncementTitle" placeholder="Ej: Avisos y Novedades" autocomplete="off" />
+        <label for="cfgAnnouncementText">Mensaje o información que verán en la página</label>
+        <textarea id="cfgAnnouncementText" rows="3" placeholder="Escribe aquí cualquier aviso, cambio de fecha o información importante..." autocomplete="off"></textarea>
+
+        <h3>Tasa BCV del Día y Apariencia</h3>
+        <div class="grid-2">
+          <div>
+            <label for="cfgBcvRate">Tasa oficial BCV (Bs. por 1 USD)</label>
+            <input type="number" step="0.01" min="0.01" id="cfgBcvRate" autocomplete="off" />
+          </div>
+          <div>
+            <label for="cfgBgGif">URL de imagen o GIF de fondo</label>
+            <input type="url" id="cfgBgGif" placeholder="https://..." autocomplete="off" />
+          </div>
+        </div>
+
+        <h3>Alertas por Correo (EmailJS)</h3>
+        <label for="cfgAdminNotifyEmail">Tu correo para recibir avisos de registros y cupos</label>
+        <input type="email" id="cfgAdminNotifyEmail" placeholder="admin@ejemplo.com" autocomplete="off" />
+        <div class="grid-2">
+          <div>
+            <label for="cfgEjsService">EmailJS Service ID</label>
+            <input type="text" id="cfgEjsService" autocomplete="off" />
+          </div>
+          <div>
+            <label for="cfgEjsTemplate">EmailJS Template ID</label>
+            <input type="text" id="cfgEjsTemplate" autocomplete="off" />
+          </div>
+        </div>
+        <label for="cfgEjsKey">EmailJS Public Key</label>
+        <input type="text" id="cfgEjsKey" autocomplete="off" />
+
+        <h3>Base de Datos en la Nube (Firebase Firestore)</h3>
+        <div class="grid-2">
+          <div>
+            <label for="cfgFbApiKey">Firebase API Key</label>
+            <input type="text" id="cfgFbApiKey" autocomplete="off" />
+          </div>
+          <div>
+            <label for="cfgFbAuthDomain">Firebase Auth Domain</label>
+            <input type="text" id="cfgFbAuthDomain" autocomplete="off" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="cfgFbProjectId">Firebase Project ID</label>
+            <input type="text" id="cfgFbProjectId" autocomplete="off" />
+          </div>
+          <div>
+            <label for="cfgFbAppId">Firebase App ID</label>
+            <input type="text" id="cfgFbAppId" autocomplete="off" />
+          </div>
+        </div>
+
+        <h3>Almacenamiento de Documentos (Cloudinary)</h3>
+        <div class="grid-2">
+          <div>
+            <label for="cfgCloudName">Cloudinary Cloud Name</label>
+            <input type="text" id="cfgCloudName" autocomplete="off" />
+          </div>
+          <div>
+            <label for="cfgUploadPreset">Cloudinary Unsigned Upload Preset</label>
+            <input type="text" id="cfgUploadPreset" autocomplete="off" />
+          </div>
+        </div>
+
+        <h3>Respaldo Automático en GitHub (JSON)</h3>
+        <div class="grid-2">
+          <div>
+            <label for="cfgGhOwner">Usuario GitHub</label>
+            <input type="text" id="cfgGhOwner" placeholder="breidyacuna" autocomplete="off" />
+          </div>
+          <div>
+            <label for="cfgGhRepo">Repositorio respaldo</label>
+            <input type="text" id="cfgGhRepo" placeholder="tuturnoahorra-respaldo" autocomplete="off" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="cfgGhPath">Archivo JSON</label>
+            <input type="text" id="cfgGhPath" value="expedientes_cooperativas.json" autocomplete="off" />
+          </div>
+          <div>
+            <label for="cfgGhToken">Token de GitHub (ghp_...)</label>
+            <input type="password" id="cfgGhToken" autocomplete="new-password" />
+          </div>
+        </div>
+
+        <label for="cfgSecretPin">PIN de acceso al Panel Privado</label>
+        <input type="password" id="cfgSecretPin" placeholder="1234" autocomplete="new-password" />
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:6px;">
+          <button type="button" class="btn btn-primary" id="btnSaveAllConfig">Guardar configuración</button>
+          <button type="button" class="btn btn-secondary" id="btnBackupNow">Respaldar ahora en GitHub</button>
+        </div>
+      </div>
+    </section>
   </div>
 
-  <!-- MODAL SECRETO DE ADMINISTRACIÓN (DOBLE CLIC EN EL LOGO TUTURNOAHOORA) -->
-  <div id="secretModal" class="modal-bg hidden">
+  <!-- MODAL DE TÉRMINOS Y CONDICIONES -->
+  <div id="termsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="termsModalTitle">
     <div class="modal-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <h2 class="card-title" style="margin-bottom:0;">Panel Secreto — TuTurnoAhorra</h2>
-        <button type="button" class="btn btn-secondary btn-sm" id="btnCloseSecretModal">Cerrar</button>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+        <h2 class="card-title" id="termsModalTitle" style="margin:0;">Términos y Condiciones de TuTurnoAhorra</h2>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnCloseTermsModal">Cerrar</button>
       </div>
-
-      <div id="secretPinBox">
-        <p class="card-sub">Ingresa el PIN secreto para administrar la tasa BCV, cooperativas, participantes y expedientes (PIN inicial: <strong>1234</strong>).</p>
-        <label for="secretPinInput">PIN Secreto</label>
-        <input type="password" id="secretPinInput" placeholder="1234" value="" autocomplete="new-password" />
-        <button type="button" class="btn btn-primary" id="btnUnlockSecretPanel">Acceder</button>
+      <p class="card-sub" style="margin-bottom:10px;">
+        Al registrarte y participar en los grupos de ahorro por turnos en <strong>TuTurnoAhorra</strong>, aceptas las siguientes normas de convivencia y responsabilidad:
+      </p>
+      <div style="font-size:0.9rem; line-height:1.5; color:var(--text); margin-bottom:16px;">
+        <p><strong>1. Veracidad de datos:</strong> Declaras que tu cédula, correo electrónico, teléfono y documentos de respaldo son reales y corresponden a tu persona.</p>
+        <p><strong>2. Puntualidad en los aportes:</strong> Cada participante se compromete a realizar su aporte en la fecha acordada según el cronograma y la modalidad (USD a tasa BCV o monto en Bs.) del grupo.</p>
+        <p><strong>3. Asignación de turnos:</strong> Los cupos se ocupan por orden o asignación administrativa y cada turno conlleva el compromiso de cumplir hasta el cierre del ciclo.</p>
+        <p><strong>4. Uso de información:</strong> Los datos y comprobantes se utilizan exclusivamente para la administración y control interno de las cooperativas y sanes.</p>
       </div>
-
-      <div id="secretAdminContent" class="hidden">
-        <div class="tabs">
-          <button type="button" class="btn btn-primary btn-sm" data-stab="sTabGroups">Crear cooperativas</button>
-          <button type="button" class="btn btn-secondary btn-sm" data-stab="sTabMembers">Expedientes y verificación</button>
-          <button type="button" class="btn btn-secondary btn-sm" data-stab="sTabStorage">Tasa BCV del día y base de datos</button>
-        </div>
-
-        <!-- TAB 1: CREAR COOPERATIVAS / SANES -->
-        <div id="sTabGroups">
-          <h3 style="margin-bottom:10px;">Crear nueva cooperativa o sane</h3>
-          <div class="grid-2">
-            <div>
-              <label for="grpTitle">Nombre del grupo / cooperativa</label>
-              <input type="text" id="grpTitle" placeholder="Ej: Grupo Impulso Quincenal #1" autocomplete="off" />
-            </div>
-            <div>
-              <label for="grpFrequency">Frecuencia</label>
-              <select id="grpFrequency">
-                <option value="Semanal">Semanal</option>
-                <option value="Quincenal (cada 15 días)" selected>Quincenal (cada 15 días)</option>
-                <option value="Mensual">Mensual</option>
-              </select>
-            </div>
-          </div>
-
-         <div class="grid-2">
-            <div>
-              <label for="grpAmountUsd">Monto en Dólares (USD) — opcional si es en Bs.</label>
-              <input type="number" step="0.01" min="0" id="grpAmountUsd" placeholder="Ej: 10" autocomplete="off" />
-            </div>
-            <div>
-              <label for="grpAmountBs">Monto en Bolívares (Bs.) — opcional si es en USD</label>
-              <input type="number" step="0.01" min="0" id="grpAmountBs" placeholder="Ej: 500" autocomplete="off" />
-            </div>
-          </div>
-
-          <div class="grid-2">
-            <div>
-              <label for="grpSlots">Cantidad de puestos / turnos</label>
-              <input type="number" min="2" max="50" id="grpSlots" placeholder="Ej: 10" autocomplete="off" />
-            </div>
-            <div>
-              <label for="grpStartDate">Fecha de inicio</label>
-              <input type="date" id="grpStartDate" />
-            </div>
-          </div>
-          <button type="button" class="btn btn-primary" id="btnCreateCooperative">Publicar cooperativa</button>
-
-          <div id="adminGroupsList" style="margin-top:16px;"></div>
-        </div>
-
-        <!-- TAB 2: PARTICIPANTES, DATOS Y DOCUMENTOS -->
-        <div id="sTabMembers" class="hidden">
-          <p class="card-sub">Revisa cada persona registrada, su ocupación, lugar de trabajo, dirección, moneda preferida, enlaces de cédula/selfie/RIF y su estado de aprobación.</p>
-          <div id="adminMembersList"></div>
-        </div>
-
-        <!-- TAB 3: TASA BCV DEL DÍA, GIF, EMAILJS, FIREBASE, CLOUDINARY Y GITHUB -->
-        <div id="sTabStorage" class="hidden">
-          <h3>Tasa BCV del Día, Fondo GIF y Alertas Admin</h3>
-          <div class="grid-2">
-            <div>
-              <label for="cfgBcvRate">Tasa BCV del día (Bs. por USD)</label>
-              <input type="number" step="0.01" min="0.01" id="cfgBcvRate" placeholder="Ej: 50.00" autocomplete="off" />
-            </div>
-            <div>
-              <label for="cfgBgGif">URL del GIF de fondo</label>
-              <input type="url" id="cfgBgGif" placeholder="https://..." autocomplete="off" />
-            </div>
-          </div>
-          <label for="cfgAdminNotifyEmail">Tu correo para recibir alertas de nuevos registros y cupos (opcional)</label>
-          <input type="email" id="cfgAdminNotifyEmail" placeholder="tu-correo-admin@ejemplo.com" autocomplete="off" />
-
-          <hr style="margin:14px 0; opacity:0.25;" />
-          <h3>EmailJS (Envío de código de verificación y alertas)</h3>
-          <div class="grid-2">
-            <div>
-              <label for="cfgEjsService">Service ID</label>
-              <input type="text" id="cfgEjsService" placeholder="service_..." autocomplete="off" />
-            </div>
-            <div>
-              <label for="cfgEjsTemplate">Template ID</label>
-              <input type="text" id="cfgEjsTemplate" placeholder="template_..." autocomplete="off" />
-            </div>
-          </div>
-          <label for="cfgEjsKey">Public Key</label>
-          <input type="text" id="cfgEjsKey" placeholder="Public Key de EmailJS" autocomplete="off" />
-
-          <hr style="margin:14px 0; opacity:0.25;" />
-          <h3>Firebase Firestore (Base de datos en la nube)</h3>
-          <div class="grid-2">
-            <div>
-              <label for="cfgFbApiKey">apiKey</label>
-              <input type="text" id="cfgFbApiKey" placeholder="AIzaSy..." autocomplete="off" />
-            </div>
-            <div>
-              <label for="cfgFbAuthDomain">authDomain</label>
-              <input type="text" id="cfgFbAuthDomain" placeholder="proyecto.firebaseapp.com" autocomplete="off" />
-            </div>
-            <div>
-              <label for="cfgFbProjectId">projectId</label>
-              <input type="text" id="cfgFbProjectId" placeholder="id-proyecto" autocomplete="off" />
-            </div>
-            <div>
-              <label for="cfgFbAppId">appId</label>
-              <input type="text" id="cfgFbAppId" placeholder="1:0000:web:0000" autocomplete="off" />
-            </div>
-          </div>
-
-          <hr style="margin:14px 0; opacity:0.25;" />
-          <h3>Cloudinary (Cédula, Selfie y RIF)</h3>
-          <div class="grid-2">
-            <div>
-              <label for="cfgCloudName">Cloud Name</label>
-              <input type="text" id="cfgCloudName" placeholder="cloud_name" autocomplete="off" />
-            </div>
-            <div>
-              <label for="cfgUploadPreset">Upload Preset (Unsigned)</label>
-              <input type="text" id="cfgUploadPreset" placeholder="preset_unsigned" autocomplete="off" />
-            </div>
-          </div>
-
-          <hr style="margin:14px 0; opacity:0.25;" />
-          <h3>Respaldo en GitHub y PIN Secreto</h3>
-          <div class="grid-2">
-            <div>
-              <label for="cfgGhOwner">Usuario GitHub</label>
-              <input type="text" id="cfgGhOwner" placeholder="usuario" autocomplete="off" />
-            </div>
-            <div>
-              <label for="cfgGhRepo">Repositorio respaldo</label>
-              <input type="text" id="cfgGhRepo" placeholder="tuturnoahorra-data" autocomplete="off" />
-            </div>
-            <div>
-              <label for="cfgGhPath">Archivo JSON</label>
-              <input type="text" id="cfgGhPath" placeholder="expedientes_cooperativas.json" autocomplete="off" />
-            </div>
-            <div>
-              <label for="cfgSecretPin">Nuevo PIN Secreto</label>
-              <input type="text" id="cfgSecretPin" placeholder="1234" autocomplete="off" />
-            </div>
-          </div>
-          <label for="cfgGhToken">Token de GitHub (ghp_...)</label>
-          <input type="password" id="cfgGhToken" placeholder="ghp_xxxxxxxxxxxx" autocomplete="new-password" />
-
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary" id="btnSaveAllConfig">Guardar configuración</button>
-            <button type="button" class="btn btn-secondary" id="btnBackupNow">Respaldar ahora en GitHub</button>
-          </div>
-        </div>
+      <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
+        <button type="button" class="btn btn-secondary btn-sm" id="btnCancelTermsModal">Cancelar</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnConfirmTermsModal">He leído y acepto las condiciones</button>
       </div>
     </div>
   </div>
@@ -817,6 +697,8 @@
         secretPin: '1234',
         bcvRate: 50.0,
         bgGif: 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2U5Z2x0aW80eG56eG56eG56eG56eG56eG56eG56eG56eG56/26uf2JHNV0Tq3gK6A/giphy.gif',
+        announcementTitle: 'Avisos y Novedades',
+        announcementText: 'Bienvenidas a TuTurnoAhorra. Revisa los grupos disponibles, mantén tu perfil verificado y respeta las fechas de cada turno.',
         adminNotifyEmail: '',
         ejsService: '',
         ejsTemplate: '',
@@ -896,6 +778,13 @@
       if (gifEl && gifUrl) {
         gifEl.style.backgroundImage = `url("${gifUrl}")`;
       }
+
+      const annTitle = (state.config.announcementTitle || 'Avisos y Novedades').trim();
+      const annText = (state.config.announcementText || '').trim();
+      const titleEl = document.getElementById('publicAnnouncementTitle');
+      const textEl = document.getElementById('publicAnnouncementText');
+      if (titleEl) titleEl.textContent = annTitle;
+      if (textEl) textEl.textContent = annText || 'Sin anuncios por los momentos.';
     }
 
     function updateBsCalculation() {
@@ -939,20 +828,23 @@
         const db = getFirestore(app);
         const snap = await getDoc(doc(db, 'participantes', encodeURIComponent(email)));
         return snap.exists() ? snap.data() : null;
-      } catch {
+      } catch (e) {
+        console.warn('Firestore fetch:', e);
         return null;
       }
     }
 
-    async function uploadToCloudinary(file, c) {
-      if (!c.cloudName || !c.uploadPreset) {
-        throw new Error('Configura Cloud Name y Upload Preset de Cloudinary en el Panel Secreto.');
+    async function uploadToCloudinary(file, cfg) {
+      if (!cfg.cloudName || !cfg.uploadPreset) {
+        throw new Error('Configura Cloud Name y Upload Preset de Cloudinary en el panel.');
       }
-      const url = `https://api.cloudinary.com/v1_1/${c.cloudName.trim()}/auto/upload`;
       const fd = new FormData();
       fd.append('file', file);
-      fd.append('upload_preset', c.uploadPreset.trim());
-      const res = await fetch(url, { method: 'POST', body: fd });
+      fd.append('upload_preset', cfg.uploadPreset.trim());
+      const res = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(cfg.cloudName.trim())}/auto/upload`, {
+        method: 'POST',
+        body: fd
+      });
       const data = await res.json();
       if (!res.ok || !data.secure_url) {
         throw new Error(data.error?.message || 'Error al subir archivo a Cloudinary.');
@@ -960,129 +852,105 @@
       return data.secure_url;
     }
 
-    function toBase64Utf8(str) {
-      const bytes = new TextEncoder().encode(str);
-      let bin = '';
-      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-      return btoa(bin);
+    async function sendVerificationCode(toEmail, code) {
+      const c = state.config;
+      if (!c.ejsService || !c.ejsTemplate || !c.ejsKey) {
+        throw new Error('Falta configurar EmailJS en el panel de configuración.');
+      }
+      emailjs.init({ publicKey: c.ejsKey.trim() });
+      await emailjs.send(c.ejsService.trim(), c.ejsTemplate.trim(), {
+        to_email: toEmail,
+        verification_code: code,
+        app_name: 'TuTurnoAhorra'
+      });
     }
 
-    async function backupToGitHub(payload, c) {
-      if (!c.ghOwner || !c.ghRepo || !c.ghToken) return null;
-      const path = (c.ghPath || 'expedientes_cooperativas.json').trim().replace(/^\/+/, '');
-      const api = `https://api.github.com/repos/${c.ghOwner.trim()}/${c.ghRepo.trim()}/contents/${path}`;
-      const headers = {
-        'Authorization': `Bearer ${c.ghToken.trim()}`,
-        'Accept': 'application/vnd.github+json',
-        'Content-Type': 'application/json'
-      };
-      let sha;
-      const check = await fetch(api, { headers });
-      if (check.ok) {
-        const j = await check.json();
-        sha = j.sha;
+    async function notifyAdminAlert(summaryText) {
+      const c = state.config;
+      if (!c.adminNotifyEmail || !c.ejsService || !c.ejsTemplate || !c.ejsKey) return;
+      try {
+        emailjs.init({ publicKey: c.ejsKey.trim() });
+        await emailjs.send(c.ejsService.trim(), c.ejsTemplate.trim(), {
+          to_email: c.adminNotifyEmail.trim(),
+          verification_code: 'AVISO',
+          app_name: `TuTurnoAhorra — ${summaryText}`
+        });
+      } catch (e) {
+        console.warn('Admin email alert:', e);
       }
-      const putRes = await fetch(api, {
+    }
+
+    async function backupToGitHub(payloadObj, cfg) {
+      if (!cfg.ghOwner || !cfg.ghRepo || !cfg.ghToken) return;
+      const owner = cfg.ghOwner.trim();
+      const repo = cfg.ghRepo.trim();
+      const path = (cfg.ghPath || 'expedientes_cooperativas.json').trim().replace(/^\/+/, '');
+      const token = cfg.ghToken.trim();
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path}`;
+
+      let sha = null;
+      const getRes = await fetch(apiUrl, {
+        headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
+      });
+      if (getRes.ok) {
+        const existing = await getRes.json();
+        sha = existing.sha;
+      }
+
+      const jsonStr = JSON.stringify({ updatedAt: new Date().toISOString(), ...payloadObj }, null, 2);
+      const bytes = new TextEncoder().encode(jsonStr);
+      let bin = '';
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      const contentB64 = btoa(bin);
+
+      const putRes = await fetch(apiUrl, {
         method: 'PUT',
-        headers,
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        },
         body: JSON.stringify({
-          message: `Respaldo TuTurnoAhorra (${new Date().toISOString()})`,
-          content: toBase64Utf8(JSON.stringify(payload, null, 2)),
+          message: `Respaldo TuTurnoAhorra ${new Date().toISOString()}`,
+          content: contentB64,
           ...(sha ? { sha } : {})
         })
       });
       if (!putRes.ok) {
         const err = await putRes.json().catch(() => ({}));
-        throw new Error(err.message || 'Error al respaldar en GitHub.');
+        throw new Error(err.message || 'No se pudo guardar el respaldo en GitHub.');
       }
-      return await putRes.json();
-    }
-
-    async function sendVerificationCode(email, code) {
-      const c = state.config;
-      if (!c.ejsService || !c.ejsTemplate || !c.ejsKey || !window.emailjs) {
-        notify(`Modo prueba (sin EmailJS): tu código es ${code}`);
-        return;
-      }
-      window.emailjs.init({ publicKey: c.ejsKey.trim() });
-      await window.emailjs.send(c.ejsService.trim(), c.ejsTemplate.trim(), {
-        to_email: email,
-        code: String(code)
-      });
-    }
-
-    async function notifyAdminAlert(subjectInfo) {
-      const c = state.config;
-      const adminMail = (c.adminNotifyEmail || '').trim();
-      if (!adminMail || !c.ejsService || !c.ejsTemplate || !c.ejsKey || !window.emailjs) return;
-      try {
-        window.emailjs.init({ publicKey: c.ejsKey.trim() });
-        await window.emailjs.send(c.ejsService.trim(), c.ejsTemplate.trim(), {
-          to_email: adminMail,
-          code: subjectInfo
-        });
-      } catch (e) {
-        console.warn('Alerta admin:', e);
-      }
-    }
-
-    function openSecretModal() {
-      document.getElementById('secretModal').classList.remove('hidden');
-      document.getElementById('secretPinBox').classList.remove('hidden');
-      document.getElementById('secretAdminContent').classList.add('hidden');
-      const inp = document.getElementById('secretPinInput');
-      inp.value = '';
-      setTimeout(() => inp.focus(), 60);
     }
 
     function renderWorkspace() {
-      applyAppearanceAndBcv();
-      const member = state.currentEmail ? state.members[state.currentEmail] : null;
       const authCard = document.getElementById('authCard');
       const ws = document.getElementById('memberWorkspace');
-      const btnLogout = document.getElementById('btnLogoutUser');
+      const email = state.currentEmail;
 
-      if (!member) {
+      if (!email || !state.members[email]) {
         authCard.classList.remove('hidden');
         ws.classList.add('hidden');
-        btnLogout.classList.add('hidden');
-        clearAuthInputs();
         return;
       }
 
+      const m = state.members[email];
       authCard.classList.add('hidden');
       ws.classList.remove('hidden');
-      btnLogout.classList.remove('hidden');
 
-      document.getElementById('memberGreeting').textContent = `Hola, ${member.nombre} ${member.apellido}`;
-      document.getElementById('memberSummaryLine').textContent = `${member.email} • Cédula: ${member.cedula || 'N/D'} • Tel: ${member.telefono || 'N/D'}`;
+      document.getElementById('memberGreeting').textContent = `Hola, ${m.nombre || ''} ${m.apellido || ''}`.trim();
+      document.getElementById('memberKycBadge').innerHTML = m.kycApproved
+        ? `<span class="badge badge-ok">Perfil verificado</span>`
+        : m.kycSubmitted
+          ? `<span class="badge badge-warn">Verificación enviada — en revisión</span>`
+          : `<span class="badge badge-base">Completa tu verificación</span>`;
 
-      const badge = document.getElementById('memberKycBadge');
-      if (member.kycApproved) {
-        badge.textContent = 'Perfil Verificado';
-        badge.className = 'badge badge-ok';
-      } else if (member.kycSubmitted) {
-        badge.textContent = 'En revisión por administración';
-        badge.className = 'badge badge-base';
-      } else {
-        badge.textContent = 'Verificación pendiente';
-        badge.className = 'badge badge-warn';
-      }
+      document.getElementById('kycOccupation').value = m.occupation || 'Emprendedora / Comercio';
+      document.getElementById('kycWorkplace').value = m.workplace || '';
+      document.getElementById('kycAddress').value = m.address || '';
+      document.getElementById('kycCurrencyPref').value = m.currencyPref || 'Bolívares (tasa BCV del día)';
+      document.getElementById('kycEmergencyContact').value = m.emergencyContact || '';
 
-      document.getElementById('kycOccupation').value = member.occupation || 'Empleado';
-      document.getElementById('kycWorkplace').value = member.workplace || '';
-      document.getElementById('kycAddress').value = member.address || '';
-      document.getElementById('kycCurrencyPref').value = member.currencyPref || 'En Bolívares al precio del dólar BCV';
-      document.getElementById('kycEmergencyContact').value = member.emergencyContact || '';
-
-      const docsStatus = [
-        member.cedulaDocUrl ? 'Cédula subida' : 'Falta cédula',
-        member.selfieDocUrl ? 'Selfie subida' : 'Falta selfie',
-        member.rifDocUrl ? 'RIF subido' : 'Falta RIF'
-      ].join(' • ');
-      document.getElementById('kycStatusDetail').textContent = `Documentos: ${docsStatus}`;
-
-      renderMemberGroups(member);
+      renderMemberGroups(m);
     }
 
     function renderMemberGroups(member) {
@@ -1098,21 +966,25 @@
       box.innerHTML = list.map(g => {
         const taken = (g.slots || []).filter(s => s.email).length;
         const mySlot = (g.slots || []).find(s => s.email === member.email);
-        const quotaBs = Number(g.quotaUsd || 0) * rate;
-        const pozoUsd = Number(g.quotaUsd || 0) * Number(g.totalSlots || 0);
-        const pozoBs = pozoUsd * rate;
+        const isBs = g.currency === 'BS';
+        const amount = Number(g.quotaAmount ?? g.quotaUsd ?? 0);
+        const totalSlots = Number(g.totalSlots || 0);
+
+        const cuotaTexto = isBs
+          ? `Cuota fija: <strong>${formatBs(amount)}</strong> • Pozo estimado: <strong>${formatBs(amount * totalSlots)}</strong>`
+          : `Cuota: <strong>$${amount.toFixed(2)}</strong> (${formatBs(amount * rate)} a tasa BCV) • Pozo estimado: <strong>$${(amount * totalSlots).toFixed(2)}</strong> (${formatBs(amount * totalSlots * rate)})`;
 
         return `
           <div class="item-card">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
               <div>
-                <strong>${esc(g.title)}</strong> <span class="badge badge-base">${esc(g.frequency)}</span><br/>
-                <span class="card-sub" style="margin:0;">Cuota: <strong>$${Number(g.quotaUsd).toFixed(2)}</strong> (${formatBs(quotaBs)} a tasa BCV) • Pozo estimado: <strong>$${pozoUsd.toFixed(2)}</strong> (${formatBs(pozoBs)}) • Cupos: ${taken}/${g.totalSlots}</span>
+                <strong>${esc(g.title)}</strong> <span class="badge badge-base">${esc(g.frequency)}</span> <span class="badge ${isBs ? 'badge-ok' : 'badge-warn'}">${isBs ? 'En Bolívares' : 'En Dólares'}</span><br/>
+                <span class="card-sub" style="margin:0;">${cuotaTexto} • Cupos: ${taken}/${totalSlots}</span>
               </div>
               <div>
                 ${mySlot
                   ? `<span class="badge badge-ok">Tu turno: #${mySlot.slotNumber}</span>`
-                  : taken < g.totalSlots
+                  : taken < totalSlots
                     ? `<button type="button" class="btn btn-primary btn-sm" onclick="window.__joinCooperative('${esc(g.id)}')">Solicitar cupo</button>`
                     : `<span class="badge badge-warn">Cupos completos</span>`
                 }
@@ -1127,6 +999,7 @@
       const rate = Number(state.config.bcvRate) > 0 ? Number(state.config.bcvRate) : 50.0;
       const gBox = document.getElementById('adminGroupsList');
       const groups = state.cooperatives || [];
+
       gBox.innerHTML = groups.length ? groups.map(g => {
         const taken = (g.slots || []).filter(s => s.email).length;
         const isBs = g.currency === 'BS';
@@ -1153,7 +1026,7 @@
               </div>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
                 <button type="button" class="btn btn-secondary btn-sm" onclick="window.__editCooperative('${esc(g.id)}')">Editar</button>
-                <button type="button" class="btn btn-secondary btn-sm" onclick="window.__deleteCooperative('${esc(g.id)}')">Eliminar</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="window.__deleteCooperative('${esc(g.id)}')">Eliminar</button>
               </div>
             </div>
             ${slotsHtml}
@@ -1171,9 +1044,14 @@
               <span class="card-sub" style="margin:0;">Cédula: ${esc(m.cedula || '-')} • Tel: ${esc(m.telefono || '-')} • Ocupación: ${esc(m.occupation || '-')} (${esc(m.workplace || '-')})</span><br/>
               <span class="card-sub" style="margin:0;">Dirección: ${esc(m.address || '-')} • Preferencia: ${esc(m.currencyPref || '-')} • Respaldo: ${esc(m.emergencyContact || '-')}</span>
             </div>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="window.__toggleApproveMember('${esc(m.email)}')">
-              ${m.kycApproved ? 'Quitar aprobación' : 'Aprobar perfil'}
-            </button>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="window.__toggleApproveMember('${esc(m.email)}')">
+                ${m.kycApproved ? 'Quitar aprobación' : 'Aprobar perfil'}
+              </button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="window.__deleteMember('${esc(m.email)}')">
+                Quitar usuario
+              </button>
+            </div>
           </div>
           <p class="card-sub" style="margin:8px 0 0;">
             ${m.cedulaDocUrl ? `<a href="${esc(m.cedulaDocUrl)}" target="_blank" rel="noopener noreferrer">Ver Cédula</a> • ` : ''}
@@ -1184,6 +1062,8 @@
       `).join('') : `<p class="card-sub">No hay participantes registrados todavía.</p>`;
 
       const c = state.config;
+      document.getElementById('cfgAnnouncementTitle').value = c.announcementTitle || 'Avisos y Novedades';
+      document.getElementById('cfgAnnouncementText').value = c.announcementText || '';
       document.getElementById('cfgBcvRate').value = c.bcvRate || 50.0;
       document.getElementById('cfgBgGif').value = c.bgGif || '';
       document.getElementById('cfgAdminNotifyEmail').value = c.adminNotifyEmail || '';
@@ -1203,6 +1083,93 @@
       document.getElementById('cfgSecretPin').value = c.secretPin || '1234';
     }
 
+    window.__joinCooperative = async function(groupId) {
+      const email = state.currentEmail;
+      if (!email) return;
+      const grp = state.cooperatives.find(g => g.id === groupId);
+      if (!grp) return;
+      if ((grp.slots || []).some(s => s.email === email)) {
+        notify('Ya tienes un cupo asignado en este grupo.');
+        return;
+      }
+      const freeSlot = (grp.slots || []).find(s => !s.email);
+      if (!freeSlot) {
+        notify('No quedan cupos disponibles en este grupo.');
+        return;
+      }
+      freeSlot.email = email;
+      freeSlot.assignedAt = new Date().toISOString();
+      saveState();
+      renderWorkspace();
+      notify(`Cupo #${freeSlot.slotNumber} asignado en ${grp.title}.`);
+      const m = state.members[email];
+      notifyAdminAlert(`Cupo #${freeSlot.slotNumber} tomado en ${grp.title} por ${m?.nombre || email}`);
+      try {
+        await backupToGitHub({ members: state.members, cooperatives: state.cooperatives }, state.config);
+      } catch (e) {
+        console.warn(e);
+      }
+    };
+
+    window.__toggleApproveMember = async function(email) {
+      const m = state.members[email];
+      if (!m) return;
+      m.kycApproved = !m.kycApproved;
+      saveState();
+      renderWorkspace();
+      renderAdminTabs();
+      notify(`Estado de ${m.nombre} actualizado.`);
+      try {
+        await backupToGitHub({ members: state.members, cooperatives: state.cooperatives }, state.config);
+      } catch (e) {
+        console.warn(e);
+      }
+    };
+
+    window.__editCooperative = async function(groupId) {
+      const grp = (state.cooperatives || []).find(g => g.id === groupId);
+      if (!grp) return;
+
+      const newTitle = prompt('Nuevo nombre de la cooperativa o publicación:', grp.title);
+      if (newTitle === null) return;
+      const cleanTitle = newTitle.trim();
+      if (!cleanTitle) {
+        notify('El nombre no puede quedar vacío.');
+        return;
+      }
+
+      const currentAmount = Number(grp.quotaAmount ?? grp.quotaUsd ?? 0);
+      const newAmountRaw = prompt(
+        `Nuevo monto de cuota (${grp.currency === 'BS' ? 'en Bs.' : 'en USD'}):`,
+        String(currentAmount)
+      );
+      if (newAmountRaw === null) return;
+      const newAmount = parseFloat(newAmountRaw);
+      if (isNaN(newAmount) || newAmount <= 0) {
+        notify('Ingresa un monto válido mayor que cero.');
+        return;
+      }
+
+      grp.title = cleanTitle;
+      grp.quotaAmount = newAmount;
+      if (grp.currency === 'BS') {
+        grp.amountBs = newAmount;
+      } else {
+        grp.quotaUsd = newAmount;
+        grp.amountUsd = newAmount;
+      }
+
+      saveState();
+      renderAdminTabs();
+      renderWorkspace();
+      notify('Publicación actualizada.');
+      try {
+        await backupToGitHub({ members: state.members, cooperatives: state.cooperatives }, state.config);
+      } catch (e) {
+        console.warn(e);
+      }
+    };
+
     window.__deleteCooperative = async function(groupId) {
       state.cooperatives = (state.cooperatives || []).filter(g => g.id !== groupId);
       saveState();
@@ -1215,6 +1182,7 @@
         console.warn(e);
       }
     };
+
     window.__removeSlotMember = async function(groupId, slotNumber) {
       const grp = (state.cooperatives || []).find(g => g.id === groupId);
       if (!grp) return;
@@ -1266,21 +1234,6 @@
       renderAdminTabs();
       renderWorkspace();
       notify('Usuario quitado del sistema.');
-      try {
-        await backupToGitHub({ members: state.members, cooperatives: state.cooperatives }, state.config);
-      } catch (e) {
-        console.warn(e);
-      }
-    };
-
-    window.__toggleApproveMember = async function(email) {
-      const m = state.members[email];
-      if (!m) return;
-      m.kycApproved = !m.kycApproved;
-      saveState();
-      renderWorkspace();
-      renderAdminTabs();
-      notify(`Estado de ${m.nombre} actualizado.`);
       try {
         await backupToGitHub({ members: state.members, cooperatives: state.cooperatives }, state.config);
       } catch (e) {
@@ -1460,46 +1413,58 @@
         }
       });
 
-      document.getElementById('secretAdminTrigger').addEventListener('dblclick', openSecretModal);
-      document.getElementById('btnCloseSecretModal').addEventListener('click', () => {
-        document.getElementById('secretModal').classList.add('hidden');
+      document.querySelectorAll('[data-mtab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-mtab]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('mTabProfile').classList.toggle('hidden', btn.dataset.mtab !== 'mTabProfile');
+          document.getElementById('mTabGroups').classList.toggle('hidden', btn.dataset.mtab !== 'mTabGroups');
+        });
       });
 
-      document.getElementById('btnUnlockSecretPanel').addEventListener('click', () => {
-        const pin = document.getElementById('secretPinInput').value.trim();
-        if (pin !== (state.config.secretPin || '1234')) {
-          notify('PIN secreto incorrecto.');
-          return;
+      document.getElementById('brandTrigger').addEventListener('dblclick', () => {
+        const pin = prompt('Ingresa el PIN de administración:');
+        if (pin === null) return;
+        if (pin.trim() === (state.config.secretPin || '1234')) {
+          document.getElementById('secretAdminPanel').classList.remove('hidden');
+          renderAdminTabs();
+          notify('Panel de administración abierto.');
+        } else {
+          notify('PIN incorrecto.');
         }
-        document.getElementById('secretPinBox').classList.add('hidden');
-        document.getElementById('secretAdminContent').classList.remove('hidden');
-        renderAdminTabs();
+      });
+
+      document.getElementById('btnCloseSecretPanel').addEventListener('click', () => {
+        document.getElementById('secretAdminPanel').classList.add('hidden');
       });
 
       document.querySelectorAll('[data-stab]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const target = btn.getAttribute('data-stab');
-          ['sTabGroups', 'sTabMembers', 'sTabStorage'].forEach(id => {
-            document.getElementById(id).classList.toggle('hidden', id !== target);
-          });
-          document.querySelectorAll('[data-stab]').forEach(b => {
-            b.classList.toggle('btn-primary', b === btn);
-            b.classList.toggle('btn-secondary', b !== btn);
-          });
+          document.querySelectorAll('[data-stab]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('sTabGroups').classList.toggle('hidden', btn.dataset.stab !== 'sTabGroups');
+          document.getElementById('sTabMembers').classList.toggle('hidden', btn.dataset.stab !== 'sTabMembers');
+          document.getElementById('sTabStorage').classList.toggle('hidden', btn.dataset.stab !== 'sTabStorage');
         });
       });
 
       document.getElementById('btnCreateCooperative').addEventListener('click', async () => {
         const title = document.getElementById('grpTitle').value.trim();
         const frequency = document.getElementById('grpFrequency').value;
-        const quotaUsd = parseFloat(document.getElementById('grpQuotaUsd').value);
+        const rawUsd = parseFloat(document.getElementById('grpAmountUsd').value);
+        const rawBs = parseFloat(document.getElementById('grpAmountBs').value);
+        const hasUsd = !isNaN(rawUsd) && rawUsd > 0;
+        const hasBs = !isNaN(rawBs) && rawBs > 0;
         const totalSlots = parseInt(document.getElementById('grpSlots').value, 10);
         const startDate = document.getElementById('grpStartDate').value;
 
-        if (!title || isNaN(quotaUsd) || quotaUsd <= 0 || isNaN(totalSlots) || totalSlots < 2) {
-          notify('Completa el nombre, cuota en USD y al menos 2 cupos.');
+        if (!title || (!hasUsd && !hasBs) || isNaN(totalSlots) || totalSlots < 2) {
+          notify('Completa el nombre, al menos un monto (en USD o en Bs.) y al menos 2 cupos.');
           return;
         }
+
+        const currency = hasBs && !hasUsd ? 'BS' : 'USD';
+        const quotaAmount = currency === 'BS' ? rawBs : rawUsd;
 
         const slots = [];
         for (let i = 1; i <= totalSlots; i++) {
@@ -1510,17 +1475,25 @@
           id: 'COOP-' + Math.floor(1000 + Math.random() * 9000),
           title,
           frequency,
-          quotaUsd,
+          currency,
+          quotaAmount,
+          amountUsd: hasUsd ? rawUsd : 0,
+          amountBs: hasBs ? rawBs : 0,
           totalSlots,
           startDate,
           slots,
           createdAt: new Date().toLocaleDateString()
         });
 
+        document.getElementById('grpTitle').value = '';
+        document.getElementById('grpAmountUsd').value = '';
+        document.getElementById('grpAmountBs').value = '';
+        document.getElementById('grpSlots').value = '';
+
         saveState();
         renderAdminTabs();
         renderWorkspace();
-        notify('Cooperativa publicada.');
+        notify('Cooperativa agregada y publicada.');
         try {
           await backupToGitHub({ members: state.members, cooperatives: state.cooperatives }, state.config);
         } catch (e) {
@@ -1528,10 +1501,14 @@
         }
       });
 
-      document.getElementById('btnSaveAllConfig').addEventListener('click', () => {
+      document.getElementById('btnSaveAllConfig').addEventListener('click', async () => {
         const c = state.config;
-        const bcv = parseFloat(document.getElementById('cfgBcvRate').value);
-        if (!isNaN(bcv) && bcv > 0) c.bcvRate = bcv;
+        c.announcementTitle = document.getElementById('cfgAnnouncementTitle').value.trim() || 'Avisos y Novedades';
+        c.announcementText = document.getElementById('cfgAnnouncementText').value.trim();
+
+        const rateVal = parseFloat(document.getElementById('cfgBcvRate').value);
+        if (!isNaN(rateVal) && rateVal > 0) c.bcvRate = rateVal;
+
         c.bgGif = document.getElementById('cfgBgGif').value.trim();
         c.adminNotifyEmail = document.getElementById('cfgAdminNotifyEmail').value.trim();
         c.ejsService = document.getElementById('cfgEjsService').value.trim();
@@ -1547,22 +1524,28 @@
         c.ghRepo = document.getElementById('cfgGhRepo').value.trim();
         c.ghPath = document.getElementById('cfgGhPath').value.trim() || 'expedientes_cooperativas.json';
         c.ghToken = document.getElementById('cfgGhToken').value.trim();
-        c.secretPin = document.getElementById('cfgSecretPin').value.trim() || '1234';
+
+        const newPin = document.getElementById('cfgSecretPin').value.trim();
+        if (newPin) c.secretPin = newPin;
+
         saveState();
         applyAppearanceAndBcv();
         renderWorkspace();
-        notify('Configuración y tasa BCV guardadas.');
+        renderAdminTabs();
+        notify('Configuración guardada.');
+        try {
+          await backupToGitHub({ members: state.members, cooperatives: state.cooperatives }, state.config);
+        } catch (e) {
+          console.warn(e);
+        }
       });
 
       document.getElementById('btnBackupNow').addEventListener('click', async () => {
         try {
-          await backupToGitHub(
-            { members: state.members, cooperatives: state.cooperatives, updatedAt: new Date().toISOString() },
-            state.config
-          );
+          await backupToGitHub({ members: state.members, cooperatives: state.cooperatives }, state.config);
           notify('Respaldo guardado en GitHub.');
         } catch (err) {
-          notify('Error en respaldo: ' + (err.message || 'revisa datos de GitHub'));
+          notify('Error en respaldo: ' + (err.message || 'revisa los datos de GitHub'));
         }
       });
     });
