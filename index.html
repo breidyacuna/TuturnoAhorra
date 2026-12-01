@@ -190,7 +190,7 @@
     }
 
     .bcv-result-display {
-      margin-top: 10px;
+      margin-top: 6px;
       padding: 14px 16px;
       border-radius: 14px;
       background: rgba(255, 255, 255, 0.95);
@@ -231,36 +231,49 @@
       border-color: var(--primary);
     }
 
-    .terms-box {
-      max-height: 170px;
-      overflow-y: auto;
-      padding: 14px;
-      border-radius: 14px;
-      background: #faf7ff;
-      border: 1px solid var(--border);
-      font-size: 0.86rem;
-      margin-bottom: 10px;
-    }
-
-    .terms-check {
+    .terms-trigger-row {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
+      justify-content: space-between;
       gap: 10px;
-      padding: 11px 13px;
-      border-radius: 13px;
+      flex-wrap: wrap;
+      padding: 12px 14px;
+      border-radius: 14px;
       background: var(--soft-pink);
       border: 1px solid var(--border);
       margin-bottom: 16px;
-      cursor: pointer;
-      font-size: 0.88rem;
     }
 
-    .terms-check input[type="checkbox"] {
+    .terms-check-inline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .terms-check-inline input[type="checkbox"] {
       width: 18px;
       height: 18px;
       flex: 0 0 18px;
-      margin: 2px 0 0;
+      margin: 0;
       accent-color: var(--primary);
+    }
+
+    .terms-modal-body {
+      background: #faf7ff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+
+    .terms-modal-body p {
+      margin-bottom: 10px;
     }
 
     .btn {
@@ -399,25 +412,19 @@
   </header>
 
   <main>
-    <!-- CALCULADORA RÁPIDA USD -> BOLÍVARES BCV -->
+    <!-- CALCULADORA RÁPIDA USD -> BOLÍVARES BCV (SOLO MONTO EN DÓLARES VISIBLE) -->
     <section class="bcv-calc-box">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
         <div>
           <h2 style="font-size:1.12rem; font-weight:800; color:var(--primary-dark);">Calculadora de Cuota / Pago en Bolívares (Tasa BCV)</h2>
-          <p class="card-sub" style="margin-bottom:0;">Escribe el monto en dólares (USD) y consulta al instante el equivalente en bolívares según la tasa del Banco Central de Venezuela.</p>
+          <p class="card-sub" style="margin-bottom:0;">Escribe la cantidad en dólares (USD) y verás automáticamente cuánto es en bolívares según la tasa del Banco Central de Venezuela.</p>
         </div>
-        <span class="badge badge-ok" id="bcvRateBadge">Tasa BCV activa: Bs. 0,00</span>
+        <span class="badge badge-ok" id="bcvRateBadge">Tasa BCV del día: Bs. 0,00</span>
       </div>
 
-      <div class="grid-2">
-        <div>
-          <label for="calcUsdInput">Monto a pagar en Dólares (USD)</label>
-          <input type="number" step="0.01" min="0" id="calcUsdInput" placeholder="Ej: 10" autocomplete="off" />
-        </div>
-        <div>
-          <label for="calcBcvRateInput">Tasa del Banco Central de Venezuela (Bs. por USD)</label>
-          <input type="number" step="0.01" min="0.01" id="calcBcvRateInput" placeholder="Ej: 50.00" autocomplete="off" />
-        </div>
+      <div>
+        <label for="calcUsdInput">Cantidad a pagar en Dólares (USD)</label>
+        <input type="number" step="0.01" min="0" id="calcUsdInput" placeholder="Ej: 10" value="" autocomplete="off" />
       </div>
 
       <div class="bcv-result-display">
@@ -425,7 +432,6 @@
           <span style="font-size:0.84rem; color:var(--muted); display:block;">Total a pagar en Bolívares:</span>
           <span class="bs-amount" id="calcBsResult">Bs. 0,00</span>
         </div>
-        <button type="button" class="btn btn-secondary btn-sm" id="btnSaveQuickBcv">Actualizar tasa BCV</button>
       </div>
     </section>
 
@@ -468,51 +474,47 @@
 
       <div id="registerPanel">
         <h2 class="card-title">Bienvenida a TuTurnoAhorra — Registro Inicial</h2>
-        <p class="card-sub">Completa tus datos básicos, acepta los términos y valida tu correo con un código de 6 dígitos.</p>
+        <p class="card-sub">Completa tus datos básicos, lee y acepta los términos y valida tu correo con un código de 6 dígitos.</p>
 
         <div class="grid-2">
           <div>
             <label for="regNombre">Nombre</label>
-            <input type="text" id="regNombre" placeholder="Tu nombre" autocomplete="off" />
+            <input type="text" id="regNombre" placeholder="Tu nombre" value="" autocomplete="off" />
           </div>
           <div>
             <label for="regApellido">Apellido</label>
-            <input type="text" id="regApellido" placeholder="Tu apellido" autocomplete="off" />
+            <input type="text" id="regApellido" placeholder="Tu apellido" value="" autocomplete="off" />
           </div>
         </div>
 
         <div class="grid-2">
           <div>
             <label for="regCedula">Cédula de identidad</label>
-            <input type="text" id="regCedula" placeholder="V-12345678" autocomplete="off" />
+            <input type="text" id="regCedula" placeholder="V-12345678" value="" autocomplete="off" />
           </div>
           <div>
             <label for="regTelefono">Número de teléfono</label>
-            <input type="text" id="regTelefono" placeholder="0412-0000000" autocomplete="off" />
+            <input type="text" id="regTelefono" placeholder="0412-0000000" value="" autocomplete="off" />
           </div>
         </div>
 
         <label for="regEmail">Correo electrónico</label>
-        <input type="email" id="regEmail" placeholder="correo@ejemplo.com" value="" autocomplete="off" />
+        <input type="email" id="regEmail" name="new_member_email_field" placeholder="correo@ejemplo.com" value="" autocomplete="new-password" />
 
-        <div class="terms-box">
-          <strong>Términos, Condiciones y Políticas de TuTurnoAhorra</strong>
-          <p style="margin-top:6px;">1. <strong>Base en Dólares y Tasa BCV:</strong> Los montos de referencia se manejan en USD y, al pagar en bolívares, se calculan según la tasa vigente del Banco Central de Venezuela (BCV) acordada para el ciclo.</p>
-          <p style="margin-top:6px;">2. <strong>Compromiso de Turno y Puntualidad:</strong> Al tomar un puesto o turno en una cooperativa o sane, la participante asume el compromiso de aportar en la fecha programada y respetar el día de entrega correspondiente.</p>
-          <p style="margin-top:6px;">3. <strong>Incumplimiento, Mora o Desaparición:</strong> Los atrasos injustificados, el incumplimiento de cuotas o la falta de respuesta tras cobrar o durante el ciclo conllevan penalizaciones, suspensión del turno, registro en el expediente y acciones correspondientes para proteger al grupo.</p>
-          <p style="margin-top:6px;">4. <strong>Veracidad de Datos:</strong> La información de identidad, RIF, dirección y actividad laboral debe ser real y verificable para participar en los grupos.</p>
+        <!-- BOTÓN PARA ABRIR TÉRMINOS Y CONDICIONES EN VENTANA APARTE -->
+        <div class="terms-trigger-row">
+          <label class="terms-check-inline" for="acceptTermsCheckbox">
+            <input type="checkbox" id="acceptTermsCheckbox" />
+            <span>Acepto los <strong>Términos, Condiciones y Políticas</strong> de TuTurnoAhorra.</span>
+          </label>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnOpenTermsModal">Leer términos y condiciones</button>
         </div>
-
-        <label class="terms-check" for="acceptTermsCheckbox">
-          <input type="checkbox" id="acceptTermsCheckbox" />
-          <span>He leído y acepto los <strong>Términos, Condiciones y Políticas</strong>, incluyendo las reglas de turnos, conversión a tasa BCV y consecuencias por incumplimiento.</span>
-        </label>
 
         <button type="button" class="btn btn-primary" id="btnSendOtp">Enviar código de verificación</button>
 
         <div id="otpBox" class="hidden" style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
           <label for="otpInput">Ingresa el código de 6 dígitos</label>
-          <input type="text" id="otpInput" maxlength="6" placeholder="123456" autocomplete="off" />
+          <input type="text" id="otpInput" maxlength="6" placeholder="123456" value="" autocomplete="off" />
           <button type="button" class="btn btn-primary" id="btnVerifyOtp">Confirmar código y crear cuenta</button>
         </div>
       </div>
@@ -521,7 +523,7 @@
         <h2 class="card-title">Ingresar con tu correo electrónico</h2>
         <p class="card-sub">Entra con tu correo para completar tu verificación de perfil y ver tus cooperativas.</p>
         <label for="loginEmailInput">Correo electrónico</label>
-        <input type="email" id="loginEmailInput" placeholder="correo@ejemplo.com" value="" autocomplete="off" />
+        <input type="email" id="loginEmailInput" name="member_login_email_field" placeholder="correo@ejemplo.com" value="" autocomplete="new-password" />
         <button type="button" class="btn btn-primary" id="btnLoginOnlyEmail">Entrar con mi correo</button>
       </div>
     </section>
@@ -605,6 +607,28 @@
     </section>
   </main>
 
+  <!-- VENTANA APARTE (MODAL) DE TÉRMINOS Y CONDICIONES -->
+  <div id="termsModal" class="modal-bg hidden">
+    <div class="modal-card" style="max-width:640px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h2 class="card-title" style="margin-bottom:0;">Términos, Condiciones y Políticas — TuTurnoAhorra</h2>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnCloseTermsModal">Cerrar</button>
+      </div>
+
+      <div class="terms-modal-body">
+        <p><strong>1. Base en Dólares y Tasa BCV:</strong> Los montos de referencia en TuTurnoAhorra se manejan en dólares (USD). Al realizar aportes en bolívares, el monto se calcula según la tasa oficial del Banco Central de Venezuela (BCV) vigente publicada en la plataforma para el ciclo correspondiente.</p>
+        <p><strong>2. Compromiso de Turno y Puntualidad:</strong> Al reservar y aceptar un puesto en una cooperativa o sane, cada participante se compromete a realizar sus aportes puntualmente en las fechas acordadas y a respetar el calendario de entrega de cada turno.</p>
+        <p><strong>3. Incumplimiento, Mora o Abandono:</strong> Los retrasos injustificados, el incumplimiento de cuotas o la falta de comunicación tras haber recibido un turno o durante el desarrollo de la cooperativa implicarán penalizaciones, suspensión inmediata, registro en el historial de cumplimiento y las medidas administrativas o legales necesarias para proteger el capital del grupo.</p>
+        <p><strong>4. Veracidad de Documentos y Datos Personales:</strong> La información suministrada (cédula de identidad, selfie, RIF, dirección exacta, lugar de trabajo y contacto de respaldo) debe ser auténtica y verificable. TuTurnoAhorra se reserva el derecho de aprobar o rechazar solicitudes que no cumplan con los requisitos de seguridad.</p>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-secondary" id="btnCancelTermsModal">Cancelar</button>
+        <button type="button" class="btn btn-primary" id="btnConfirmTermsModal">He leído y acepto las condiciones</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL SECRETO DE ADMINISTRACIÓN (DOBLE CLIC EN EL LOGO TUTURNOAHOORA) -->
   <div id="secretModal" class="modal-bg hidden">
     <div class="modal-card">
@@ -614,9 +638,9 @@
       </div>
 
       <div id="secretPinBox">
-        <p class="card-sub">Ingresa el PIN secreto para administrar cooperativas, participantes y expedientes (PIN inicial: <strong>1234</strong>).</p>
+        <p class="card-sub">Ingresa el PIN secreto para administrar la tasa BCV, cooperativas, participantes y expedientes (PIN inicial: <strong>1234</strong>).</p>
         <label for="secretPinInput">PIN Secreto</label>
-        <input type="password" id="secretPinInput" placeholder="1234" autocomplete="off" />
+        <input type="password" id="secretPinInput" placeholder="1234" value="" autocomplete="new-password" />
         <button type="button" class="btn btn-primary" id="btnUnlockSecretPanel">Acceder</button>
       </div>
 
@@ -624,7 +648,7 @@
         <div class="tabs">
           <button type="button" class="btn btn-primary btn-sm" data-stab="sTabGroups">Crear cooperativas</button>
           <button type="button" class="btn btn-secondary btn-sm" data-stab="sTabMembers">Expedientes y verificación</button>
-          <button type="button" class="btn btn-secondary btn-sm" data-stab="sTabStorage">Tasa BCV, GIF y base de datos</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-stab="sTabStorage">Tasa BCV del día y base de datos</button>
         </div>
 
         <!-- TAB 1: CREAR COOPERATIVAS / SANES -->
@@ -671,12 +695,12 @@
           <div id="adminMembersList"></div>
         </div>
 
-        <!-- TAB 3: TASA BCV, GIF, EMAILJS, NOTIFICACIONES, FIREBASE, CLOUDINARY Y GITHUB -->
+        <!-- TAB 3: TASA BCV DEL DÍA, GIF, EMAILJS, FIREBASE, CLOUDINARY Y GITHUB -->
         <div id="sTabStorage" class="hidden">
-          <h3>Tasa BCV, Fondo GIF y Alertas Admin</h3>
+          <h3>Tasa BCV del Día, Fondo GIF y Alertas Admin</h3>
           <div class="grid-2">
             <div>
-              <label for="cfgBcvRate">Tasa BCV (Bs. por USD)</label>
+              <label for="cfgBcvRate">Tasa BCV del día (Bs. por USD)</label>
               <input type="number" step="0.01" min="0.01" id="cfgBcvRate" placeholder="Ej: 50.00" autocomplete="off" />
             </div>
             <div>
@@ -757,7 +781,7 @@
             </div>
           </div>
           <label for="cfgGhToken">Token de GitHub (ghp_...)</label>
-          <input type="password" id="cfgGhToken" placeholder="ghp_xxxxxxxxxxxx" autocomplete="off" />
+          <input type="password" id="cfgGhToken" placeholder="ghp_xxxxxxxxxxxx" autocomplete="new-password" />
 
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <button type="button" class="btn btn-primary" id="btnSaveAllConfig">Guardar configuración</button>
@@ -828,6 +852,13 @@
       syncMemberFirestore();
     }
 
+    function clearAuthInputs() {
+      ['regEmail', 'loginEmailInput'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+    }
+
     function notify(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
@@ -851,11 +882,7 @@
 
     function applyAppearanceAndBcv() {
       const rate = Number(state.config.bcvRate) > 0 ? Number(state.config.bcvRate) : 50.0;
-      document.getElementById('bcvRateBadge').textContent = `Tasa BCV activa: ${formatBs(rate)}`;
-      const rateInput = document.getElementById('calcBcvRateInput');
-      if (document.activeElement !== rateInput) {
-        rateInput.value = rate;
-      }
+      document.getElementById('bcvRateBadge').textContent = `Tasa BCV del día: ${formatBs(rate)}`;
       updateBsCalculation();
 
       const gifUrl = (state.config.bgGif || '').trim();
@@ -867,10 +894,9 @@
 
     function updateBsCalculation() {
       const usd = parseFloat(document.getElementById('calcUsdInput')?.value || 0);
-      const rate = parseFloat(document.getElementById('calcBcvRateInput')?.value || state.config.bcvRate || 50);
+      const rate = Number(state.config.bcvRate) > 0 ? Number(state.config.bcvRate) : 50.0;
       const safeUsd = isNaN(usd) || usd < 0 ? 0 : usd;
-      const safeRate = isNaN(rate) || rate <= 0 ? 50 : rate;
-      document.getElementById('calcBsResult').textContent = formatBs(safeUsd * safeRate);
+      document.getElementById('calcBsResult').textContent = formatBs(safeUsd * rate);
     }
 
     async function syncMemberFirestore() {
@@ -1014,6 +1040,7 @@
         authCard.classList.remove('hidden');
         ws.classList.add('hidden');
         btnLogout.classList.add('hidden');
+        clearAuthInputs();
         return;
       }
 
@@ -1189,22 +1216,28 @@
     };
 
     document.addEventListener('DOMContentLoaded', () => {
+      clearAuthInputs();
+      setTimeout(clearAuthInputs, 250);
       applyAppearanceAndBcv();
       renderWorkspace();
 
       document.getElementById('calcUsdInput').addEventListener('input', updateBsCalculation);
-      document.getElementById('calcBcvRateInput').addEventListener('input', updateBsCalculation);
-      document.getElementById('btnSaveQuickBcv').addEventListener('click', () => {
-        const val = parseFloat(document.getElementById('calcBcvRateInput').value);
-        if (isNaN(val) || val <= 0) {
-          notify('Ingresa una tasa BCV válida mayor a 0.');
-          return;
-        }
-        state.config.bcvRate = val;
-        saveState();
-        applyAppearanceAndBcv();
-        renderWorkspace();
-        notify(`Tasa BCV guardada: ${formatBs(val)}`);
+
+      // Modal Términos y Condiciones
+      document.getElementById('btnOpenTermsModal').addEventListener('click', () => {
+        document.getElementById('termsModal').classList.remove('hidden');
+      });
+      document.getElementById('btnCloseTermsModal').addEventListener('click', () => {
+        document.getElementById('termsModal').classList.add('hidden');
+      });
+      document.getElementById('btnCancelTermsModal').addEventListener('click', () => {
+        document.getElementById('termsModal').classList.add('hidden');
+      });
+      document.getElementById('btnConfirmTermsModal').addEventListener('click', () => {
+        const chk = document.getElementById('acceptTermsCheckbox');
+        if (chk) chk.checked = true;
+        document.getElementById('termsModal').classList.add('hidden');
+        notify('Términos y condiciones aceptados.');
       });
 
       document.getElementById('tabRegister').addEventListener('click', () => {
@@ -1214,6 +1247,7 @@
         document.getElementById('tabRegister').classList.remove('btn-secondary');
         document.getElementById('tabLogin').classList.add('btn-secondary');
         document.getElementById('tabLogin').classList.remove('btn-primary');
+        clearAuthInputs();
       });
 
       document.getElementById('tabLogin').addEventListener('click', () => {
@@ -1223,6 +1257,7 @@
         document.getElementById('tabLogin').classList.remove('btn-secondary');
         document.getElementById('tabRegister').classList.add('btn-secondary');
         document.getElementById('tabRegister').classList.remove('btn-primary');
+        clearAuthInputs();
       });
 
       document.getElementById('btnSendOtp').addEventListener('click', async () => {
@@ -1306,10 +1341,7 @@
 
       document.getElementById('btnLogoutUser').addEventListener('click', () => {
         state.currentEmail = null;
-        const regEl = document.getElementById('regEmail');
-        const logEl = document.getElementById('loginEmailInput');
-        if (regEl) regEl.value = '';
-        if (logEl) logEl.value = '';
+        clearAuthInputs();
         saveState();
         renderWorkspace();
       });
@@ -1446,7 +1478,7 @@
         saveState();
         applyAppearanceAndBcv();
         renderWorkspace();
-        notify('Configuración guardada.');
+        notify('Configuración y tasa BCV guardadas.');
       });
 
       document.getElementById('btnBackupNow').addEventListener('click', async () => {
