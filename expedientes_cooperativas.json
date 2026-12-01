@@ -2,6 +2,49 @@
   "members": {},
   "cooperatives": [
     {
+      "id": "COOP-9378",
+      "title": "COOPERATIVA INICIO DE AÑO",
+      "frequency": "Quincenal (cada 15 días)",
+      "quotaUsd": 10,
+      "totalSlots": 8,
+      "startDate": "2027-01-15",
+      "slots": [
+        {
+          "slotNumber": 1,
+          "email": ""
+        },
+        {
+          "slotNumber": 2,
+          "email": ""
+        },
+        {
+          "slotNumber": 3,
+          "email": ""
+        },
+        {
+          "slotNumber": 4,
+          "email": ""
+        },
+        {
+          "slotNumber": 5,
+          "email": ""
+        },
+        {
+          "slotNumber": 6,
+          "email": ""
+        },
+        {
+          "slotNumber": 7,
+          "email": ""
+        },
+        {
+          "slotNumber": 8,
+          "email": ""
+        }
+      ],
+      "createdAt": "1/12/2026"
+    },
+    {
       "id": "COOP-4862",
       "title": "COOPERATIVA INICIO DE AÑO",
       "frequency": "Quincenal (cada 15 días)",
