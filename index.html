@@ -1129,9 +1129,34 @@
       const groups = state.cooperatives || [];
       gBox.innerHTML = groups.length ? groups.map(g => {
         const taken = (g.slots || []).filter(s => s.email).length;
+        const isBs = g.currency === 'BS';
+        const amount = Number(g.quotaAmount ?? g.quotaUsd ?? 0);
+        const detalleMonto = isBs
+          ? `${formatBs(amount)} (Monto en Bs.)`
+          : `$${amount.toFixed(2)} (${formatBs(amount * rate)} BCV)`;
+
+        const slotsHtml = (g.slots || []).map(s => `
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-top:1px dashed var(--border); flex-wrap:wrap;">
+            <span style="font-size:0.84rem;"><strong>Turno #${s.slotNumber}:</strong> ${s.email ? esc(s.email) : '<em style="color:var(--muted);">Libre</em>'}</span>
+            ${s.email
+              ? `<button type="button" class="btn btn-secondary btn-sm" onclick="window.__removeSlotMember('${esc(g.id)}', ${s.slotNumber})">Quitar del turno</button>`
+              : `<button type="button" class="btn btn-secondary btn-sm" onclick="window.__assignSlotMember('${esc(g.id)}', ${s.slotNumber})">Poner correo</button>`
+            }
+          </div>
+        `).join('');
+
         return `
           <div class="item-card">
-            <strong>${esc(g.title)}</strong> (${esc(g.frequency)}) — Cuota $${Number(g.quotaUsd).toFixed(2)} (${formatBs(Number(g.quotaUsd) * rate)}) • Cupos ocupados: ${taken}/${g.totalSlots}
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+              <div>
+                <strong>${esc(g.title)}</strong> (${esc(g.frequency)}) — ${detalleMonto} • Cupos ocupados: ${taken}/${g.totalSlots}
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="window.__editCooperative('${esc(g.id)}')">Editar</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="window.__deleteCooperative('${esc(g.id)}')">Eliminar</button>
+              </div>
+            </div>
+            ${slotsHtml}
           </div>
         `;
       }).join('') : `<p class="card-sub">No hay cooperativas creadas todavía.</p>`;
@@ -1183,14 +1208,13 @@
       saveState();
       renderAdminTabs();
       renderWorkspace();
-      notify('Cooperativa quitada del sistema.');
+      notify('Cooperativa eliminada del sistema.');
       try {
         await backupToGitHub({ members: state.members, cooperatives: state.cooperatives }, state.config);
       } catch (e) {
         console.warn(e);
       }
     };
-
     window.__removeSlotMember = async function(groupId, slotNumber) {
       const grp = (state.cooperatives || []).find(g => g.id === groupId);
       if (!grp) return;
