@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html_code = '''<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
@@ -11,7 +11,7 @@
       --primary-light: #ede9fe;
       --accent: #ec4899;
       --bg: #1e1b4b;
-      --card: rgba(255, 255, 255, 0.92);
+      --card: rgba(255, 255, 255, 0.94);
       --text: #1e1b4b;
       --muted: #52527a;
       --border: #ddd6fe;
@@ -55,7 +55,7 @@
     }
 
     .container {
-      max-width: 980px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 20px 16px 64px;
     }
@@ -150,8 +150,8 @@
 
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
     }
 
     .grid-3 {
@@ -161,7 +161,7 @@
     }
 
     .vm-box {
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.78);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px;
@@ -318,6 +318,140 @@
       margin-bottom: 0;
     }
 
+    /* PERFIL DE USUARIO Y AVATAR CON ICONO DE EDICIÓN */
+    .profile-hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, var(--primary-light), #ffffff);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .profile-identity {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .avatar-wrapper {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+    }
+
+    .avatar-circle {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 3px solid #fff;
+      box-shadow: 0 6px 18px rgba(46, 16, 101, 0.22);
+    }
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatar-edit-btn {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      background: var(--primary-dark);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+      padding: 0;
+      font-size: 0.85rem;
+    }
+
+    .avatar-edit-btn:hover {
+      background: var(--primary);
+    }
+
+    /* REJILLAS DE PAGO MÓVIL Y DATOS PARA RECIBIR */
+    .payment-grid-card {
+      background: #f8f7ff;
+      border: 1px solid #c4b5fd;
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .payment-grid-card.receive-card {
+      background: #f0fdf4;
+      border-color: #86efac;
+    }
+
+    .data-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px dashed rgba(124, 58, 237, 0.2);
+      font-size: 0.9rem;
+    }
+
+    .data-line:last-of-type {
+      border-bottom: none;
+    }
+
+    /* SECUENCIA / LÍNEA DE TIEMPO DE REPORTES DE PAGO */
+    .timeline-list {
+      position: relative;
+      padding-left: 22px;
+      border-left: 3px solid var(--primary-light);
+      margin-top: 12px;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -30px;
+      top: 18px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 2px var(--primary-light);
+    }
+
+    .timeline-dot.ok { background: var(--ok); }
+    .timeline-dot.warn { background: var(--warn); }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -388,145 +522,303 @@
         </div>
       </div>
       <div class="header-actions">
-        <button type="button" class="btn btn-primary btn-sm hidden" id="btnReopenMemberPanel">Abrir mi panel</button>
-        <button type="button" class="btn btn-secondary btn-sm hidden" id="btnQuickLogout">Salir</button>
+        <button type="button" class="btn btn-secondary btn-sm hidden" id="btnBackToPublic">Inicio público</button>
+        <button type="button" class="btn btn-primary btn-sm hidden" id="btnGoToDashboard">Mi Panel</button>
+        <button type="button" class="btn btn-danger btn-sm hidden" id="btnQuickLogout">Cerrar sesión</button>
         <div class="rate-pill" id="bcvRateBadge">Tasa BCV del día: Bs 0,00</div>
       </div>
     </header>
 
-    <!-- BIENVENIDA / VISIÓN, MISIÓN Y OBJETIVO -->
-    <section class="card" id="welcomeSection">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
-        <h2 class="card-title" style="margin-bottom:0;" id="publicWelcomeTitle">Bienvenidas a TuTurnoAhorra</h2>
-        <span class="badge badge-base">Nuestra Propuesta</span>
-      </div>
-      <p class="card-sub" id="publicWelcomeIntro">
-        Creamos este espacio para organizar grupos de ahorro por turnos con claridad, acompañamiento y fechas definidas para cada etapa.
-      </p>
-      <div class="grid-3">
-        <div class="vm-box">
-          <h3>Objetivo</h3>
-          <p id="publicObjectiveText">Facilitar el ahorro colectivo ordenado por turnos para que cada participante alcance metas puntuales sin endeudamiento informal.</p>
+    <!-- ===================================================================== -->
+    <!-- VISTA 1: PÁGINA DE INICIO PÚBLICA Y REGISTRO / INICIO DE SESIÓN       -->
+    <!-- ===================================================================== -->
+    <main id="publicLandingView">
+      <!-- BIENVENIDA / VISIÓN, MISIÓN Y OBJETIVO -->
+      <section class="card" id="welcomeSection">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+          <h2 class="card-title" style="margin-bottom:0;" id="publicWelcomeTitle">Bienvenidas a TuTurnoAhorra</h2>
+          <span class="badge badge-base">Nuestra Propuesta</span>
         </div>
-        <div class="vm-box">
-          <h3>Misión</h3>
-          <p id="publicMissionText">Acompañar cada ciclo de ahorro con reglas claras, registro ordenado de turnos, verificación de comprobantes y respaldo transparente.</p>
-        </div>
-        <div class="vm-box">
-          <h3>Visión</h3>
-          <p id="publicVisionText">Consolidar una comunidad de ahorro confiable y accesible donde el compromiso mutuo impulse el crecimiento personal y familiar.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- PANEL DE ANUNCIOS / AVISOS Y NOVEDADES + CUPOS AUTOMÁTICOS EN INICIO -->
-    <section class="card" id="announcementSection">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
-        <h2 class="card-title" style="margin-bottom:0;" id="publicAnnouncementTitle">Avisos y Novedades</h2>
-        <span class="badge badge-base">Información Oficial</span>
-      </div>
-      <p class="card-sub" style="white-space:pre-line;" id="publicAnnouncementText">
-        Bienvenidas a TuTurnoAhorra. Revisa los grupos disponibles, mantén tu perfil verificado y respeta las fechas de cada turno.
-      </p>
-      <div id="publicLiveSlotsBox"></div>
-    </section>
-
-    <!-- CALCULADORA RÁPIDA PÚBLICA (SOLO USD -> BS) -->
-    <section class="card" id="publicCalculatorCard">
-      <h2 class="card-title">Calculadora de Equivalencia en Bolívares</h2>
-      <p class="card-sub">Consulta cuánto equivale un monto en dólares según la tasa BCV vigente.</p>
-      <div class="calc-box">
-        <label for="calcUsdInput">Cantidad a pagar en Dólares (USD)</label>
-        <input type="text" inputmode="decimal" id="calcUsdInput" placeholder="Ej: 20" autocomplete="off" />
-        <div style="font-size:0.85rem; color:var(--muted);">Equivalente estimado en Bolívares:</div>
-        <div class="calc-result" id="calcBsResult">Bs 0,00</div>
-      </div>
-    </section>
-
-    <!-- ACCESO DE PARTICIPANTES -->
-    <section class="card" id="authCard">
-      <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-primary btn-sm" id="tabRegister">Registrarme y validar correo</button>
-        <button type="button" class="btn btn-secondary btn-sm" id="tabLogin">Ya tengo cuenta (entrar con mi correo)</button>
-      </div>
-
-      <div id="registerPanel">
-        <h2 class="card-title">Crear cuenta de participante</h2>
-        <p class="card-sub">Te enviaremos un código de 6 dígitos a tu correo para abrir tu panel privado.</p>
-        <div class="grid-2">
-          <div>
-            <label for="regNombre">Nombres</label>
-            <input type="text" id="regNombre" placeholder="Ej: María" autocomplete="given-name" />
+        <p class="card-sub" id="publicWelcomeIntro">
+          Creamos este espacio para organizar grupos de ahorro por turnos con claridad, acompañamiento y fechas definidas para cada etapa.
+        </p>
+        <div class="grid-3">
+          <div class="vm-box">
+            <h3>Objetivo</h3>
+            <p id="publicObjectiveText">Facilitar el ahorro colectivo ordenado por turnos para que cada participante alcance metas puntuales sin endeudamiento informal.</p>
           </div>
-          <div>
-            <label for="regApellido">Apellidos</label>
-            <input type="text" id="regApellido" placeholder="Ej: Pérez" autocomplete="family-name" />
+          <div class="vm-box">
+            <h3>Misión</h3>
+            <p id="publicMissionText">Acompañar cada ciclo de ahorro con reglas claras, registro ordenado de turnos, verificación de comprobantes y respaldo transparente.</p>
+          </div>
+          <div class="vm-box">
+            <h3>Visión</h3>
+            <p id="publicVisionText">Consolidar una comunidad de ahorro confiable y accesible donde el compromiso mutuo impulse el crecimiento personal y familiar.</p>
           </div>
         </div>
-        <div class="grid-2">
-          <div>
-            <label for="regCedula">Cédula de identidad</label>
-            <input type="text" id="regCedula" placeholder="Ej: V-12345678" autocomplete="off" />
+      </section>
+
+      <!-- PANEL DE ANUNCIOS / AVISOS Y NOVEDADES + CUPOS AUTOMÁTICOS EN INICIO -->
+      <section class="card" id="announcementSection">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
+          <h2 class="card-title" style="margin-bottom:0;" id="publicAnnouncementTitle">Avisos y Novedades</h2>
+          <span class="badge badge-base">Información Oficial</span>
+        </div>
+        <p class="card-sub" style="white-space:pre-line;" id="publicAnnouncementText">
+          Bienvenidas a TuTurnoAhorra. Revisa los grupos disponibles, mantén tu perfil verificado y respeta las fechas de cada turno.
+        </p>
+        <div id="publicLiveSlotsBox"></div>
+      </section>
+
+      <!-- CALCULADORA RÁPIDA PÚBLICA (SOLO USD -> BS) -->
+      <section class="card" id="publicCalculatorCard">
+        <h2 class="card-title">Calculadora de Equivalencia en Bolívares</h2>
+        <p class="card-sub">Consulta cuánto equivale un monto en dólares según la tasa BCV vigente.</p>
+        <div class="calc-box">
+          <label for="calcUsdInput">Cantidad a pagar en Dólares (USD)</label>
+          <input type="text" inputmode="decimal" id="calcUsdInput" placeholder="Ej: 20" autocomplete="off" />
+          <div style="font-size:0.85rem; color:var(--muted);">Equivalente estimado en Bolívares:</div>
+          <div class="calc-result" id="calcBsResult">Bs 0,00</div>
+        </div>
+      </section>
+
+      <!-- ACCESO DE PARTICIPANTES (REGISTRO CON CONTRASEÑA + LOGIN CORREO Y CONTRASEÑA) -->
+      <section class="card" id="authCard">
+        <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" id="tabRegister">Crear cuenta nueva</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="tabLogin">Iniciar sesión (correo y contraseña)</button>
+        </div>
+
+        <div id="registerPanel">
+          <h2 class="card-title">Registro de participante</h2>
+          <p class="card-sub">Crea tu cuenta con tu correo y contraseña. Validaremos tu correo con un código de 6 dígitos y pasarás directo a tu página personal.</p>
+          <div class="grid-2">
+            <div>
+              <label for="regNombre">Nombres</label>
+              <input type="text" id="regNombre" placeholder="Ej: María" autocomplete="given-name" />
+            </div>
+            <div>
+              <label for="regApellido">Apellidos</label>
+              <input type="text" id="regApellido" placeholder="Ej: Pérez" autocomplete="family-name" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label for="regCedula">Cédula de identidad</label>
+              <input type="text" id="regCedula" placeholder="Ej: V-12345678" autocomplete="off" />
+            </div>
+            <div>
+              <label for="regTelefono">Teléfono / WhatsApp</label>
+              <input type="tel" id="regTelefono" placeholder="Ej: 0414-0000000" autocomplete="tel" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label for="regEmail">Correo electrónico</label>
+              <input type="email" id="regEmail" placeholder="tu-correo@ejemplo.com" autocomplete="email" />
+            </div>
+            <div>
+              <label for="regAvatarFile">Foto de perfil (opcional)</label>
+              <input type="file" id="regAvatarFile" accept="image/*" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div>
+              <label for="regPassword">Crea tu contraseña (mínimo 4 caracteres)</label>
+              <input type="password" id="regPassword" placeholder="••••••••" autocomplete="new-password" />
+            </div>
+            <div>
+              <label for="regPasswordConfirm">Confirma tu contraseña</label>
+              <input type="password" id="regPasswordConfirm" placeholder="••••••••" autocomplete="new-password" />
+            </div>
+          </div>
+
+          <div class="terms-row">
+            <label class="terms-check-label" for="acceptTermsCheckbox">
+              <input type="checkbox" id="acceptTermsCheckbox" />
+              <span>Acepto los Términos y Condiciones de TuTurnoAhorra</span>
+            </label>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnOpenTermsModal">Leer términos y condiciones</button>
+          </div>
+
+          <button type="button" class="btn btn-primary" id="btnSendOtp">Enviar código de verificación</button>
+
+          <div id="otpBox" class="hidden" style="margin-top:14px; padding-top:14px; border-top:1px dashed var(--border);">
+            <label for="otpInput">Código de 6 dígitos enviado a tu correo</label>
+            <input type="text" id="otpInput" maxlength="6" placeholder="123456" autocomplete="one-time-code" />
+            <button type="button" class="btn btn-primary" id="btnVerifyOtp">Validar código y entrar a mi página</button>
+          </div>
+        </div>
+
+        <div id="loginPanel" class="hidden">
+          <h2 class="card-title">Iniciar sesión</h2>
+          <p class="card-sub">Ingresa tu correo electrónico y tu contraseña para entrar a tu página personal.</p>
+          <div class="grid-2">
+            <div>
+              <label for="loginEmailInput">Correo electrónico</label>
+              <input type="email" id="loginEmailInput" placeholder="tu-correo@ejemplo.com" autocomplete="email" />
+            </div>
+            <div>
+              <label for="loginPasswordInput">Contraseña</label>
+              <input type="password" id="loginPasswordInput" placeholder="••••••••" autocomplete="current-password" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" id="btnLoginWithPassword">Entrar a mi página</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 2: PÁGINA COMPLETA DEL PARTICIPANTE (REJILLAS + SECUENCIA)      -->
+    <!-- ===================================================================== -->
+    <section id="memberPageView" class="hidden">
+      <!-- ENCABEZADO DEL PERFIL CON AVATAR E ÍCONO PARA EDITAR PERFIL -->
+      <div class="profile-hero">
+        <div class="profile-identity">
+          <div class="avatar-wrapper">
+            <div class="avatar-circle" id="memberAvatarCircle">TA</div>
+            <button type="button" class="avatar-edit-btn" id="btnQuickEditProfileIcon" title="Editar foto y datos de mi perfil" aria-label="Editar perfil">✏️</button>
+            <input type="file" id="quickAvatarInput" accept="image/*" class="hidden" />
           </div>
           <div>
-            <label for="regTelefono">Teléfono / WhatsApp</label>
-            <input type="tel" id="regTelefono" placeholder="Ej: 0414-0000000" autocomplete="tel" />
+            <h2 class="card-title" id="memberGreeting" style="margin-bottom:4px;">Hola</h2>
+            <p class="card-sub" id="memberEmailSub" style="margin-bottom:6px;"></p>
+            <div id="memberKycBadge"></div>
           </div>
         </div>
-        <label for="regEmail">Correo electrónico</label>
-        <input type="email" id="regEmail" placeholder="tu-correo@ejemplo.com" autocomplete="off" />
 
-        <div class="terms-row">
-          <label class="terms-check-label" for="acceptTermsCheckbox">
-            <input type="checkbox" id="acceptTermsCheckbox" />
-            <span>Acepto los Términos y Condiciones de TuTurnoAhorra</span>
-          </label>
-          <button type="button" class="btn btn-secondary btn-sm" id="btnOpenTermsModal">Leer términos y condiciones</button>
-        </div>
-
-        <button type="button" class="btn btn-primary" id="btnSendOtp">Enviar código de verificación</button>
-
-        <div id="otpBox" class="hidden" style="margin-top:14px; padding-top:14px; border-top:1px dashed var(--border);">
-          <label for="otpInput">Código de 6 dígitos enviado a tu correo</label>
-          <input type="text" id="otpInput" maxlength="6" placeholder="123456" autocomplete="one-time-code" />
-          <button type="button" class="btn btn-primary" id="btnVerifyOtp">Validar código y abrir mi panel</button>
-        </div>
-      </div>
-
-      <div id="loginPanel" class="hidden">
-        <h2 class="card-title">Iniciar sesión con tu correo</h2>
-        <p class="card-sub">Ingresa el correo con el que te registraste para abrir tu panel privado.</p>
-        <label for="loginEmailInput">Correo electrónico registrado</label>
-        <input type="email" id="loginEmailInput" placeholder="tu-correo@ejemplo.com" autocomplete="off" />
-        <button type="button" class="btn btn-primary" id="btnLoginOnlyEmail">Entrar a mi panel</button>
-      </div>
-    </section>
-  </div>
-
-  <!-- VENTANA / PANEL PRIVADO DE LA PARTICIPANTE -->
-  <div id="memberModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="memberGreeting">
-    <div class="modal-card">
-      <div class="modal-header">
-        <div>
-          <h2 class="card-title" id="memberGreeting" style="margin-bottom:4px;">Hola</h2>
-          <div id="memberKycBadge"></div>
-        </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-secondary btn-sm" id="btnMinimizeMemberPanel">Minimizar</button>
-          <button type="button" class="btn btn-danger btn-sm" id="btnLogoutUser">Cerrar sesión</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnToggleEditProfileCard">✏️ Editar mi perfil y documentos</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnGoPublicHomeFromDash">Ver inicio público</button>
         </div>
       </div>
 
-      <div class="tabs">
-        <button type="button" class="tab-btn active" data-mtab="mTabProfile">Mi Verificación y Datos</button>
-        <button type="button" class="tab-btn" data-mtab="mTabGroups">Cooperativas y Turnos</button>
-        <button type="button" class="tab-btn" data-mtab="mTabPayments">Subir Comprobante de Pago</button>
+      <!-- REJILLA PRINCIPAL DE 2 COLUMNAS: 1) PAGO MÓVIL PARA PAGAR | 2) DATOS PARA RECIBIR -->
+      <div class="grid-2" style="margin-bottom:18px;">
+        <!-- REJILLA IZQUIERDA: DATOS DE PAGO MÓVIL DONDE VAN A PAGAR -->
+        <div class="payment-grid-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+              <h3 class="card-title" style="margin:0;">📲 Pago Móvil Oficial (Para Pagar)</h3>
+              <span class="badge badge-base">Cuenta Receptora</span>
+            </div>
+            <p class="card-sub" style="margin-bottom:10px;">Realiza tu aporte o cuota a estos datos oficiales y luego repórtalo abajo:</p>
+            <div class="data-line">
+              <span>Banco:</span>
+              <strong id="pmDisplayBank">Por configurar</strong>
+            </div>
+            <div class="data-line">
+              <span>Teléfono:</span>
+              <strong id="pmDisplayPhone">Por configurar</strong>
+            </div>
+            <div class="data-line">
+              <span>Cédula / RIF:</span>
+              <strong id="pmDisplayId">Por configurar</strong>
+            </div>
+            <div class="data-line">
+              <span>Titular:</span>
+              <strong id="pmDisplayHolder">TuTurnoAhorra</strong>
+            </div>
+          </div>
+          <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" id="btnCopyPagoMovil">Copiar datos de Pago Móvil</button>
+          </div>
+        </div>
+
+        <!-- REJILLA DERECHA: DATOS DEL PARTICIPANTE PARA CUANDO LE TOQUE RECIBIR -->
+        <div class="payment-grid-card receive-card">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+              <h3 class="card-title" style="margin:0; color:var(--ok);">💰 Mis Datos para Recibir mi Turno</h3>
+              <span class="badge badge-ok">Cobro de Turno</span>
+            </div>
+            <p class="card-sub" style="margin-bottom:10px;">Aquí recibirás el dinero cuando llegue la fecha de tu turno:</p>
+            <div class="data-line">
+              <span>Banco receptor:</span>
+              <strong id="recDisplayBank">Sin registrar</strong>
+            </div>
+            <div class="data-line">
+              <span>Teléfono Pago Móvil:</span>
+              <strong id="recDisplayPhone">Sin registrar</strong>
+            </div>
+            <div class="data-line">
+              <span>Cédula del titular:</span>
+              <strong id="recDisplayCedula">Sin registrar</strong>
+            </div>
+            <div class="data-line">
+              <span>Cuenta / Nota:</span>
+              <strong id="recDisplayAccount">Sin registrar</strong>
+            </div>
+          </div>
+          <div style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" id="btnOpenReceiveDataEditor">✏️ Actualizar mis datos de cobro</button>
+          </div>
+        </div>
       </div>
 
-      <!-- SUB-PESTAÑA 1: VERIFICACIÓN -->
-      <div id="mTabProfile">
-        <p class="card-sub">Completa tus datos personales y adjunta tus documentos (cédula, selfie y RIF) para tu expediente.</p>
+      <!-- EDITOR DE DATOS PARA RECIBIR (DESPLEGABLE EN LA MISMA PÁGINA) -->
+      <section class="card hidden" id="receiveDataEditorCard">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px;">
+          <h3 class="card-title" style="margin:0;">Configurar mis datos para recibir mi pago</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnCloseReceiveDataEditor">Cerrar</button>
+        </div>
+        <p class="card-sub">Indica el Pago Móvil o cuenta bancaria donde deseas recibir tu entrega el día de tu turno.</p>
         <div class="grid-2">
+          <div>
+            <label for="recBankInput">Banco donde recibes</label>
+            <input type="text" id="recBankInput" placeholder="Ej: Banco de Venezuela, Banesco, Mercantil" autocomplete="off" />
+          </div>
+          <div>
+            <label for="recPhoneInput">Teléfono Pago Móvil</label>
+            <input type="tel" id="recPhoneInput" placeholder="Ej: 0414-0000000" autocomplete="tel" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="recCedulaInput">Cédula del titular</label>
+            <input type="text" id="recCedulaInput" placeholder="Ej: V-12345678" autocomplete="off" />
+          </div>
+          <div>
+            <label for="recAccountInput">Número de cuenta o detalle adicional (opcional)</label>
+            <input type="text" id="recAccountInput" placeholder="Ej: Cuenta corriente 0102-... o Pago Móvil" autocomplete="off" />
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary" id="btnSaveReceiveData">Guardar datos para recibir</button>
+      </section>
+
+      <!-- EDITOR DE PERFIL, FOTO, CONTRASEÑA Y VERIFICACIÓN KYC (DESPLEGABLE EN LA PÁGINA) -->
+      <section class="card hidden" id="memberProfileEditorCard">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px;">
+          <h3 class="card-title" style="margin:0;">Editar Mi Perfil, Foto y Expediente</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnCloseProfileEditorCard">Cerrar</button>
+        </div>
+        <p class="card-sub">Actualiza tu foto de perfil, datos personales, contraseña o documentos de respaldo (cédula, selfie y RIF).</p>
+
+        <div class="grid-2">
+          <div>
+            <label for="editProfileNombre">Nombres</label>
+            <input type="text" id="editProfileNombre" autocomplete="given-name" />
+          </div>
+          <div>
+            <label for="editProfileApellido">Apellidos</label>
+            <input type="text" id="editProfileApellido" autocomplete="family-name" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="editProfileTelefono">Teléfono / WhatsApp</label>
+            <input type="tel" id="editProfileTelefono" autocomplete="tel" />
+          </div>
+          <div>
+            <label for="editProfileAvatarFile">Cambiar foto de perfil</label>
+            <input type="file" id="editProfileAvatarFile" accept="image/*" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="editProfileNewPass">Nueva contraseña (dejar vacío si no deseas cambiarla)</label>
+            <input type="password" id="editProfileNewPass" placeholder="••••••••" autocomplete="new-password" />
+          </div>
           <div>
             <label for="kycOccupation">Ocupación / Actividad</label>
             <select id="kycOccupation">
@@ -536,15 +828,12 @@
               <option value="Otra actividad">Otra actividad</option>
             </select>
           </div>
+        </div>
+        <div class="grid-2">
           <div>
             <label for="kycWorkplace">Lugar donde trabaja o ejerce</label>
             <input type="text" id="kycWorkplace" placeholder="Ej: Centro de la ciudad / Empresa" autocomplete="off" />
           </div>
-        </div>
-        <label for="kycAddress">Dirección exacta de habitación</label>
-        <input type="text" id="kycAddress" placeholder="Sector, calle, casa o edificio" autocomplete="street-address" />
-
-        <div class="grid-2">
           <div>
             <label for="kycCurrencyPref">Preferencia de aporte</label>
             <select id="kycCurrencyPref">
@@ -552,13 +841,14 @@
               <option value="Dólares (USD)">Dólares (USD)</option>
             </select>
           </div>
-          <div>
-            <label for="kycEmergencyContact">Contacto de respaldo (nombre y teléfono)</label>
-            <input type="text" id="kycEmergencyContact" placeholder="Ej: Ana Gómez — 0412-0000000" autocomplete="off" />
-          </div>
         </div>
+        <label for="kycAddress">Dirección exacta de habitación</label>
+        <input type="text" id="kycAddress" placeholder="Sector, calle, casa o edificio" autocomplete="street-address" />
 
-        <div class="grid-2">
+        <label for="kycEmergencyContact">Contacto de respaldo (nombre y teléfono)</label>
+        <input type="text" id="kycEmergencyContact" placeholder="Ej: Ana Gómez — 0412-0000000" autocomplete="off" />
+
+        <div class="grid-3">
           <div>
             <label for="kycCedulaFile">Foto de cédula de identidad</label>
             <input type="file" id="kycCedulaFile" accept="image/*,.pdf" />
@@ -567,22 +857,26 @@
             <label for="kycSelfieFile">Foto selfie sosteniendo cédula</label>
             <input type="file" id="kycSelfieFile" accept="image/*" />
           </div>
+          <div>
+            <label for="kycRifFile">Foto o PDF del RIF actualizado</label>
+            <input type="file" id="kycRifFile" accept="image/*,.pdf" />
+          </div>
         </div>
-        <label for="kycRifFile">Foto o PDF del RIF actualizado</label>
-        <input type="file" id="kycRifFile" accept="image/*,.pdf" />
 
-        <button type="button" class="btn btn-primary" id="btnSaveMemberKyc">Guardar verificación</button>
-      </div>
+        <button type="button" class="btn btn-primary" id="btnSaveMemberKyc">Guardar cambios de perfil y verificación</button>
+      </section>
 
-      <!-- SUB-PESTAÑA 2: COOPERATIVAS Y TURNOS -->
-      <div id="mTabGroups" class="hidden">
+      <!-- SECCIÓN: COOPERATIVAS Y MIS TURNOS -->
+      <section class="card" id="dashGroupsSection">
+        <h3 class="card-title">Cooperativas y Mis Turnos</h3>
         <p class="card-sub">Grupos de ahorro activos. Al solicitar un cupo se te asigna el siguiente turno disponible.</p>
         <div id="memberGroupsList"></div>
-      </div>
+      </section>
 
-      <!-- SUB-PESTAÑA 3: SUBIR COMPROBANTE DE PAGO -->
-      <div id="mTabPayments" class="hidden">
-        <p class="card-sub">Cuando realices tu pago o abono, registra los datos de la transferencia o pago móvil y adjunta tu comprobante para verificación.</p>
+      <!-- SECCIÓN: REPORTAR PAGO + SECUENCIA HISTÓRICA DE REPORTES DE PAGO -->
+      <section class="card" id="dashPaymentsSection">
+        <h3 class="card-title">Reportar Comprobante de Pago</h3>
+        <p class="card-sub">Registra los datos de tu transferencia o pago móvil y adjunta tu comprobante.</p>
 
         <div class="grid-2">
           <div>
@@ -590,7 +884,7 @@
             <select id="payGroupSelect"></select>
           </div>
           <div>
-            <label for="payBankName">Banco donde hiciste el pago</label>
+            <label for="payBankName">Banco desde donde hiciste el pago</label>
             <input type="text" id="payBankName" placeholder="Ej: Banco de Venezuela, Mercantil, Banesco" autocomplete="off" />
           </div>
         </div>
@@ -608,8 +902,8 @@
 
         <div class="grid-2">
           <div>
-            <label for="payAmount">Monto cancelado (en Bs o USD)</label>
-            <input type="text" inputmode="decimal" id="payAmount" placeholder="Ej: 50.000,00 o 20" autocomplete="off" />
+            <label for="payAmount">Monto cancelado (en Bs)</label>
+            <input type="text" inputmode="decimal" id="payAmount" placeholder="Ej: 50.000,00" autocomplete="off" />
           </div>
           <div>
             <label for="payReceiptFile">Comprobante de pago (imagen o captura)</label>
@@ -622,10 +916,16 @@
 
         <button type="button" class="btn btn-primary" id="btnSubmitPaymentProof">Enviar comprobante para verificación</button>
 
-        <h3 style="margin:20px 0 10px;">Mis comprobantes reportados</h3>
+        <hr style="border:none; border-top:1px solid var(--border); margin:22px 0;" />
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <h3 class="card-title" style="margin:0;">Secuencia de Mis Reportes de Pago</h3>
+          <span class="badge badge-base" id="memberPaymentsCountBadge">0 reportes</span>
+        </div>
+        <p class="card-sub" style="margin-top:4px;">Historial cronológico de todos los pagos que has reportado y su estado de validación.</p>
         <div id="memberPaymentsList"></div>
-      </div>
-    </div>
+      </section>
+    </section>
   </div>
 
   <!-- VENTANA / PANEL PRIVADO DE ADMINISTRACIÓN -->
@@ -634,7 +934,7 @@
       <div class="modal-header">
         <div>
           <h2 class="card-title" style="margin-bottom:4px;">Panel Secreto — TuTurnoAhorra</h2>
-          <p class="card-sub" style="margin:0;">Gestiona cooperativas, turnos, participantes, comprobantes de pago, presentación, anuncios y tasa BCV.</p>
+          <p class="card-sub" style="margin:0;">Gestiona cooperativas, turnos, participantes, comprobantes de pago, presentación, anuncios, pago móvil y tasa BCV.</p>
         </div>
         <button type="button" class="btn btn-secondary btn-sm" id="btnCloseSecretPanel">Cerrar</button>
       </div>
@@ -644,7 +944,7 @@
         <button type="button" class="tab-btn" data-stab="sTabMembers">Expedientes y verificación</button>
         <button type="button" class="tab-btn" data-stab="sTabPayments">Comprobantes de pago</button>
         <button type="button" class="tab-btn" data-stab="sTabCustomize">Personalización</button>
-        <button type="button" class="tab-btn" data-stab="sTabStorage">Tasa BCV del día y base de datos</button>
+        <button type="button" class="tab-btn" data-stab="sTabStorage">Tasa BCV, Pago Móvil y BD</button>
       </div>
 
       <!-- TAB 1: CREAR COOPERATIVAS / SANES Y CONTROL DE TURNOS -->
@@ -771,8 +1071,30 @@
         </div>
       </div>
 
-      <!-- TAB 5: ANUNCIOS EDITABLES, TASA BCV Y RESPALDOS -->
+      <!-- TAB 5: ANUNCIOS EDITABLES, PAGO MÓVIL OFICIAL, TASA BCV Y RESPALDOS -->
       <div id="sTabStorage" class="hidden">
+        <h3>Datos de Pago Móvil Oficial (Visible en la rejilla de pago de los usuarios)</h3>
+        <div class="grid-2">
+          <div>
+            <label for="cfgPmBank">Banco receptor</label>
+            <input type="text" id="cfgPmBank" placeholder="Ej: Banco de Venezuela (0102)" autocomplete="off" />
+          </div>
+          <div>
+            <label for="cfgPmPhone">Teléfono Pago Móvil</label>
+            <input type="tel" id="cfgPmPhone" placeholder="Ej: 0414-0000000" autocomplete="off" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="cfgPmId">Cédula o RIF receptor</label>
+            <input type="text" id="cfgPmId" placeholder="Ej: V-12345678" autocomplete="off" />
+          </div>
+          <div>
+            <label for="cfgPmHolder">Nombre del titular</label>
+            <input type="text" id="cfgPmHolder" placeholder="Ej: TuTurnoAhorra / Administradora" autocomplete="off" />
+          </div>
+        </div>
+
         <h3>Anuncio / Panel Informativo Público</h3>
         <label for="cfgAnnouncementTitle">Título del anuncio</label>
         <input type="text" id="cfgAnnouncementTitle" placeholder="Ej: Avisos y Novedades" autocomplete="off" />
@@ -920,6 +1242,10 @@
       config: {
         secretPin: '1234',
         bcvRate: 50.0,
+        pmBank: 'Banco de Venezuela (0102)',
+        pmPhone: '0414-0000000',
+        pmId: 'V-00000000',
+        pmHolder: 'TuTurnoAhorra',
         bgPreset: 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2U5Z2x0aW80eG56eG56eG56eG56eG56eG56eG56eG56eG56/26uf2JHNV0Tq3gK6A/giphy.gif',
         bgGif: 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2U5Z2x0aW80eG56eG56eG56eG56eG56eG56eG56eG56eG56/26uf2JHNV0Tq3gK6A/giphy.gif',
         colorTheme: 'violet',
@@ -1015,6 +1341,10 @@
         if (remote.publicConfig && typeof remote.publicConfig === 'object') {
           const pc = remote.publicConfig;
           if (pc.bcvRate) state.config.bcvRate = Number(pc.bcvRate);
+          if (pc.pmBank !== undefined) state.config.pmBank = pc.pmBank;
+          if (pc.pmPhone !== undefined) state.config.pmPhone = pc.pmPhone;
+          if (pc.pmId !== undefined) state.config.pmId = pc.pmId;
+          if (pc.pmHolder !== undefined) state.config.pmHolder = pc.pmHolder;
           if (pc.announcementTitle !== undefined) state.config.announcementTitle = pc.announcementTitle;
           if (pc.announcementText !== undefined) state.config.announcementText = pc.announcementText;
           if (pc.bgGif !== undefined) state.config.bgGif = pc.bgGif;
@@ -1030,7 +1360,7 @@
         }
         localStorage.setItem(STORE_KEY, JSON.stringify(state));
         applyAppearanceAndBcv();
-        renderMemberPanel();
+        renderMemberDashboard();
       } catch (e) {
         console.warn('Public JSON sync:', e);
       }
@@ -1042,7 +1372,7 @@
     }
 
     function clearAuthInputs() {
-      ['regEmail', 'loginEmailInput'].forEach(id => {
+      ['regEmail', 'regPassword', 'regPasswordConfirm', 'loginEmailInput', 'loginPasswordInput'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.value = '';
       });
@@ -1143,6 +1473,12 @@
       const textEl = document.getElementById('publicAnnouncementText');
       if (titleEl) titleEl.textContent = annTitle;
       if (textEl) textEl.textContent = annText || 'Sin anuncios por los momentos.';
+
+      // Datos oficiales de Pago Móvil en la rejilla del usuario
+      document.getElementById('pmDisplayBank').textContent = (c.pmBank || 'Por configurar').trim();
+      document.getElementById('pmDisplayPhone').textContent = (c.pmPhone || 'Por configurar').trim();
+      document.getElementById('pmDisplayId').textContent = (c.pmId || 'Por configurar').trim();
+      document.getElementById('pmDisplayHolder').textContent = (c.pmHolder || 'TuTurnoAhorra').trim();
 
       renderPublicLiveSlots();
     }
@@ -1290,6 +1626,10 @@
         payments: state.payments || [],
         publicConfig: {
           bcvRate: state.config.bcvRate,
+          pmBank: state.config.pmBank,
+          pmPhone: state.config.pmPhone,
+          pmId: state.config.pmId,
+          pmHolder: state.config.pmHolder,
           announcementTitle: state.config.announcementTitle,
           announcementText: state.config.announcementText,
           bgPreset: state.config.bgPreset,
@@ -1308,7 +1648,7 @@
 
     async function backupToGitHub(payloadObj, cfg) {
       if (!cfg.ghOwner || !cfg.ghRepo || !cfg.ghToken) {
-        throw new Error('Falta tu Token de GitHub (ghp_...) en Tasa BCV del día y base de datos para publicar en incógnito.');
+        throw new Error('Falta tu Token de GitHub (ghp_...) en Tasa BCV, Pago Móvil y BD para publicar en incógnito.');
       }
       const owner = cfg.ghOwner.trim();
       const repo = cfg.ghRepo.trim();
@@ -1359,40 +1699,80 @@
       }
     }
 
-    function openMemberModal() {
-      const email = state.currentEmail;
-      if (!email || !state.members[email]) return;
-      renderMemberPanel();
-      document.getElementById('memberModal').classList.remove('hidden');
+    /* ===================================================================== */
+    /* NAVEGACIÓN ENTRE PÁGINA PÚBLICA Y PÁGINA PERSONAL DEL USUARIO         */
+    /* ===================================================================== */
+    function showPublicLandingView() {
+      document.getElementById('publicLandingView').classList.remove('hidden');
+      document.getElementById('memberPageView').classList.add('hidden');
+      document.getElementById('btnBackToPublic').classList.add('hidden');
+      if (state.currentEmail && state.members[state.currentEmail]) {
+        document.getElementById('btnGoToDashboard').classList.remove('hidden');
+        document.getElementById('btnQuickLogout').classList.remove('hidden');
+      } else {
+        document.getElementById('btnGoToDashboard').classList.add('hidden');
+        document.getElementById('btnQuickLogout').classList.add('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function closeMemberModalToBackground() {
-      document.getElementById('memberModal').classList.add('hidden');
-    }
-
-    function renderMemberPanel() {
+    function showMemberDashboardPage() {
       const email = state.currentEmail;
-      const reopenBtn = document.getElementById('btnReopenMemberPanel');
-      const quickLogoutBtn = document.getElementById('btnQuickLogout');
-
       if (!email || !state.members[email]) {
-        document.getElementById('memberModal').classList.add('hidden');
-        reopenBtn.classList.add('hidden');
-        quickLogoutBtn.classList.add('hidden');
+        showPublicLandingView();
+        return;
+      }
+      renderMemberDashboard();
+      document.getElementById('publicLandingView').classList.add('hidden');
+      document.getElementById('memberPageView').classList.remove('hidden');
+      document.getElementById('btnBackToPublic').classList.remove('hidden');
+      document.getElementById('btnGoToDashboard').classList.add('hidden');
+      document.getElementById('btnQuickLogout').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderMemberDashboard() {
+      const email = state.currentEmail;
+      if (!email || !state.members[email]) {
+        showPublicLandingView();
         return;
       }
 
-      reopenBtn.classList.remove('hidden');
-      quickLogoutBtn.classList.remove('hidden');
-
       const m = state.members[email];
-      document.getElementById('memberGreeting').textContent = `Hola, ${m.nombre || ''} ${m.apellido || ''}`.trim();
+      const fullName = `${m.nombre || ''} ${m.apellido || ''}`.trim();
+      document.getElementById('memberGreeting').textContent = `Hola, ${fullName || email}`;
+      document.getElementById('memberEmailSub').textContent = `${email}${m.cedula ? ' • ' + m.cedula : ''}`;
+
+      // Avatar circular con foto o iniciales
+      const avatarCircle = document.getElementById('memberAvatarCircle');
+      if (m.avatarUrl) {
+        avatarCircle.innerHTML = `<img src="${esc(m.avatarUrl)}" alt="Foto de perfil" />`;
+      } else {
+        const initials = ((m.nombre || 'T')[0] + (m.apellido || 'A')[0]).toUpperCase();
+        avatarCircle.textContent = initials;
+      }
+
       document.getElementById('memberKycBadge').innerHTML = m.kycApproved
         ? `<span class="badge badge-ok">Perfil verificado</span>`
         : m.kycSubmitted
           ? `<span class="badge badge-warn">Verificación enviada — en revisión</span>`
-          : `<span class="badge badge-base">Completa tu verificación</span>`;
+          : `<span class="badge badge-base">Completa tu verificación y datos de cobro</span>`;
 
+      // Rejilla derecha: Datos del usuario para cuando vaya a recibir
+      document.getElementById('recDisplayBank').textContent = m.receiveBank || 'Sin registrar';
+      document.getElementById('recDisplayPhone').textContent = m.receivePhone || m.telefono || 'Sin registrar';
+      document.getElementById('recDisplayCedula').textContent = m.receiveCedula || m.cedula || 'Sin registrar';
+      document.getElementById('recDisplayAccount').textContent = m.receiveAccount || 'Pago Móvil directo';
+
+      // Precargar formularios de edición
+      document.getElementById('recBankInput').value = m.receiveBank || '';
+      document.getElementById('recPhoneInput').value = m.receivePhone || m.telefono || '';
+      document.getElementById('recCedulaInput').value = m.receiveCedula || m.cedula || '';
+      document.getElementById('recAccountInput').value = m.receiveAccount || '';
+
+      document.getElementById('editProfileNombre').value = m.nombre || '';
+      document.getElementById('editProfileApellido').value = m.apellido || '';
+      document.getElementById('editProfileTelefono').value = m.telefono || '';
       document.getElementById('kycOccupation').value = m.occupation || 'Emprendedora / Comercio';
       document.getElementById('kycWorkplace').value = m.workplace || '';
       document.getElementById('kycAddress').value = m.address || '';
@@ -1461,26 +1841,39 @@
 
     function renderMemberPayments(email) {
       const box = document.getElementById('memberPaymentsList');
+      const countBadge = document.getElementById('memberPaymentsCountBadge');
       const mine = (state.payments || []).filter(p => p.email === email);
+      if (countBadge) {
+        countBadge.textContent = `${mine.length} ${mine.length === 1 ? 'reporte' : 'reportes'}`;
+      }
+
       if (!mine.length) {
-        box.innerHTML = `<p class="card-sub">Aún no has reportado comprobantes de pago.</p>`;
+        box.innerHTML = `<p class="card-sub">Aún no has reportado comprobantes de pago. Cuando envíes tu primer pago aparecerá aquí en secuencia.</p>`;
         return;
       }
 
-      box.innerHTML = mine.map(p => {
+      box.innerHTML = `<div class="timeline-list">` + mine.map((p, idx) => {
         const badgeClass = p.status === 'Aprobado' ? 'badge-ok' : p.status === 'Rechazado' ? 'badge-warn' : 'badge-base';
+        const dotClass = p.status === 'Aprobado' ? 'ok' : p.status === 'Rechazado' ? 'warn' : '';
+        const seqNum = mine.length - idx;
         return `
-          <div class="item-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <div class="timeline-item">
+            <span class="timeline-dot ${dotClass}"></span>
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
               <div>
+                <span class="badge badge-base">Reporte #${seqNum}</span>
                 <strong>${esc(p.groupLabel)}</strong> — <span class="badge ${badgeClass}">${esc(p.status || 'En revisión')}</span><br/>
-                <span class="card-sub" style="margin:0;">Banco: <strong>${esc(p.bank)}</strong> • Ref: <strong>${esc(p.reference)}</strong> • Tel: ${esc(p.phone)} • Monto: <strong>${esc(p.amountText)}</strong></span>
+                <span class="card-sub" style="margin:4px 0 0; display:block;">
+                  Fecha: <strong>${esc(p.createdAt || 'Reciente')}</strong> • Monto: <strong>${esc(p.amountText)}</strong><br/>
+                  Banco: <strong>${esc(p.bank)}</strong> • Ref: <strong>${esc(p.reference)}</strong> • Tel: ${esc(p.phone)}
+                  ${p.notes ? `<br/>Nota: ${esc(p.notes)}` : ''}
+                </span>
               </div>
               ${p.receiptUrl ? `<a class="btn btn-secondary btn-sm" href="${esc(p.receiptUrl)}" target="_blank" rel="noopener noreferrer">Ver comprobante</a>` : ''}
             </div>
           </div>
         `;
-      }).join('');
+      }).join('') + `</div>`;
     }
 
     function renderAdminTabs() {
@@ -1530,7 +1923,7 @@
             <div>
               <strong>${esc(m.nombre)} ${esc(m.apellido)}</strong> (${esc(m.email)})<br/>
               <span class="card-sub" style="margin:0;">Cédula: ${esc(m.cedula || '-')} • Tel: ${esc(m.telefono || '-')} • Ocupación: ${esc(m.occupation || '-')} (${esc(m.workplace || '-')})</span><br/>
-              <span class="card-sub" style="margin:0;">Dirección: ${esc(m.address || '-')} • Preferencia: ${esc(m.currencyPref || '-')} • Respaldo: ${esc(m.emergencyContact || '-')}</span>
+              <span class="card-sub" style="margin:0;">Cobro turno: ${esc(m.receiveBank || '-')} / ${esc(m.receivePhone || '-')} / ${esc(m.receiveCedula || '-')}</span>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button type="button" class="btn btn-secondary btn-sm" onclick="window.__toggleApproveMember('${esc(m.email)}')">
@@ -1542,6 +1935,7 @@
             </div>
           </div>
           <p class="card-sub" style="margin:8px 0 0;">
+            ${m.avatarUrl ? `<a href="${esc(m.avatarUrl)}" target="_blank" rel="noopener noreferrer">Ver Foto Perfil</a> • ` : ''}
             ${m.cedulaDocUrl ? `<a href="${esc(m.cedulaDocUrl)}" target="_blank" rel="noopener noreferrer">Ver Cédula</a> • ` : ''}
             ${m.selfieDocUrl ? `<a href="${esc(m.selfieDocUrl)}" target="_blank" rel="noopener noreferrer">Ver Selfie</a> • ` : ''}
             ${m.rifDocUrl ? `<a href="${esc(m.rifDocUrl)}" target="_blank" rel="noopener noreferrer">Ver RIF</a>` : ''}
@@ -1583,6 +1977,11 @@
       document.getElementById('cfgFontFamily').value = c.fontFamily || initialState.config.fontFamily;
       document.getElementById('cfgCommissionNote').value = c.commissionNote || initialState.config.commissionNote;
 
+      document.getElementById('cfgPmBank').value = c.pmBank || '';
+      document.getElementById('cfgPmPhone').value = c.pmPhone || '';
+      document.getElementById('cfgPmId').value = c.pmId || '';
+      document.getElementById('cfgPmHolder').value = c.pmHolder || '';
+
       document.getElementById('cfgAnnouncementTitle').value = c.announcementTitle || 'Avisos y Novedades';
       document.getElementById('cfgAnnouncementText').value = c.announcementText || '';
       document.getElementById('cfgBcvRate').value = c.bcvRate || 50.0;
@@ -1623,7 +2022,7 @@
       freeSlot.assignedAt = new Date().toISOString();
       saveState();
       renderPublicLiveSlots();
-      renderMemberPanel();
+      renderMemberDashboard();
       const m = state.members[email];
       notifyAdminAlert(`Cupo #${freeSlot.slotNumber} tomado en ${grp.title} por ${m?.nombre || email}`);
       await syncPublicChangesWithFeedback(`Cupo #${freeSlot.slotNumber} asignado en ${grp.title}.`);
@@ -1634,7 +2033,7 @@
       if (!m) return;
       m.kycApproved = !m.kycApproved;
       saveState();
-      renderMemberPanel();
+      renderMemberDashboard();
       renderAdminTabs();
       await syncPublicChangesWithFeedback(`Estado de ${m.nombre} actualizado.`);
     };
@@ -1645,7 +2044,7 @@
       p.status = status;
       saveState();
       renderAdminTabs();
-      renderMemberPanel();
+      renderMemberDashboard();
 
       if (status === 'Aprobado') {
         try {
@@ -1696,7 +2095,7 @@
       saveState();
       applyAppearanceAndBcv();
       renderAdminTabs();
-      renderMemberPanel();
+      renderMemberDashboard();
       await syncPublicChangesWithFeedback('Publicación actualizada.');
     };
 
@@ -1705,7 +2104,7 @@
       saveState();
       applyAppearanceAndBcv();
       renderAdminTabs();
-      renderMemberPanel();
+      renderMemberDashboard();
       await syncPublicChangesWithFeedback('Cooperativa eliminada.');
     };
 
@@ -1719,7 +2118,7 @@
       saveState();
       applyAppearanceAndBcv();
       renderAdminTabs();
-      renderMemberPanel();
+      renderMemberDashboard();
       await syncPublicChangesWithFeedback(`Turno #${slotNumber} liberado.`);
     };
 
@@ -1736,7 +2135,7 @@
       saveState();
       applyAppearanceAndBcv();
       renderAdminTabs();
-      renderMemberPanel();
+      renderMemberDashboard();
       await syncPublicChangesWithFeedback(`Turno #${slotNumber} asignado a ${cleanEmail}.`);
     };
 
@@ -1751,7 +2150,11 @@
       saveState();
       applyAppearanceAndBcv();
       renderAdminTabs();
-      renderMemberPanel();
+      if (!state.currentEmail) {
+        showPublicLandingView();
+      } else {
+        renderMemberDashboard();
+      }
       await syncPublicChangesWithFeedback('Usuario quitado del sistema.');
     };
 
@@ -1759,14 +2162,100 @@
       clearAuthInputs();
       setTimeout(clearAuthInputs, 250);
       applyAppearanceAndBcv();
-      renderMemberPanel();
+
+      if (state.currentEmail && state.members[state.currentEmail]) {
+        showMemberDashboardPage();
+      } else {
+        showPublicLandingView();
+      }
+
       await hydrateSharedPublicData();
 
       document.getElementById('calcUsdInput').addEventListener('input', updateBsCalculation);
 
-      document.getElementById('btnReopenMemberPanel').addEventListener('click', openMemberModal);
-      document.getElementById('btnMinimizeMemberPanel').addEventListener('click', closeMemberModalToBackground);
+      // Navegación superior y botones de vista
+      document.getElementById('btnBackToPublic').addEventListener('click', showPublicLandingView);
+      document.getElementById('btnGoPublicHomeFromDash').addEventListener('click', showPublicLandingView);
+      document.getElementById('btnGoToDashboard').addEventListener('click', showMemberDashboardPage);
 
+      // Copiar datos de Pago Móvil oficial
+      document.getElementById('btnCopyPagoMovil').addEventListener('click', async () => {
+        const c = state.config;
+        const text = `Pago Móvil TuTurnoAhorra\\nBanco: ${c.pmBank || ''}\\nTeléfono: ${c.pmPhone || ''}\\nCédula/RIF: ${c.pmId || ''}\\nTitular: ${c.pmHolder || ''}`;
+        try {
+          await navigator.clipboard.writeText(text);
+          notify('Datos de Pago Móvil copiados.');
+        } catch {
+          notify('Copia manual: ' + (c.pmPhone || '') + ' - ' + (c.pmId || ''));
+        }
+      });
+
+      // Editor de datos para recibir pago
+      document.getElementById('btnOpenReceiveDataEditor').addEventListener('click', () => {
+        const card = document.getElementById('receiveDataEditorCard');
+        card.classList.remove('hidden');
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      document.getElementById('btnCloseReceiveDataEditor').addEventListener('click', () => {
+        document.getElementById('receiveDataEditorCard').classList.add('hidden');
+      });
+      document.getElementById('btnSaveReceiveData').addEventListener('click', async () => {
+        const m = state.currentEmail ? state.members[state.currentEmail] : null;
+        if (!m) return;
+        const bank = document.getElementById('recBankInput').value.trim();
+        const phone = document.getElementById('recPhoneInput').value.trim();
+        const cedula = document.getElementById('recCedulaInput').value.trim();
+        const account = document.getElementById('recAccountInput').value.trim();
+
+        if (!bank || !phone || !cedula) {
+          notify('Completa banco, teléfono y cédula para recibir tu pago.');
+          return;
+        }
+        m.receiveBank = bank;
+        m.receivePhone = phone;
+        m.receiveCedula = cedula;
+        m.receiveAccount = account;
+        saveState();
+        renderMemberDashboard();
+        document.getElementById('receiveDataEditorCard').classList.add('hidden');
+        await syncPublicChangesWithFeedback('Datos para recibir tu turno guardados.');
+      });
+
+      // Ícono de lápiz sobre foto de perfil (subida rápida de foto)
+      document.getElementById('btnQuickEditProfileIcon').addEventListener('click', () => {
+        document.getElementById('quickAvatarInput').click();
+      });
+
+      document.getElementById('quickAvatarInput').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        const m = state.currentEmail ? state.members[state.currentEmail] : null;
+        if (!file || !m) return;
+        try {
+          notify('Subiendo foto de perfil...');
+          m.avatarUrl = await uploadToCloudinary(file, state.config);
+          saveState();
+          renderMemberDashboard();
+          await syncPublicChangesWithFeedback('Foto de perfil actualizada.');
+        } catch (err) {
+          notify(err.message || 'No se pudo subir la foto de perfil.');
+        } finally {
+          e.target.value = '';
+        }
+      });
+
+      // Botón editar perfil y documentos completos
+      document.getElementById('btnToggleEditProfileCard').addEventListener('click', () => {
+        const card = document.getElementById('memberProfileEditorCard');
+        card.classList.toggle('hidden');
+        if (!card.classList.contains('hidden')) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+      document.getElementById('btnCloseProfileEditorCard').addEventListener('click', () => {
+        document.getElementById('memberProfileEditorCard').classList.add('hidden');
+      });
+
+      // Términos y condiciones
       document.getElementById('btnOpenTermsModal').addEventListener('click', () => {
         document.getElementById('termsModal').classList.remove('hidden');
       });
@@ -1783,6 +2272,7 @@
         notify('Términos y condiciones aceptados.');
       });
 
+      // Pestañas Registro / Iniciar Sesión
       document.getElementById('tabRegister').addEventListener('click', () => {
         document.getElementById('registerPanel').classList.remove('hidden');
         document.getElementById('loginPanel').classList.add('hidden');
@@ -1790,7 +2280,6 @@
         document.getElementById('tabRegister').classList.remove('btn-secondary');
         document.getElementById('tabLogin').classList.add('btn-secondary');
         document.getElementById('tabLogin').classList.remove('btn-primary');
-        clearAuthInputs();
       });
 
       document.getElementById('tabLogin').addEventListener('click', () => {
@@ -1800,19 +2289,30 @@
         document.getElementById('tabLogin').classList.remove('btn-secondary');
         document.getElementById('tabRegister').classList.add('btn-secondary');
         document.getElementById('tabRegister').classList.remove('btn-primary');
-        clearAuthInputs();
       });
 
+      // Registro: enviar código OTP
       document.getElementById('btnSendOtp').addEventListener('click', async () => {
         const nombre = document.getElementById('regNombre').value.trim();
         const apellido = document.getElementById('regApellido').value.trim();
         const cedula = document.getElementById('regCedula').value.trim();
         const telefono = document.getElementById('regTelefono').value.trim();
         const email = document.getElementById('regEmail').value.trim().toLowerCase();
+        const password = document.getElementById('regPassword').value;
+        const passwordConfirm = document.getElementById('regPasswordConfirm').value;
+        const avatarFile = document.getElementById('regAvatarFile').files?.[0] || null;
         const accepted = document.getElementById('acceptTermsCheckbox')?.checked;
 
         if (!nombre || !apellido || !email || !email.includes('@')) {
           notify('Completa nombre, apellido y un correo válido.');
+          return;
+        }
+        if (!password || password.length < 4) {
+          notify('Crea una contraseña de al menos 4 caracteres.');
+          return;
+        }
+        if (password !== passwordConfirm) {
+          notify('Las contraseñas no coinciden.');
           return;
         }
         if (!accepted) {
@@ -1820,7 +2320,16 @@
           return;
         }
 
-        pendingUser = { nombre, apellido, cedula, telefono, email, acceptedTermsAt: new Date().toISOString() };
+        pendingUser = {
+          nombre,
+          apellido,
+          cedula,
+          telefono,
+          email,
+          password,
+          avatarFile,
+          acceptedTermsAt: new Date().toISOString()
+        };
         otpCode = String(Math.floor(100000 + Math.random() * 900000));
 
         try {
@@ -1833,6 +2342,7 @@
         }
       });
 
+      // Validar OTP y llevar directo a la página personal
       document.getElementById('btnVerifyOtp').addEventListener('click', async () => {
         const code = document.getElementById('otpInput').value.trim();
         if (!pendingUser || code !== otpCode) {
@@ -1840,63 +2350,100 @@
           return;
         }
         const key = pendingUser.email;
+        let avatarUrl = '';
+        if (pendingUser.avatarFile) {
+          try {
+            avatarUrl = await uploadToCloudinary(pendingUser.avatarFile, state.config);
+          } catch (e) {
+            console.warn('Avatar upload:', e);
+          }
+        }
+
         const remote = await fetchMemberFirestore(key);
         const baseRecord = {
           email: key,
+          password: pendingUser.password,
           nombre: pendingUser.nombre,
           apellido: pendingUser.apellido,
           cedula: pendingUser.cedula,
           telefono: pendingUser.telefono,
+          avatarUrl,
+          receiveBank: '',
+          receivePhone: pendingUser.telefono,
+          receiveCedula: pendingUser.cedula,
+          receiveAccount: '',
           verifiedEmail: true,
           acceptedTerms: true,
           acceptedTermsAt: pendingUser.acceptedTermsAt,
           kycSubmitted: false,
           kycApproved: false
         };
-        state.members[key] = remote ? { ...baseRecord, ...remote, verifiedEmail: true } : baseRecord;
+        state.members[key] = remote ? { ...baseRecord, ...remote, password: pendingUser.password, verifiedEmail: true } : baseRecord;
         state.currentEmail = key;
         notifyAdminAlert(`Nuevo registro: ${baseRecord.nombre} ${baseRecord.apellido} (${key})`);
         pendingUser = null;
         otpCode = '';
         saveState();
-        openMemberModal();
+        showMemberDashboardPage();
         await syncPublicChangesWithFeedback('¡Cuenta creada!');
       });
 
-      document.getElementById('btnLoginOnlyEmail').addEventListener('click', async () => {
+      // Iniciar sesión con correo y contraseña -> lleva a la página personal
+      document.getElementById('btnLoginWithPassword').addEventListener('click', async () => {
         const email = document.getElementById('loginEmailInput').value.trim().toLowerCase();
-        if (!email) {
-          notify('Escribe tu correo electrónico.');
+        const password = document.getElementById('loginPasswordInput').value;
+
+        if (!email || !password) {
+          notify('Ingresa tu correo electrónico y tu contraseña.');
           return;
         }
+
         if (!state.members[email]) {
           const remote = await fetchMemberFirestore(email);
           if (remote) state.members[email] = remote;
         }
-        if (!state.members[email]) {
-          notify('Ese correo no está registrado. Regístrate primero.');
+
+        const member = state.members[email];
+        if (!member) {
+          notify('Ese correo no está registrado. Crea tu cuenta primero.');
           return;
         }
+
+        if (member.password && member.password !== password) {
+          notify('Contraseña incorrecta.');
+          return;
+        }
+
+        // Si era una cuenta antigua sin contraseña, guarda la que acaba de ingresar
+        if (!member.password) {
+          member.password = password;
+        }
+
         state.currentEmail = email;
         saveState();
-        openMemberModal();
-        notify('Sesión iniciada. Abriendo tu panel privado.');
+        showMemberDashboardPage();
+        notify('Bienvenido/a a tu página personal.');
       });
 
       function doLogout() {
         state.currentEmail = null;
         clearAuthInputs();
         saveState();
-        renderMemberPanel();
+        showPublicLandingView();
         notify('Sesión cerrada.');
       }
 
-      document.getElementById('btnLogoutUser').addEventListener('click', doLogout);
       document.getElementById('btnQuickLogout').addEventListener('click', doLogout);
 
+      // Guardar edición de perfil, foto, contraseña y KYC
       document.getElementById('btnSaveMemberKyc').addEventListener('click', async () => {
         const m = state.currentEmail ? state.members[state.currentEmail] : null;
         if (!m) return;
+
+        const nombre = document.getElementById('editProfileNombre').value.trim();
+        const apellido = document.getElementById('editProfileApellido').value.trim();
+        const telefono = document.getElementById('editProfileTelefono').value.trim();
+        const newPass = document.getElementById('editProfileNewPass').value;
 
         const occupation = document.getElementById('kycOccupation').value;
         const workplace = document.getElementById('kycWorkplace').value.trim();
@@ -1904,36 +2451,48 @@
         const currencyPref = document.getElementById('kycCurrencyPref').value;
         const emergencyContact = document.getElementById('kycEmergencyContact').value.trim();
 
+        const avatarFile = document.getElementById('editProfileAvatarFile').files[0];
         const cedFile = document.getElementById('kycCedulaFile').files[0];
         const selfFile = document.getElementById('kycSelfieFile').files[0];
         const rifFile = document.getElementById('kycRifFile').files[0];
 
-        if (!address || !workplace) {
-          notify('Completa tu dirección exacta y el lugar donde trabajas.');
+        if (newPass && newPass.length < 4) {
+          notify('La nueva contraseña debe tener al menos 4 caracteres.');
           return;
         }
 
         try {
+          if (avatarFile) m.avatarUrl = await uploadToCloudinary(avatarFile, state.config);
           if (cedFile) m.cedulaDocUrl = await uploadToCloudinary(cedFile, state.config);
           if (selfFile) m.selfieDocUrl = await uploadToCloudinary(selfFile, state.config);
           if (rifFile) m.rifDocUrl = await uploadToCloudinary(rifFile, state.config);
+
+          if (nombre) m.nombre = nombre;
+          if (apellido) m.apellido = apellido;
+          if (telefono) m.telefono = telefono;
+          if (newPass) m.password = newPass;
 
           m.occupation = occupation;
           m.workplace = workplace;
           m.address = address;
           m.currencyPref = currencyPref;
           m.emergencyContact = emergencyContact;
-          m.kycSubmitted = true;
+          if (address && workplace) {
+            m.kycSubmitted = true;
+          }
 
+          document.getElementById('editProfileNewPass').value = '';
           saveState();
-          renderMemberPanel();
-          notifyAdminAlert(`Verificación enviada por ${m.nombre} ${m.apellido} (${m.email})`);
-          await syncPublicChangesWithFeedback('Verificación guardada.');
+          renderMemberDashboard();
+          document.getElementById('memberProfileEditorCard').classList.add('hidden');
+          notifyAdminAlert(`Perfil actualizado por ${m.nombre} ${m.apellido} (${m.email})`);
+          await syncPublicChangesWithFeedback('Perfil y datos guardados.');
         } catch (err) {
-          notify(err.message || 'Error al guardar la verificación.');
+          notify(err.message || 'Error al guardar los datos del perfil.');
         }
       });
 
+      // Enviar reporte de comprobante de pago
       document.getElementById('btnSubmitPaymentProof').addEventListener('click', async () => {
         const email = state.currentEmail;
         if (!email || !state.members[email]) return;
@@ -1985,7 +2544,7 @@
           document.getElementById('payReceiptFile').value = '';
 
           saveState();
-          renderMemberPanel();
+          renderMemberDashboard();
           renderAdminTabs();
           notifyAdminAlert(`Pago reportado (${reference} - ${amountText}) por ${record.memberName}`);
           await syncPublicChangesWithFeedback('Comprobante enviado.');
@@ -1994,16 +2553,7 @@
         }
       });
 
-      document.querySelectorAll('[data-mtab]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('[data-mtab]').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          document.getElementById('mTabProfile').classList.toggle('hidden', btn.dataset.mtab !== 'mTabProfile');
-          document.getElementById('mTabGroups').classList.toggle('hidden', btn.dataset.mtab !== 'mTabGroups');
-          document.getElementById('mTabPayments').classList.toggle('hidden', btn.dataset.mtab !== 'mTabPayments');
-        });
-      });
-
+      // Panel Secreto Administrador
       document.getElementById('brandTrigger').addEventListener('dblclick', () => {
         const pin = prompt('Ingresa el PIN de administración:');
         if (pin === null) return;
@@ -2102,12 +2652,17 @@
         saveState();
         applyAppearanceAndBcv();
         renderAdminTabs();
-        renderMemberPanel();
+        renderMemberDashboard();
         await syncPublicChangesWithFeedback('Cooperativa creada.');
       });
 
       document.getElementById('btnSaveAllConfig').addEventListener('click', async () => {
         const c = state.config;
+        c.pmBank = document.getElementById('cfgPmBank').value.trim();
+        c.pmPhone = document.getElementById('cfgPmPhone').value.trim();
+        c.pmId = document.getElementById('cfgPmId').value.trim();
+        c.pmHolder = document.getElementById('cfgPmHolder').value.trim();
+
         c.announcementTitle = document.getElementById('cfgAnnouncementTitle').value.trim() || 'Avisos y Novedades';
         c.announcementText = document.getElementById('cfgAnnouncementText').value.trim();
 
@@ -2136,7 +2691,7 @@
 
         saveState();
         applyAppearanceAndBcv();
-        renderMemberPanel();
+        renderMemberDashboard();
         renderAdminTabs();
         await syncPublicChangesWithFeedback('Configuración guardada.');
       });
@@ -2153,3 +2708,9 @@
   </script>
 </body>
 </html>
+'''
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_code)
+
+print("index.html generado con éxito.")
