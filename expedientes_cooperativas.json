@@ -1,7 +1,62 @@
 {
-  "updatedAt": "2026-12-02T01:35:59.373Z",
+  "updatedAt": "2026-12-02T01:37:55.664Z",
   "members": {},
-  "cooperatives": [],
+  "cooperatives": [
+    {
+      "id": "COOP-8000",
+      "title": "COOPERATIVA NUEVO AÑO",
+      "frequency": "Quincenal (cada 15 días)",
+      "currency": "BS",
+      "quotaAmount": 50000,
+      "amountUsd": 0,
+      "amountBs": 50000,
+      "totalSlots": 10,
+      "startDate": "2027-01-15",
+      "slots": [
+        {
+          "slotNumber": 1,
+          "email": ""
+        },
+        {
+          "slotNumber": 2,
+          "email": ""
+        },
+        {
+          "slotNumber": 3,
+          "email": ""
+        },
+        {
+          "slotNumber": 4,
+          "email": ""
+        },
+        {
+          "slotNumber": 5,
+          "email": ""
+        },
+        {
+          "slotNumber": 6,
+          "email": ""
+        },
+        {
+          "slotNumber": 7,
+          "email": ""
+        },
+        {
+          "slotNumber": 8,
+          "email": ""
+        },
+        {
+          "slotNumber": 9,
+          "email": ""
+        },
+        {
+          "slotNumber": 10,
+          "email": ""
+        }
+      ],
+      "createdAt": "1/12/2026"
+    }
+  ],
   "payments": [],
   "publicConfig": {
     "bcvRate": 50,
