@@ -11,7 +11,7 @@
       --primary-light: #ede9fe;
       --accent: #ec4899;
       --bg: #1e1b4b;
-      --card: rgba(255, 255, 255, 0.90);
+      --card: rgba(255, 255, 255, 0.92);
       --text: #1e1b4b;
       --muted: #52527a;
       --border: #ddd6fe;
@@ -19,7 +19,7 @@
       --warn: #b45309;
       --danger: #b91c1c;
       --radius: 18px;
-      --shadow: 0 14px 34px rgba(46, 16, 101, 0.18);
+      --shadow: 0 14px 34px rgba(46, 16, 101, 0.22);
     }
 
     * { box-sizing: border-box; }
@@ -41,7 +41,7 @@
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-      opacity: 0.52;
+      opacity: 0.55;
       pointer-events: none;
     }
 
@@ -106,6 +106,13 @@
       margin: 2px 0 0;
       font-size: 0.85rem;
       color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .rate-pill {
@@ -286,7 +293,8 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(30, 27, 75, 0.65);
+      background: rgba(22, 16, 56, 0.72);
+      backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -297,13 +305,27 @@
     .modal-card {
       background: #fff;
       border-radius: var(--radius);
-      max-width: 560px;
+      max-width: 780px;
       width: 100%;
-      max-height: 85vh;
+      max-height: 88vh;
       overflow-y: auto;
-      padding: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(15, 10, 45, 0.45);
       border: 1px solid var(--border);
+    }
+
+    .modal-card.narrow {
+      max-width: 560px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
     }
 
     .hidden { display: none !important; }
@@ -319,8 +341,8 @@
       font-weight: 600;
       font-size: 0.9rem;
       box-shadow: var(--shadow);
-      z-index: 9999;
-      max-width: 340px;
+      z-index: 20000;
+      max-width: 350px;
     }
   </style>
 </head>
@@ -337,7 +359,11 @@
           <p>Cooperativas y ahorro por turnos • Conversión automática a Bs</p>
         </div>
       </div>
-      <div class="rate-pill" id="bcvRateBadge">Tasa BCV del día: Bs 0,00</div>
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary btn-sm hidden" id="btnReopenMemberPanel">Abrir mi panel</button>
+        <button type="button" class="btn btn-secondary btn-sm hidden" id="btnQuickLogout">Salir</button>
+        <div class="rate-pill" id="bcvRateBadge">Tasa BCV del día: Bs 0,00</div>
+      </div>
     </header>
 
     <!-- PANEL DE ANUNCIOS / INFORMACIÓN EDITABLE -->
@@ -372,7 +398,7 @@
 
       <div id="registerPanel">
         <h2 class="card-title">Crear cuenta de participante</h2>
-        <p class="card-sub">Te enviaremos un código de 6 dígitos a tu correo para validar tu registro.</p>
+        <p class="card-sub">Te enviaremos un código de 6 dígitos a tu correo para abrir tu panel privado.</p>
         <div class="grid-2">
           <div>
             <label for="regNombre">Nombres</label>
@@ -409,34 +435,41 @@
         <div id="otpBox" class="hidden" style="margin-top:14px; padding-top:14px; border-top:1px dashed var(--border);">
           <label for="otpInput">Código de 6 dígitos enviado a tu correo</label>
           <input type="text" id="otpInput" maxlength="6" placeholder="123456" autocomplete="one-time-code" />
-          <button type="button" class="btn btn-primary" id="btnVerifyOtp">Validar código y continuar</button>
+          <button type="button" class="btn btn-primary" id="btnVerifyOtp">Validar código y abrir mi panel</button>
         </div>
       </div>
 
       <div id="loginPanel" class="hidden">
         <h2 class="card-title">Iniciar sesión con tu correo</h2>
-        <p class="card-sub">Ingresa el correo con el que te registraste para ver tu perfil, verificación y cooperativas.</p>
+        <p class="card-sub">Ingresa el correo con el que te registraste para abrir tu panel privado.</p>
         <label for="loginEmailInput">Correo electrónico registrado</label>
         <input type="email" id="loginEmailInput" placeholder="tu-correo@ejemplo.com" autocomplete="off" />
-        <button type="button" class="btn btn-primary" id="btnLoginOnlyEmail">Entrar a mi cuenta</button>
+        <button type="button" class="btn btn-primary" id="btnLoginOnlyEmail">Entrar a mi panel</button>
       </div>
     </section>
+  </div>
 
-    <!-- ESPACIO DE TRABAJO DE LA PARTICIPANTE -->
-    <section class="card hidden" id="memberWorkspace">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+  <!-- VENTANA / PANEL PRIVADO DE LA PARTICIPANTE -->
+  <div id="memberModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="memberGreeting">
+    <div class="modal-card">
+      <div class="modal-header">
         <div>
-          <h2 class="card-title" id="memberGreeting">Hola</h2>
+          <h2 class="card-title" id="memberGreeting" style="margin-bottom:4px;">Hola</h2>
           <div id="memberKycBadge"></div>
         </div>
-        <button type="button" class="btn btn-secondary btn-sm" id="btnLogoutUser">Cerrar sesión</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" id="btnMinimizeMemberPanel">Minimizar</button>
+          <button type="button" class="btn btn-danger btn-sm" id="btnLogoutUser">Cerrar sesión</button>
+        </div>
       </div>
 
       <div class="tabs">
         <button type="button" class="tab-btn active" data-mtab="mTabProfile">Mi Verificación y Datos</button>
-        <button type="button" class="tab-btn" data-mtab="mTabGroups">Cooperativas Disponibles</button>
+        <button type="button" class="tab-btn" data-mtab="mTabGroups">Cooperativas y Turnos</button>
+        <button type="button" class="tab-btn" data-mtab="mTabPayments">Subir Comprobante de Pago</button>
       </div>
 
+      <!-- SUB-PESTAÑA 1: VERIFICACIÓN -->
       <div id="mTabProfile">
         <p class="card-sub">Completa tus datos personales y adjunta tus documentos (cédula, selfie y RIF) para tu expediente.</p>
         <div class="grid-2">
@@ -487,18 +520,67 @@
         <button type="button" class="btn btn-primary" id="btnSaveMemberKyc">Guardar verificación</button>
       </div>
 
+      <!-- SUB-PESTAÑA 2: COOPERATIVAS Y TURNOS -->
       <div id="mTabGroups" class="hidden">
         <p class="card-sub">Grupos de ahorro activos. Al solicitar un cupo se te asigna el siguiente turno disponible.</p>
         <div id="memberGroupsList"></div>
       </div>
-    </section>
 
-    <!-- PANEL PRIVADO DE ADMINISTRACIÓN -->
-    <section class="card hidden" id="secretAdminPanel">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+      <!-- SUB-PESTAÑA 3: SUBIR COMPROBANTE DE PAGO -->
+      <div id="mTabPayments" class="hidden">
+        <p class="card-sub">Cuando realices tu pago o abono, registra los datos de la transferencia o pago móvil y adjunta tu comprobante para verificación.</p>
+
+        <div class="grid-2">
+          <div>
+            <label for="payGroupSelect">Cooperativa / Turno cancelado</label>
+            <select id="payGroupSelect"></select>
+          </div>
+          <div>
+            <label for="payBankName">Banco donde hiciste el pago</label>
+            <input type="text" id="payBankName" placeholder="Ej: Banco de Venezuela, Mercantil, Banesco" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="payReference">Número de referencia</label>
+            <input type="text" id="payReference" placeholder="Ej: 0048192736" autocomplete="off" />
+          </div>
+          <div>
+            <label for="payPhone">Teléfono pagador / asociado</label>
+            <input type="tel" id="payPhone" placeholder="Ej: 0414-1234567" autocomplete="tel" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="payAmount">Monto cancelado (en Bs o USD)</label>
+            <input type="text" inputmode="decimal" id="payAmount" placeholder="Ej: 50.000,00 o 20" autocomplete="off" />
+          </div>
+          <div>
+            <label for="payReceiptFile">Comprobante de pago (imagen o captura)</label>
+            <input type="file" id="payReceiptFile" accept="image/*,.pdf" />
+          </div>
+        </div>
+
+        <label for="payNotes">Observación adicional (opcional)</label>
+        <input type="text" id="payNotes" placeholder="Ej: Abono del turno #3" autocomplete="off" />
+
+        <button type="button" class="btn btn-primary" id="btnSubmitPaymentProof">Enviar comprobante para verificación</button>
+
+        <h3 style="margin:20px 0 10px;">Mis comprobantes reportados</h3>
+        <div id="memberPaymentsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VENTANA / PANEL PRIVADO DE ADMINISTRACIÓN -->
+  <div id="secretAdminModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Panel Secreto — TuTurnoAhorra">
+    <div class="modal-card">
+      <div class="modal-header">
         <div>
-          <h2 class="card-title">Panel Secreto — TuTurnoAhorra</h2>
-          <p class="card-sub" style="margin:0;">Gestiona cooperativas, turnos, participantes, anuncios y tasa BCV.</p>
+          <h2 class="card-title" style="margin-bottom:4px;">Panel Secreto — TuTurnoAhorra</h2>
+          <p class="card-sub" style="margin:0;">Gestiona cooperativas, turnos, participantes, comprobantes de pago, anuncios y tasa BCV.</p>
         </div>
         <button type="button" class="btn btn-secondary btn-sm" id="btnCloseSecretPanel">Cerrar</button>
       </div>
@@ -506,6 +588,7 @@
       <div class="tabs">
         <button type="button" class="tab-btn active" data-stab="sTabGroups">Crear cooperativas</button>
         <button type="button" class="tab-btn" data-stab="sTabMembers">Expedientes y verificación</button>
+        <button type="button" class="tab-btn" data-stab="sTabPayments">Comprobantes de pago</button>
         <button type="button" class="tab-btn" data-stab="sTabStorage">Tasa BCV del día y base de datos</button>
       </div>
 
@@ -560,7 +643,13 @@
         <div id="adminMembersList"></div>
       </div>
 
-      <!-- TAB 3: ANUNCIOS EDITABLES, TASA BCV Y RESPALDOS -->
+      <!-- TAB 3: COMPROBANTES DE PAGO -->
+      <div id="sTabPayments" class="hidden">
+        <p class="card-sub">Revisa el banco, número de referencia, teléfono, monto y comprobante adjunto de cada pago reportado.</p>
+        <div id="adminPaymentsList"></div>
+      </div>
+
+      <!-- TAB 4: ANUNCIOS EDITABLES, TASA BCV Y RESPALDOS -->
       <div id="sTabStorage" class="hidden">
         <h3>Anuncio / Panel Informativo Público</h3>
         <label for="cfgAnnouncementTitle">Título del anuncio</label>
@@ -580,8 +669,12 @@
           </div>
         </div>
 
+        <h3>Publicación Pública en GitHub (para incógnito y otros celulares)</h3>
+        <label for="cfgPublicStateUrl">URL pública RAW del JSON en GitHub (opcional, se arma sola con Usuario + Repo + Archivo)</label>
+        <input type="url" id="cfgPublicStateUrl" placeholder="https://raw.githubusercontent.com/breidyacuna/tuturnoahorra-respaldo/main/expedientes_cooperativas.json" autocomplete="off" />
+
         <h3>Alertas por Correo (EmailJS)</h3>
-        <label for="cfgAdminNotifyEmail">Tu correo para recibir avisos de registros y cupos</label>
+        <label for="cfgAdminNotifyEmail">Tu correo para recibir avisos de registros, cupos y pagos</label>
         <input type="email" id="cfgAdminNotifyEmail" placeholder="admin@ejemplo.com" autocomplete="off" />
         <div class="grid-2">
           <div>
@@ -618,7 +711,7 @@
           </div>
         </div>
 
-        <h3>Almacenamiento de Documentos (Cloudinary)</h3>
+        <h3>Almacenamiento de Documentos y Comprobantes (Cloudinary)</h3>
         <div class="grid-2">
           <div>
             <label for="cfgCloudName">Cloudinary Cloud Name</label>
@@ -660,13 +753,13 @@
           <button type="button" class="btn btn-secondary" id="btnBackupNow">Respaldar ahora en GitHub</button>
         </div>
       </div>
-    </section>
+    </div>
   </div>
 
   <!-- MODAL DE TÉRMINOS Y CONDICIONES -->
   <div id="termsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="termsModalTitle">
-    <div class="modal-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+    <div class="modal-card narrow">
+      <div class="modal-header">
         <h2 class="card-title" id="termsModalTitle" style="margin:0;">Términos y Condiciones de TuTurnoAhorra</h2>
         <button type="button" class="btn btn-secondary btn-sm" id="btnCloseTermsModal">Cerrar</button>
       </div>
@@ -677,7 +770,7 @@
         <p><strong>1. Veracidad de datos:</strong> Declaras que tu cédula, correo electrónico, teléfono y documentos de respaldo son reales y corresponden a tu persona.</p>
         <p><strong>2. Puntualidad en los aportes:</strong> Cada participante se compromete a realizar su aporte en la fecha acordada según el cronograma y la modalidad (USD a tasa BCV o monto en Bs) del grupo.</p>
         <p><strong>3. Asignación de turnos:</strong> Los cupos se ocupan por orden o asignación administrativa y cada turno conlleva el compromiso de cumplir hasta el cierre del ciclo.</p>
-        <p><strong>4. Uso de información:</strong> Los datos y comprobantes se utilizan exclusivamente para la administración y control interno de las cooperativas y sanes.</p>
+        <p><strong>4. Verificación de pagos:</strong> Todo comprobante reportado debe incluir banco, teléfono, número de referencia y captura o soporte legible.</p>
       </div>
       <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
         <button type="button" class="btn btn-secondary btn-sm" id="btnCancelTermsModal">Cancelar</button>
@@ -701,12 +794,14 @@
       currentEmail: null,
       members: {},
       cooperatives: [],
+      payments: [],
       config: {
         secretPin: '1234',
         bcvRate: 50.0,
         bgGif: 'https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2U5Z2x0aW80eG56eG56eG56eG56eG56eG56eG56eG56eG56/26uf2JHNV0Tq3gK6A/giphy.gif',
         announcementTitle: 'Avisos y Novedades',
         announcementText: 'Bienvenidas a TuTurnoAhorra. Revisa los grupos disponibles, mantén tu perfil verificado y respeta las fechas de cada turno.',
+        publicStateUrl: '',
         adminNotifyEmail: '',
         ejsService: '',
         ejsTemplate: '',
@@ -736,10 +831,59 @@
           ...parsed,
           config: { ...initialState.config, ...(parsed.config || {}) },
           members: parsed.members || {},
-          cooperatives: parsed.cooperatives || []
+          cooperatives: parsed.cooperatives || [],
+          payments: parsed.payments || []
         };
       } catch {
         return structuredClone(initialState);
+      }
+    }
+
+    function getPublicJsonUrl(cfg) {
+      if (cfg.publicStateUrl && cfg.publicStateUrl.trim()) {
+        return cfg.publicStateUrl.trim();
+      }
+      if (cfg.ghOwner && cfg.ghRepo) {
+        const path = (cfg.ghPath || 'expedientes_cooperativas.json').trim().replace(/^\/+/, '');
+        return `https://raw.githubusercontent.com/${encodeURIComponent(cfg.ghOwner.trim())}/${encodeURIComponent(cfg.ghRepo.trim())}/main/${path}`;
+      }
+      return '';
+    }
+
+    async function hydrateSharedPublicData() {
+      const url = getPublicJsonUrl(state.config);
+      if (!url) return;
+      try {
+        const sep = url.includes('?') ? '&' : '?';
+        const res = await fetch(`${url}${sep}t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (Array.isArray(remote.cooperatives) && remote.cooperatives.length) {
+          state.cooperatives = remote.cooperatives;
+        }
+        if (remote.members && typeof remote.members === 'object') {
+          state.members = { ...remote.members, ...state.members };
+        }
+        if (Array.isArray(remote.payments) && remote.payments.length) {
+          const byId = new Map((state.payments || []).map(p => [p.id, p]));
+          remote.payments.forEach(p => { if (!byId.has(p.id)) byId.set(p.id, p); });
+          state.payments = Array.from(byId.values());
+        }
+        if (remote.publicConfig && typeof remote.publicConfig === 'object') {
+          const pc = remote.publicConfig;
+          if (Number(pc.bcvRate) > 0 && (!localStorage.getItem(STORE_KEY) || !state.config.bcvRate)) {
+            state.config.bcvRate = Number(pc.bcvRate);
+          }
+          if (pc.bcvRate) state.config.bcvRate = Number(pc.bcvRate);
+          if (pc.announcementTitle) state.config.announcementTitle = pc.announcementTitle;
+          if (pc.announcementText) state.config.announcementText = pc.announcementText;
+          if (pc.bgGif) state.config.bgGif = pc.bgGif;
+        }
+        localStorage.setItem(STORE_KEY, JSON.stringify(state));
+        applyAppearanceAndBcv();
+        renderMemberPanel();
+      } catch (e) {
+        console.warn('Public JSON sync:', e);
       }
     }
 
@@ -774,25 +918,20 @@
       let str = String(rawVal).trim().replace(/\s+/g, '');
       if (!str) return NaN;
 
-      // Caso 1: tiene punto y coma juntos (ej. 50.000,00 o 50,000.00)
       if (str.includes('.') && str.includes(',')) {
         const lastDot = str.lastIndexOf('.');
         const lastComma = str.lastIndexOf(',');
         if (lastComma > lastDot) {
-          // Formato venezolano: 50.000,00
           str = str.replace(/\./g, '').replace(',', '.');
         } else {
-          // Formato anglosajón: 50,000.00
           str = str.replace(/,/g, '');
         }
       } else if (str.includes('.')) {
-        // Solo puntos: si hay varios puntos (1.000.000) o exactamente 3 dígitos después del punto (50.000), es separador de miles
         const parts = str.split('.');
         if (parts.length > 2 || (parts.length === 2 && parts[1].length === 3)) {
           str = str.replace(/\./g, '');
         }
       } else if (str.includes(',')) {
-        // Solo comas: si hay varias comas (1,000,000) o exactamente 3 dígitos después de la coma (50,000), es miles; si no (500,50), es decimal
         const parts = str.split(',');
         if (parts.length > 2 || (parts.length === 2 && parts[1].length === 3)) {
           str = str.replace(/,/g, '');
@@ -809,6 +948,15 @@
       return 'Bs ' + Number(num || 0).toLocaleString('es-VE', {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
+      });
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error('No se pudo leer el archivo seleccionado.'));
+        reader.readAsDataURL(file);
       });
     }
 
@@ -880,7 +1028,7 @@
 
     async function uploadToCloudinary(file, cfg) {
       if (!cfg.cloudName || !cfg.uploadPreset) {
-        throw new Error('Configura Cloud Name y Upload Preset de Cloudinary en el panel.');
+        return await readFileAsDataUrl(file);
       }
       const fd = new FormData();
       fd.append('file', file);
@@ -922,6 +1070,20 @@
       } catch (e) {
         console.warn('Admin email alert:', e);
       }
+    }
+
+    function buildBackupPayload() {
+      return {
+        members: state.members,
+        cooperatives: state.cooperatives,
+        payments: state.payments || [],
+        publicConfig: {
+          bcvRate: state.config.bcvRate,
+          announcementTitle: state.config.announcementTitle,
+          announcementText: state.config.announcementText,
+          bgGif: state.config.bgGif
+        }
+      };
     }
 
     async function backupToGitHub(payloadObj, cfg) {
@@ -966,21 +1128,33 @@
       }
     }
 
-    function renderWorkspace() {
-      const authCard = document.getElementById('authCard');
-      const ws = document.getElementById('memberWorkspace');
+    function openMemberModal() {
       const email = state.currentEmail;
+      if (!email || !state.members[email]) return;
+      renderMemberPanel();
+      document.getElementById('memberModal').classList.remove('hidden');
+    }
+
+    function closeMemberModalToBackground() {
+      document.getElementById('memberModal').classList.add('hidden');
+    }
+
+    function renderMemberPanel() {
+      const email = state.currentEmail;
+      const reopenBtn = document.getElementById('btnReopenMemberPanel');
+      const quickLogoutBtn = document.getElementById('btnQuickLogout');
 
       if (!email || !state.members[email]) {
-        authCard.classList.remove('hidden');
-        ws.classList.add('hidden');
+        document.getElementById('memberModal').classList.add('hidden');
+        reopenBtn.classList.add('hidden');
+        quickLogoutBtn.classList.add('hidden');
         return;
       }
 
-      const m = state.members[email];
-      authCard.classList.add('hidden');
-      ws.classList.remove('hidden');
+      reopenBtn.classList.remove('hidden');
+      quickLogoutBtn.classList.remove('hidden');
 
+      const m = state.members[email];
       document.getElementById('memberGreeting').textContent = `Hola, ${m.nombre || ''} ${m.apellido || ''}`.trim();
       document.getElementById('memberKycBadge').innerHTML = m.kycApproved
         ? `<span class="badge badge-ok">Perfil verificado</span>`
@@ -994,7 +1168,22 @@
       document.getElementById('kycCurrencyPref').value = m.currencyPref || 'Bolívares (tasa BCV del día)';
       document.getElementById('kycEmergencyContact').value = m.emergencyContact || '';
 
+      populatePaymentGroupSelect(email);
       renderMemberGroups(m);
+      renderMemberPayments(email);
+    }
+
+    function populatePaymentGroupSelect(email) {
+      const sel = document.getElementById('payGroupSelect');
+      if (!sel) return;
+      const groups = state.cooperatives || [];
+      const options = groups.map(g => {
+        const mySlot = (g.slots || []).find(s => s.email === email);
+        const turnLabel = mySlot ? ` — Tu turno #${mySlot.slotNumber}` : '';
+        return `<option value="${esc(g.title)}${esc(turnLabel)}">${esc(g.title)}${esc(turnLabel)}</option>`;
+      });
+      options.push(`<option value="Aporte / Cooperativa General">Aporte / Cooperativa General</option>`);
+      sel.innerHTML = options.join('');
     }
 
     function renderMemberGroups(member) {
@@ -1033,6 +1222,30 @@
                     : `<span class="badge badge-warn">Cupos completos</span>`
                 }
               </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderMemberPayments(email) {
+      const box = document.getElementById('memberPaymentsList');
+      const mine = (state.payments || []).filter(p => p.email === email);
+      if (!mine.length) {
+        box.innerHTML = `<p class="card-sub">Aún no has reportado comprobantes de pago.</p>`;
+        return;
+      }
+
+      box.innerHTML = mine.map(p => {
+        const badgeClass = p.status === 'Aprobado' ? 'badge-ok' : p.status === 'Rechazado' ? 'badge-warn' : 'badge-base';
+        return `
+          <div class="item-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+              <div>
+                <strong>${esc(p.groupLabel)}</strong> — <span class="badge ${badgeClass}">${esc(p.status || 'En revisión')}</span><br/>
+                <span class="card-sub" style="margin:0;">Banco: <strong>${esc(p.bank)}</strong> • Ref: <strong>${esc(p.reference)}</strong> • Tel: ${esc(p.phone)} • Monto: <strong>${esc(p.amountText)}</strong></span>
+              </div>
+              ${p.receiptUrl ? `<a class="btn btn-secondary btn-sm" href="${esc(p.receiptUrl)}" target="_blank" rel="noopener noreferrer">Ver comprobante</a>` : ''}
             </div>
           </div>
         `;
@@ -1105,11 +1318,35 @@
         </div>
       `).join('') : `<p class="card-sub">No hay participantes registrados todavía.</p>`;
 
+      const pBox = document.getElementById('adminPaymentsList');
+      const payments = state.payments || [];
+      pBox.innerHTML = payments.length ? payments.map(p => {
+        const badgeClass = p.status === 'Aprobado' ? 'badge-ok' : p.status === 'Rechazado' ? 'badge-warn' : 'badge-base';
+        return `
+          <div class="item-card">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap;">
+              <div>
+                <strong>${esc(p.memberName || p.email)}</strong> (${esc(p.email)}) • <span class="badge ${badgeClass}">${esc(p.status || 'En revisión')}</span><br/>
+                <span class="card-sub" style="margin:0;">Grupo: <strong>${esc(p.groupLabel)}</strong> • Monto: <strong>${esc(p.amountText)}</strong></span><br/>
+                <span class="card-sub" style="margin:0;">Banco: <strong>${esc(p.bank)}</strong> • Referencia: <strong>${esc(p.reference)}</strong> • Teléfono: <strong>${esc(p.phone)}</strong></span>
+                ${p.notes ? `<br/><span class="card-sub" style="margin:0;">Nota: ${esc(p.notes)}</span>` : ''}
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                ${p.receiptUrl ? `<a class="btn btn-secondary btn-sm" href="${esc(p.receiptUrl)}" target="_blank" rel="noopener noreferrer">Ver comprobante</a>` : ''}
+                <button type="button" class="btn btn-primary btn-sm" onclick="window.__setPaymentStatus('${esc(p.id)}', 'Aprobado')">Aprobar pago</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="window.__setPaymentStatus('${esc(p.id)}', 'Rechazado')">Rechazar</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('') : `<p class="card-sub">No hay comprobantes de pago reportados todavía.</p>`;
+
       const c = state.config;
       document.getElementById('cfgAnnouncementTitle').value = c.announcementTitle || 'Avisos y Novedades';
       document.getElementById('cfgAnnouncementText').value = c.announcementText || '';
       document.getElementById('cfgBcvRate').value = c.bcvRate || 50.0;
       document.getElementById('cfgBgGif').value = c.bgGif || '';
+      document.getElementById('cfgPublicStateUrl').value = c.publicStateUrl || '';
       document.getElementById('cfgAdminNotifyEmail').value = c.adminNotifyEmail || '';
       document.getElementById('cfgEjsService').value = c.ejsService || '';
       document.getElementById('cfgEjsTemplate').value = c.ejsTemplate || '';
@@ -1144,12 +1381,12 @@
       freeSlot.email = email;
       freeSlot.assignedAt = new Date().toISOString();
       saveState();
-      renderWorkspace();
+      renderMemberPanel();
       notify(`Cupo #${freeSlot.slotNumber} asignado en ${grp.title}.`);
       const m = state.members[email];
       notifyAdminAlert(`Cupo #${freeSlot.slotNumber} tomado en ${grp.title} por ${m?.nombre || email}`);
       try {
-        await backupToGitHub({ members: state.members, cooperatives: state.cooperatives }, state.config);
+        await backupToGitHub(buildBackupPayload(), state.config);
       } catch (e) {
         console.warn(e);
       }
@@ -1160,11 +1397,26 @@
       if (!m) return;
       m.kycApproved = !m.kycApproved;
       saveState();
-      renderWorkspace();
+      renderMemberPanel();
       renderAdminTabs();
       notify(`Estado de ${m.nombre} actualizado.`);
       try {
-        await backupToGitHub({ members: state.members, cooperatives: state.cooperatives }, state.config);
+        await backupToGitHub(buildBackupPayload(), state.config);
+      } catch (e) {
+        console.warn(e);
+      }
+    };
+
+    window.__setPaymentStatus = async function(paymentId, status) {
+      const p = (state.payments || []).find(item => item.id === paymentId);
+      if (!p) return;
+      p.status = status;
+      saveState();
+      renderAdminTabs();
+      renderMemberPanel();
+      notify(`Pago marcado como ${status}.`);
+      try {
+        await backupToGitHub(buildBackupPayload(), state.config);
       } catch (e) {
         console.warn(e);
       }
@@ -1205,10 +1457,10 @@
 
       saveState();
       renderAdminTabs();
-      renderWorkspace();
+      renderMemberPanel();
       notify('Publicación actualizada.');
       try {
-        await backupToGitHub({ members: state.members, cooperatives: state.cooperatives }, state.config);
+        await backupToGitHub(buildBackupPayload(), state.config);
       } catch (e) {
         console.warn(e);
       }
@@ -1218,10 +1470,10 @@
       state.cooperatives = (state.cooperatives || []).filter(g => g.id !== groupId);
       saveState();
       renderAdminTabs();
-      renderWorkspace();
+      renderMemberPanel();
       notify('Cooperativa eliminada del sistema.');
       try {
-        await backupToGitHub({ members: state.members, cooperatives: state.cooperatives }, state.config);
+        await backupToGitHub(buildBackupPayload(), state.config);
       } catch (e) {
         console.warn(e);
       }
@@ -1236,10 +1488,10 @@
       delete slot.assignedAt;
       saveState();
       renderAdminTabs();
-      renderWorkspace();
+      renderMemberPanel();
       notify(`Turno #${slotNumber} liberado.`);
       try {
-        await backupToGitHub({ members: state.members, cooperatives: state.cooperatives }, state.config);
+        await backupToGitHub(buildBackupPayload(), state.config);
       } catch (e) {
         console.warn(e);
       }
@@ -1257,10 +1509,10 @@
       slot.assignedAt = new Date().toISOString();
       saveState();
       renderAdminTabs();
-      renderWorkspace();
+      renderMemberPanel();
       notify(`Turno #${slotNumber} asignado a ${cleanEmail}.`);
       try {
-        await backupToGitHub({ members: state.members, cooperatives: state.cooperatives }, state.config);
+        await backupToGitHub(buildBackupPayload(), state.config);
       } catch (e) {
         console.warn(e);
       }
@@ -1276,22 +1528,26 @@
       });
       saveState();
       renderAdminTabs();
-      renderWorkspace();
+      renderMemberPanel();
       notify('Usuario quitado del sistema.');
       try {
-        await backupToGitHub({ members: state.members, cooperatives: state.cooperatives }, state.config);
+        await backupToGitHub(buildBackupPayload(), state.config);
       } catch (e) {
         console.warn(e);
       }
     };
 
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', async () => {
       clearAuthInputs();
       setTimeout(clearAuthInputs, 250);
       applyAppearanceAndBcv();
-      renderWorkspace();
+      renderMemberPanel();
+      await hydrateSharedPublicData();
 
       document.getElementById('calcUsdInput').addEventListener('input', updateBsCalculation);
+
+      document.getElementById('btnReopenMemberPanel').addEventListener('click', openMemberModal);
+      document.getElementById('btnMinimizeMemberPanel').addEventListener('click', closeMemberModalToBackground);
 
       // Modal Términos y Condiciones
       document.getElementById('btnOpenTermsModal').addEventListener('click', () => {
@@ -1355,7 +1611,7 @@
           document.getElementById('otpBox').classList.remove('hidden');
           notify('Código enviado. Revísalo e introdúcelo aquí.');
         } catch (err) {
-          notify('Error al enviar código: ' + (err.message || 'revisa EmailJS'));
+          notify('Error al solicitar código: ' + (err.message || 'revisa EmailJS'));
         }
       });
 
@@ -1385,8 +1641,8 @@
         pendingUser = null;
         otpCode = '';
         saveState();
-        renderWorkspace();
-        notify('¡Cuenta creada y correo validado! Ahora completa tu verificación.');
+        openMemberModal();
+        notify('¡Cuenta creada! Se abrió tu panel privado.');
       });
 
       document.getElementById('btnLoginOnlyEmail').addEventListener('click', async () => {
@@ -1405,16 +1661,20 @@
         }
         state.currentEmail = email;
         saveState();
-        renderWorkspace();
-        notify('Sesión iniciada.');
+        openMemberModal();
+        notify('Sesión iniciada. Abriendo tu panel privado.');
       });
 
-      document.getElementById('btnLogoutUser').addEventListener('click', () => {
+      function doLogout() {
         state.currentEmail = null;
         clearAuthInputs();
         saveState();
-        renderWorkspace();
-      });
+        renderMemberPanel();
+        notify('Sesión cerrada.');
+      }
+
+      document.getElementById('btnLogoutUser').addEventListener('click', doLogout);
+      document.getElementById('btnQuickLogout').addEventListener('click', doLogout);
 
       document.getElementById('btnSaveMemberKyc').addEventListener('click', async () => {
         const m = state.currentEmail ? state.members[state.currentEmail] : null;
@@ -1448,12 +1708,73 @@
           m.kycSubmitted = true;
 
           saveState();
-          renderWorkspace();
+          renderMemberPanel();
           notifyAdminAlert(`Verificación enviada por ${m.nombre} ${m.apellido} (${m.email})`);
-          await backupToGitHub({ members: state.members, cooperatives: state.cooperatives }, state.config);
+          await backupToGitHub(buildBackupPayload(), state.config);
           notify('Verificación guardada correctamente.');
         } catch (err) {
           notify(err.message || 'Error al guardar la verificación.');
+        }
+      });
+
+      document.getElementById('btnSubmitPaymentProof').addEventListener('click', async () => {
+        const email = state.currentEmail;
+        if (!email || !state.members[email]) return;
+        const member = state.members[email];
+
+        const groupLabel = document.getElementById('payGroupSelect').value || 'Cooperativa';
+        const bank = document.getElementById('payBankName').value.trim();
+        const reference = document.getElementById('payReference').value.trim();
+        const phone = document.getElementById('payPhone').value.trim();
+        const rawAmount = parseMoneyInput(document.getElementById('payAmount').value);
+        const notes = document.getElementById('payNotes').value.trim();
+        const file = document.getElementById('payReceiptFile').files[0];
+
+        if (!bank || !reference || !phone || isNaN(rawAmount) || rawAmount <= 0) {
+          notify('Completa banco, número de referencia, teléfono y un monto válido.');
+          return;
+        }
+
+        const amountText = formatBs(rawAmount);
+
+        try {
+          let receiptUrl = '';
+          if (file) {
+            receiptUrl = await uploadToCloudinary(file, state.config);
+          }
+
+          const record = {
+            id: 'PAY-' + Date.now() + '-' + Math.floor(100 + Math.random() * 900),
+            email,
+            memberName: `${member.nombre || ''} ${member.apellido || ''}`.trim() || email,
+            groupLabel,
+            bank,
+            reference,
+            phone,
+            amountNumber: rawAmount,
+            amountText,
+            notes,
+            receiptUrl,
+            status: 'En revisión',
+            createdAt: new Date().toLocaleString('es-VE')
+          };
+
+          state.payments.unshift(record);
+          document.getElementById('payBankName').value = '';
+          document.getElementById('payReference').value = '';
+          document.getElementById('payPhone').value = '';
+          document.getElementById('payAmount').value = '';
+          document.getElementById('payNotes').value = '';
+          document.getElementById('payReceiptFile').value = '';
+
+          saveState();
+          renderMemberPanel();
+          renderAdminTabs();
+          notify('Comprobante enviado para verificación.');
+          notifyAdminAlert(`Pago reportado (${reference} - ${amountText}) por ${record.memberName}`);
+          await backupToGitHub(buildBackupPayload(), state.config);
+        } catch (err) {
+          notify(err.message || 'No se pudo enviar el comprobante.');
         }
       });
 
@@ -1463,6 +1784,7 @@
           btn.classList.add('active');
           document.getElementById('mTabProfile').classList.toggle('hidden', btn.dataset.mtab !== 'mTabProfile');
           document.getElementById('mTabGroups').classList.toggle('hidden', btn.dataset.mtab !== 'mTabGroups');
+          document.getElementById('mTabPayments').classList.toggle('hidden', btn.dataset.mtab !== 'mTabPayments');
         });
       });
 
@@ -1470,16 +1792,16 @@
         const pin = prompt('Ingresa el PIN de administración:');
         if (pin === null) return;
         if (pin.trim() === (state.config.secretPin || '1234')) {
-          document.getElementById('secretAdminPanel').classList.remove('hidden');
+          document.getElementById('secretAdminModal').classList.remove('hidden');
           renderAdminTabs();
-          notify('Panel de administración abierto.');
+          notify('Panel secreto abierto en ventana privada.');
         } else {
           notify('PIN incorrecto.');
         }
       });
 
       document.getElementById('btnCloseSecretPanel').addEventListener('click', () => {
-        document.getElementById('secretAdminPanel').classList.add('hidden');
+        document.getElementById('secretAdminModal').classList.add('hidden');
       });
 
       document.querySelectorAll('[data-stab]').forEach(btn => {
@@ -1488,6 +1810,7 @@
           btn.classList.add('active');
           document.getElementById('sTabGroups').classList.toggle('hidden', btn.dataset.stab !== 'sTabGroups');
           document.getElementById('sTabMembers').classList.toggle('hidden', btn.dataset.stab !== 'sTabMembers');
+          document.getElementById('sTabPayments').classList.toggle('hidden', btn.dataset.stab !== 'sTabPayments');
           document.getElementById('sTabStorage').classList.toggle('hidden', btn.dataset.stab !== 'sTabStorage');
         });
       });
@@ -1536,10 +1859,10 @@
 
         saveState();
         renderAdminTabs();
-        renderWorkspace();
+        renderMemberPanel();
         notify('Cooperativa agregada y publicada.');
         try {
-          await backupToGitHub({ members: state.members, cooperatives: state.cooperatives }, state.config);
+          await backupToGitHub(buildBackupPayload(), state.config);
         } catch (e) {
           console.warn(e);
         }
@@ -1554,6 +1877,7 @@
         if (!isNaN(rateVal) && rateVal > 0) c.bcvRate = rateVal;
 
         c.bgGif = document.getElementById('cfgBgGif').value.trim();
+        c.publicStateUrl = document.getElementById('cfgPublicStateUrl').value.trim();
         c.adminNotifyEmail = document.getElementById('cfgAdminNotifyEmail').value.trim();
         c.ejsService = document.getElementById('cfgEjsService').value.trim();
         c.ejsTemplate = document.getElementById('cfgEjsTemplate').value.trim();
@@ -1574,11 +1898,11 @@
 
         saveState();
         applyAppearanceAndBcv();
-        renderWorkspace();
+        renderMemberPanel();
         renderAdminTabs();
         notify('Configuración guardada.');
         try {
-          await backupToGitHub({ members: state.members, cooperatives: state.cooperatives }, state.config);
+          await backupToGitHub(buildBackupPayload(), state.config);
         } catch (e) {
           console.warn(e);
         }
@@ -1586,7 +1910,7 @@
 
       document.getElementById('btnBackupNow').addEventListener('click', async () => {
         try {
-          await backupToGitHub({ members: state.members, cooperatives: state.cooperatives }, state.config);
+          await backupToGitHub(buildBackupPayload(), state.config);
           notify('Respaldo guardado en GitHub.');
         } catch (err) {
           notify('Error en respaldo: ' + (err.message || 'revisa los datos de GitHub'));
