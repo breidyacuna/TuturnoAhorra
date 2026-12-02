@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T04:32:09.799Z",
+  "updatedAt": "2026-12-02T04:35:18.330Z",
   "members": {
     "breidimaracunacastillo@gmail.com": {
       "email": "breidimaracunacastillo@gmail.com",
@@ -10,8 +10,13 @@
       "verifiedEmail": true,
       "acceptedTerms": true,
       "acceptedTermsAt": "2026-12-02T04:29:09.319Z",
-      "kycSubmitted": false,
-      "kycApproved": false
+      "kycSubmitted": true,
+      "kycApproved": false,
+      "occupation": "Empleada / Sector Público o Privado",
+      "workplace": "PR HERMES GUDIÑO",
+      "address": "Loma de Bonilla Sector Llano Abajo",
+      "currencyPref": "Bolívares (tasa BCV del día)",
+      "emergencyContact": "Eulicer Castillo 04261740865"
     }
   },
   "cooperatives": [
