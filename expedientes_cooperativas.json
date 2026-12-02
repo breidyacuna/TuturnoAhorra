@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T03:59:32.686Z",
+  "updatedAt": "2026-12-02T04:03:37.458Z",
   "members": {},
   "cooperatives": [
     {
@@ -119,8 +119,8 @@
   "payments": [],
   "publicConfig": {
     "bcvRate": 932.09,
-    "announcementTitle": "Avisos y Novedades",
-    "announcementText": "Bienvenidas a TuTurnoAhorra. Revisa los grupos disponibles, mantén tu perfil verificado y respeta las fechas de cada turno.",
+    "announcementTitle": "Avisos Importante: De no llegar a completar a la fecha el numero de participantes, se iniciara TuTurnoAhorro minimo con (06) o (08) integrantes, revaluandose la cantidad a recibir.",
+    "announcementText": "Bienvenidas a TuTurnoAhorra. Revisa los grupos disponibles, mantén tu perfil verificado y respeta las fechas de cada turno.\n\nSAN DE 100$ pagando 1000$ (Quincenal (cada 15 días)) — $100.00 • Cupos ocupados: 0/11\n\nOOPERATIVA NUEVO AÑO (Quincenal (cada 15 días)) — Bs 50.000,00 (Monto en Bs) • Cupos ocupados: 0/10",
     "bgGif": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2U5Z2x0aW80eG56eG56eG56eG56eG56eG56eG56eG56eG56/26uf2JHNV0Tq3gK6A/giphy.gif"
   }
 }
