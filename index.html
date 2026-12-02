@@ -1287,7 +1287,7 @@ html_code = '''<!DOCTYPE html>
         const res = await fetch(`${url}${sep}t=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) return;
         const remote = await res.json();
-        if (Array.isArray(remote.cooperatives)) {
+       if (Array.isArray(remote.cooperatives) && remote.cooperatives.length > 0) {
           state.cooperatives = remote.cooperatives;
         }
         if (remote.members && typeof remote.members === 'object') {
@@ -1321,6 +1321,7 @@ html_code = '''<!DOCTYPE html>
         }
         localStorage.setItem(STORE_KEY, JSON.stringify(state));
         applyAppearanceAndBcv();
+        renderPublicLiveSlots();
         renderMemberDashboard();
       } catch (e) {
         console.warn('Public JSON sync:', e);
