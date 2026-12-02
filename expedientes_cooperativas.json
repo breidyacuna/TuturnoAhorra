@@ -1,120 +1,12 @@
 {
-  "updatedAt": "2026-12-02T01:04:57.338Z",
+  "updatedAt": "2026-12-02T01:35:58.147Z",
   "members": {},
-  "cooperatives": [
-    {
-      "id": "COOP-5600",
-      "title": "SAM DE 100$ mensual para recibir 1000$",
-      "frequency": "Quincenal (cada 15 días)",
-      "currency": "USD",
-      "quotaAmount": 100,
-      "amountUsd": 100,
-      "amountBs": 0,
-      "totalSlots": 11,
-      "startDate": "2027-01-15",
-      "slots": [
-        {
-          "slotNumber": 1,
-          "email": "breidimaracunacastillo@gmail.com",
-          "assignedAt": "2026-12-01T21:25:49.258Z"
-        },
-        {
-          "slotNumber": 2,
-          "email": ""
-        },
-        {
-          "slotNumber": 3,
-          "email": ""
-        },
-        {
-          "slotNumber": 4,
-          "email": ""
-        },
-        {
-          "slotNumber": 5,
-          "email": ""
-        },
-        {
-          "slotNumber": 6,
-          "email": ""
-        },
-        {
-          "slotNumber": 7,
-          "email": ""
-        },
-        {
-          "slotNumber": 8,
-          "email": ""
-        },
-        {
-          "slotNumber": 9,
-          "email": ""
-        },
-        {
-          "slotNumber": 10,
-          "email": ""
-        },
-        {
-          "slotNumber": 11,
-          "email": ""
-        }
-      ],
-      "createdAt": "1/12/2026"
-    },
-    {
-      "id": "COOP-8271",
-      "title": "COOPERATIVA NUEVO AÑO",
-      "frequency": "Quincenal (cada 15 días)",
-      "currency": "BS",
-      "quotaAmount": 50000,
-      "amountUsd": 0,
-      "amountBs": 50000,
-      "totalSlots": 10,
-      "startDate": "2027-01-15",
-      "slots": [
-        {
-          "slotNumber": 1,
-          "email": "breidimaracunacastillo@gmail.com",
-          "assignedAt": "2026-12-01T21:29:41.265Z"
-        },
-        {
-          "slotNumber": 2,
-          "email": ""
-        },
-        {
-          "slotNumber": 3,
-          "email": ""
-        },
-        {
-          "slotNumber": 4,
-          "email": ""
-        },
-        {
-          "slotNumber": 5,
-          "email": ""
-        },
-        {
-          "slotNumber": 6,
-          "email": ""
-        },
-        {
-          "slotNumber": 7,
-          "email": ""
-        },
-        {
-          "slotNumber": 8,
-          "email": ""
-        },
-        {
-          "slotNumber": 9,
-          "email": ""
-        },
-        {
-          "slotNumber": 10,
-          "email": ""
-        }
-      ],
-      "createdAt": "1/12/2026"
-    }
-  ]
+  "cooperatives": [],
+  "payments": [],
+  "publicConfig": {
+    "bcvRate": 50,
+    "announcementTitle": "Avisos y Novedades",
+    "announcementText": "Bienvenidas a TuTurnoAhorra. Revisa los grupos disponibles, mantén tu perfil verificado y respeta las fechas de cada turno.",
+    "bgGif": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2U5Z2x0aW80eG56eG56eG56eG56eG56eG56eG56eG56eG56/26uf2JHNV0Tq3gK6A/giphy.gif"
+  }
 }
