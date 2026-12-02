@@ -673,12 +673,10 @@ html_code = '''<!DOCTYPE html>
     <!-- ===================================================================== -->
     <section id="memberPageView" class="hidden">
       <!-- ENCABEZADO DEL PERFIL CON AVATAR E ÍCONO PARA EDITAR PERFIL -->
-      <div class="profile-hero">
+    <div class="profile-hero">
         <div class="profile-identity">
           <div class="avatar-wrapper">
-            <div class="avatar-circle" id="memberAvatarCircle">TA</div>
-            <button type="button" class="avatar-edit-btn" id="btnQuickEditProfileIcon" title="Editar foto y datos de mi perfil" aria-label="Editar perfil">✏️</button>
-            <input type="file" id="quickAvatarInput" accept="image/*" class="hidden" />
+            <div class="avatar-circle" id="memberAvatarCircle" title="Foto de perfil de referencia">TA</div>
           </div>
           <div>
             <h2 class="card-title" id="memberGreeting" style="margin-bottom:4px;">Hola</h2>
@@ -686,7 +684,6 @@ html_code = '''<!DOCTYPE html>
             <div id="memberKycBadge"></div>
           </div>
         </div>
-
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="btn btn-secondary btn-sm" id="btnToggleEditProfileCard">✏️ Editar mi perfil y documentos</button>
           <button type="button" class="btn btn-secondary btn-sm" id="btnGoPublicHomeFromDash">Ver inicio público</button>
