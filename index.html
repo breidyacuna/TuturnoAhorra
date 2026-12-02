@@ -370,7 +370,7 @@
       font-size: 0.9rem;
       box-shadow: var(--shadow);
       z-index: 20000;
-      max-width: 350px;
+      max-width: 360px;
     }
   </style>
 </head>
@@ -784,7 +784,7 @@
         <input type="text" inputmode="decimal" id="cfgBcvRate" autocomplete="off" />
 
         <h3>Publicación Pública en GitHub (para incógnito y otros celulares)</h3>
-        <label for="cfgPublicStateUrl">URL pública RAW del JSON en GitHub (opcional, se arma sola con Usuario + Repo + Archivo)</label>
+        <label for="cfgPublicStateUrl">URL pública RAW del JSON en GitHub</label>
         <input type="url" id="cfgPublicStateUrl" placeholder="https://raw.githubusercontent.com/breidyacuna/tuturnoahorra-respaldo/main/expedientes_cooperativas.json" autocomplete="off" />
 
         <h3>Alertas por Correo y Factura de Validación (EmailJS)</h3>
@@ -932,7 +932,7 @@
         commissionNote: 'Se otorgan 5 días de gracia (del 15 al 20) para cancelar la cuota y la entrega al beneficiario se realiza el día 20. Las comisiones o cargos administrativos aplican según lo informado en cada grupo o aviso.',
         announcementTitle: 'Avisos y Novedades',
         announcementText: 'Bienvenidas a TuTurnoAhorra. Revisa los grupos disponibles, mantén tu perfil verificado y respeta las fechas de cada turno.',
-        publicStateUrl: '',
+        publicStateUrl: 'https://raw.githubusercontent.com/breidyacuna/tuturnoahorra-respaldo/main/expedientes_cooperativas.json',
         adminNotifyEmail: '',
         ejsService: 'service_y3z10jg',
         ejsTemplate: 'template_ehoj5m5',
@@ -943,8 +943,8 @@
         fbAppId: '',
         cloudName: '',
         uploadPreset: '',
-        ghOwner: '',
-        ghRepo: '',
+        ghOwner: 'breidyacuna',
+        ghRepo: 'tuturnoahorra-respaldo',
         ghPath: 'expedientes_cooperativas.json',
         ghToken: ''
       }
@@ -967,7 +967,11 @@
             ...savedCfg,
             ejsService: (savedCfg.ejsService || '').trim() || initialState.config.ejsService,
             ejsTemplate: (!cleanTpl || cleanTpl === 'templete_ehoj5m5') ? initialState.config.ejsTemplate : cleanTpl,
-            ejsKey: (savedCfg.ejsKey || '').trim() || initialState.config.ejsKey
+            ejsKey: (savedCfg.ejsKey || '').trim() || initialState.config.ejsKey,
+            ghOwner: (savedCfg.ghOwner || '').trim() || initialState.config.ghOwner,
+            ghRepo: (savedCfg.ghRepo || '').trim() || initialState.config.ghRepo,
+            ghPath: (savedCfg.ghPath || '').trim() || initialState.config.ghPath,
+            publicStateUrl: (savedCfg.publicStateUrl || '').trim() || initialState.config.publicStateUrl
           },
           members: parsed.members || {},
           cooperatives: parsed.cooperatives || [],
@@ -997,32 +1001,32 @@
         const res = await fetch(`${url}${sep}t=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) return;
         const remote = await res.json();
-        if (Array.isArray(remote.cooperatives) && remote.cooperatives.length) {
+        if (Array.isArray(remote.cooperatives)) {
           state.cooperatives = remote.cooperatives;
         }
         if (remote.members && typeof remote.members === 'object') {
           state.members = { ...remote.members, ...state.members };
         }
-        if (Array.isArray(remote.payments) && remote.payments.length) {
+        if (Array.isArray(remote.payments)) {
           const byId = new Map((state.payments || []).map(p => [p.id, p]));
-          remote.payments.forEach(p => { if (!byId.has(p.id)) byId.set(p.id, p); });
+          remote.payments.forEach(p => { byId.set(p.id, p); });
           state.payments = Array.from(byId.values());
         }
         if (remote.publicConfig && typeof remote.publicConfig === 'object') {
           const pc = remote.publicConfig;
           if (pc.bcvRate) state.config.bcvRate = Number(pc.bcvRate);
-          if (pc.announcementTitle) state.config.announcementTitle = pc.announcementTitle;
-          if (pc.announcementText) state.config.announcementText = pc.announcementText;
-          if (pc.bgGif) state.config.bgGif = pc.bgGif;
-          if (pc.bgPreset) state.config.bgPreset = pc.bgPreset;
+          if (pc.announcementTitle !== undefined) state.config.announcementTitle = pc.announcementTitle;
+          if (pc.announcementText !== undefined) state.config.announcementText = pc.announcementText;
+          if (pc.bgGif !== undefined) state.config.bgGif = pc.bgGif;
+          if (pc.bgPreset !== undefined) state.config.bgPreset = pc.bgPreset;
           if (pc.colorTheme) state.config.colorTheme = pc.colorTheme;
           if (pc.fontFamily) state.config.fontFamily = pc.fontFamily;
-          if (pc.welcomeTitle) state.config.welcomeTitle = pc.welcomeTitle;
-          if (pc.welcomeIntro) state.config.welcomeIntro = pc.welcomeIntro;
-          if (pc.objectiveText) state.config.objectiveText = pc.objectiveText;
-          if (pc.missionText) state.config.missionText = pc.missionText;
-          if (pc.visionText) state.config.visionText = pc.visionText;
-          if (pc.commissionNote) state.config.commissionNote = pc.commissionNote;
+          if (pc.welcomeTitle !== undefined) state.config.welcomeTitle = pc.welcomeTitle;
+          if (pc.welcomeIntro !== undefined) state.config.welcomeIntro = pc.welcomeIntro;
+          if (pc.objectiveText !== undefined) state.config.objectiveText = pc.objectiveText;
+          if (pc.missionText !== undefined) state.config.missionText = pc.missionText;
+          if (pc.visionText !== undefined) state.config.visionText = pc.visionText;
+          if (pc.commissionNote !== undefined) state.config.commissionNote = pc.commissionNote;
         }
         localStorage.setItem(STORE_KEY, JSON.stringify(state));
         applyAppearanceAndBcv();
@@ -1049,7 +1053,7 @@
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(notify._t);
-      notify._t = setTimeout(() => el.classList.add('hidden'), 3800);
+      notify._t = setTimeout(() => el.classList.add('hidden'), 4200);
     }
 
     function esc(s) {
@@ -1303,7 +1307,9 @@
     }
 
     async function backupToGitHub(payloadObj, cfg) {
-      if (!cfg.ghOwner || !cfg.ghRepo || !cfg.ghToken) return;
+      if (!cfg.ghOwner || !cfg.ghRepo || !cfg.ghToken) {
+        throw new Error('Falta tu Token de GitHub (ghp_...) en Tasa BCV del día y base de datos para publicar en incógnito.');
+      }
       const owner = cfg.ghOwner.trim();
       const repo = cfg.ghRepo.trim();
       const path = (cfg.ghPath || 'expedientes_cooperativas.json').trim().replace(/^\/+/, '');
@@ -1341,6 +1347,15 @@
       if (!putRes.ok) {
         const err = await putRes.json().catch(() => ({}));
         throw new Error(err.message || 'No se pudo guardar el respaldo en GitHub.');
+      }
+    }
+
+    async function syncPublicChangesWithFeedback(successMsg) {
+      try {
+        await backupToGitHub(buildBackupPayload(), state.config);
+        notify(successMsg + ' Publicado para incógnito y otros celulares.');
+      } catch (e) {
+        notify(successMsg + ' (Local: ' + (e.message || 'revisa Token de GitHub') + ')');
       }
     }
 
@@ -1572,7 +1587,7 @@
       document.getElementById('cfgAnnouncementText').value = c.announcementText || '';
       document.getElementById('cfgBcvRate').value = c.bcvRate || 50.0;
       document.getElementById('cfgBgGif').value = c.bgGif || '';
-      document.getElementById('cfgPublicStateUrl').value = c.publicStateUrl || '';
+      document.getElementById('cfgPublicStateUrl').value = c.publicStateUrl || initialState.config.publicStateUrl;
       document.getElementById('cfgAdminNotifyEmail').value = c.adminNotifyEmail || '';
       document.getElementById('cfgEjsService').value = c.ejsService || '';
       document.getElementById('cfgEjsTemplate').value = c.ejsTemplate || '';
@@ -1583,9 +1598,9 @@
       document.getElementById('cfgFbAppId').value = c.fbAppId || '';
       document.getElementById('cfgCloudName').value = c.cloudName || '';
       document.getElementById('cfgUploadPreset').value = c.uploadPreset || '';
-      document.getElementById('cfgGhOwner').value = c.ghOwner || '';
-      document.getElementById('cfgGhRepo').value = c.ghRepo || '';
-      document.getElementById('cfgGhPath').value = c.ghPath || 'expedientes_cooperativas.json';
+      document.getElementById('cfgGhOwner').value = c.ghOwner || initialState.config.ghOwner;
+      document.getElementById('cfgGhRepo').value = c.ghRepo || initialState.config.ghRepo;
+      document.getElementById('cfgGhPath').value = c.ghPath || initialState.config.ghPath;
       document.getElementById('cfgGhToken').value = c.ghToken || '';
       document.getElementById('cfgSecretPin').value = c.secretPin || '1234';
     }
@@ -1609,14 +1624,9 @@
       saveState();
       renderPublicLiveSlots();
       renderMemberPanel();
-      notify(`Cupo #${freeSlot.slotNumber} asignado en ${grp.title}.`);
       const m = state.members[email];
       notifyAdminAlert(`Cupo #${freeSlot.slotNumber} tomado en ${grp.title} por ${m?.nombre || email}`);
-      try {
-        await backupToGitHub(buildBackupPayload(), state.config);
-      } catch (e) {
-        console.warn(e);
-      }
+      await syncPublicChangesWithFeedback(`Cupo #${freeSlot.slotNumber} asignado en ${grp.title}.`);
     };
 
     window.__toggleApproveMember = async function(email) {
@@ -1626,12 +1636,7 @@
       saveState();
       renderMemberPanel();
       renderAdminTabs();
-      notify(`Estado de ${m.nombre} actualizado.`);
-      try {
-        await backupToGitHub(buildBackupPayload(), state.config);
-      } catch (e) {
-        console.warn(e);
-      }
+      await syncPublicChangesWithFeedback(`Estado de ${m.nombre} actualizado.`);
     };
 
     window.__setPaymentStatus = async function(paymentId, status) {
@@ -1645,19 +1650,13 @@
       if (status === 'Aprobado') {
         try {
           const sent = await sendPaymentValidatedInvoiceEmail(p);
-          notify(sent ? 'Pago aprobado y factura enviada por correo.' : 'Pago aprobado (configura EmailJS para envío por correo).');
+          await syncPublicChangesWithFeedback(sent ? 'Pago aprobado y factura enviada por correo.' : 'Pago aprobado.');
         } catch (err) {
           console.warn('Invoice email error:', err);
-          notify('Pago aprobado, pero hubo un error al enviar el correo.');
+          await syncPublicChangesWithFeedback('Pago aprobado (error al enviar correo).');
         }
       } else {
-        notify(`Pago marcado como ${status}.`);
-      }
-
-      try {
-        await backupToGitHub(buildBackupPayload(), state.config);
-      } catch (e) {
-        console.warn(e);
+        await syncPublicChangesWithFeedback(`Pago marcado como ${status}.`);
       }
     };
 
@@ -1698,12 +1697,7 @@
       applyAppearanceAndBcv();
       renderAdminTabs();
       renderMemberPanel();
-      notify('Publicación actualizada.');
-      try {
-        await backupToGitHub(buildBackupPayload(), state.config);
-      } catch (e) {
-        console.warn(e);
-      }
+      await syncPublicChangesWithFeedback('Publicación actualizada.');
     };
 
     window.__deleteCooperative = async function(groupId) {
@@ -1712,12 +1706,7 @@
       applyAppearanceAndBcv();
       renderAdminTabs();
       renderMemberPanel();
-      notify('Cooperativa eliminada del sistema.');
-      try {
-        await backupToGitHub(buildBackupPayload(), state.config);
-      } catch (e) {
-        console.warn(e);
-      }
+      await syncPublicChangesWithFeedback('Cooperativa eliminada.');
     };
 
     window.__removeSlotMember = async function(groupId, slotNumber) {
@@ -1731,12 +1720,7 @@
       applyAppearanceAndBcv();
       renderAdminTabs();
       renderMemberPanel();
-      notify(`Turno #${slotNumber} liberado.`);
-      try {
-        await backupToGitHub(buildBackupPayload(), state.config);
-      } catch (e) {
-        console.warn(e);
-      }
+      await syncPublicChangesWithFeedback(`Turno #${slotNumber} liberado.`);
     };
 
     window.__assignSlotMember = async function(groupId, slotNumber) {
@@ -1753,12 +1737,7 @@
       applyAppearanceAndBcv();
       renderAdminTabs();
       renderMemberPanel();
-      notify(`Turno #${slotNumber} asignado a ${cleanEmail}.`);
-      try {
-        await backupToGitHub(buildBackupPayload(), state.config);
-      } catch (e) {
-        console.warn(e);
-      }
+      await syncPublicChangesWithFeedback(`Turno #${slotNumber} asignado a ${cleanEmail}.`);
     };
 
     window.__deleteMember = async function(email) {
@@ -1773,12 +1752,7 @@
       applyAppearanceAndBcv();
       renderAdminTabs();
       renderMemberPanel();
-      notify('Usuario quitado del sistema.');
-      try {
-        await backupToGitHub(buildBackupPayload(), state.config);
-      } catch (e) {
-        console.warn(e);
-      }
+      await syncPublicChangesWithFeedback('Usuario quitado del sistema.');
     };
 
     document.addEventListener('DOMContentLoaded', async () => {
@@ -1793,7 +1767,6 @@
       document.getElementById('btnReopenMemberPanel').addEventListener('click', openMemberModal);
       document.getElementById('btnMinimizeMemberPanel').addEventListener('click', closeMemberModalToBackground);
 
-      // Modal Términos y Condiciones
       document.getElementById('btnOpenTermsModal').addEventListener('click', () => {
         document.getElementById('termsModal').classList.remove('hidden');
       });
@@ -1887,7 +1860,7 @@
         otpCode = '';
         saveState();
         openMemberModal();
-        notify('¡Cuenta creada! Se abrió tu panel privado.');
+        await syncPublicChangesWithFeedback('¡Cuenta creada!');
       });
 
       document.getElementById('btnLoginOnlyEmail').addEventListener('click', async () => {
@@ -1955,8 +1928,7 @@
           saveState();
           renderMemberPanel();
           notifyAdminAlert(`Verificación enviada por ${m.nombre} ${m.apellido} (${m.email})`);
-          await backupToGitHub(buildBackupPayload(), state.config);
-          notify('Verificación guardada correctamente.');
+          await syncPublicChangesWithFeedback('Verificación guardada.');
         } catch (err) {
           notify(err.message || 'Error al guardar la verificación.');
         }
@@ -2015,9 +1987,8 @@
           saveState();
           renderMemberPanel();
           renderAdminTabs();
-          notify('Comprobante enviado para verificación.');
           notifyAdminAlert(`Pago reportado (${reference} - ${amountText}) por ${record.memberName}`);
-          await backupToGitHub(buildBackupPayload(), state.config);
+          await syncPublicChangesWithFeedback('Comprobante enviado.');
         } catch (err) {
           notify(err.message || 'No se pudo enviar el comprobante.');
         }
@@ -2083,12 +2054,7 @@
 
         saveState();
         applyAppearanceAndBcv();
-        notify('Personalización aplicada y guardada.');
-        try {
-          await backupToGitHub(buildBackupPayload(), state.config);
-        } catch (e) {
-          console.warn(e);
-        }
+        await syncPublicChangesWithFeedback('Personalización guardada.');
       });
 
       document.getElementById('btnCreateCooperative').addEventListener('click', async () => {
@@ -2137,12 +2103,7 @@
         applyAppearanceAndBcv();
         renderAdminTabs();
         renderMemberPanel();
-        notify('Cooperativa agregada y publicada.');
-        try {
-          await backupToGitHub(buildBackupPayload(), state.config);
-        } catch (e) {
-          console.warn(e);
-        }
+        await syncPublicChangesWithFeedback('Cooperativa creada.');
       });
 
       document.getElementById('btnSaveAllConfig').addEventListener('click', async () => {
@@ -2154,7 +2115,7 @@
         if (!isNaN(rateVal) && rateVal > 0) c.bcvRate = rateVal;
 
         c.bgGif = document.getElementById('cfgBgGif').value.trim();
-        c.publicStateUrl = document.getElementById('cfgPublicStateUrl').value.trim();
+        c.publicStateUrl = document.getElementById('cfgPublicStateUrl').value.trim() || initialState.config.publicStateUrl;
         c.adminNotifyEmail = document.getElementById('cfgAdminNotifyEmail').value.trim();
         c.ejsService = document.getElementById('cfgEjsService').value.trim();
         c.ejsTemplate = document.getElementById('cfgEjsTemplate').value.trim();
@@ -2165,9 +2126,9 @@
         c.fbAppId = document.getElementById('cfgFbAppId').value.trim();
         c.cloudName = document.getElementById('cfgCloudName').value.trim();
         c.uploadPreset = document.getElementById('cfgUploadPreset').value.trim();
-        c.ghOwner = document.getElementById('cfgGhOwner').value.trim();
-        c.ghRepo = document.getElementById('cfgGhRepo').value.trim();
-        c.ghPath = document.getElementById('cfgGhPath').value.trim() || 'expedientes_cooperativas.json';
+        c.ghOwner = document.getElementById('cfgGhOwner').value.trim() || initialState.config.ghOwner;
+        c.ghRepo = document.getElementById('cfgGhRepo').value.trim() || initialState.config.ghRepo;
+        c.ghPath = document.getElementById('cfgGhPath').value.trim() || initialState.config.ghPath;
         c.ghToken = document.getElementById('cfgGhToken').value.trim();
 
         const newPin = document.getElementById('cfgSecretPin').value.trim();
@@ -2177,12 +2138,7 @@
         applyAppearanceAndBcv();
         renderMemberPanel();
         renderAdminTabs();
-        notify('Configuración guardada.');
-        try {
-          await backupToGitHub(buildBackupPayload(), state.config);
-        } catch (e) {
-          console.warn(e);
-        }
+        await syncPublicChangesWithFeedback('Configuración guardada.');
       });
 
       document.getElementById('btnBackupNow').addEventListener('click', async () => {
