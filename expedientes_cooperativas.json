@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T04:49:12.833Z",
+  "updatedAt": "2026-12-02T16:58:20.817Z",
   "members": {
     "breidimaracunacastillo@gmail.com": {
       "email": "breidimaracunacastillo@gmail.com",
@@ -141,6 +141,15 @@
     "bcvRate": 932.09,
     "announcementTitle": "Avisos Importante: De no llegar a completar a la fecha el numero de participantes, se iniciara TuTurnoAhorro minimo con (06) o (08) integrantes, revaluandose la cantidad a recibir.",
     "announcementText": "Bienvenidas a TuTurnoAhorra. Revisa los grupos disponibles, mantén tu perfil verificado y respeta las fechas de cada turno.\n\nSAN DE 100$ pagando 1000$ (Quincenal (cada 15 días)) — $100.00 • Cupos ocupados: 1/11\n\nOOPERATIVA NUEVO AÑO (Quincenal (cada 15 días)) — Bs 50.000,00 (Monto en Bs) • Cupos ocupados: 1/10",
-    "bgGif": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2U5Z2x0aW80eG56eG56eG56eG56eG56eG56eG56eG56eG56/26uf2JHNV0Tq3gK6A/giphy.gif"
+    "bgPreset": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2U5Z2x0aW80eG56eG56eG56eG56eG56eG56eG56eG56eG56/26uf2JHNV0Tq3gK6A/giphy.gif",
+    "bgGif": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2U5Z2x0aW80eG56eG56eG56eG56eG56eG56eG56eG56eG56/26uf2JHNV0Tq3gK6A/giphy.gif",
+    "colorTheme": "violet",
+    "fontFamily": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+    "welcomeTitle": "Bienvenidas a TuTurnoAhorra",
+    "welcomeIntro": "Creamos este espacio para organizar grupos de ahorro por turnos con claridad, acompañamiento y fechas definidas para cada etapa.",
+    "objectiveText": "Facilitar el ahorro colectivo ordenado por turnos para que cada participante alcance metas puntuales sin endeudamiento informal.",
+    "missionText": "Acompañar cada ciclo de ahorro con reglas claras, registro ordenado de turnos, verificación de comprobantes y respaldo transparente.",
+    "visionText": "Consolidar una comunidad de ahorro confiable y accesible donde el compromiso mutuo impulse el crecimiento personal y familiar.",
+    "commissionNote": "Se otorgan 3 días de gracia (del 15 al 18) para cancelar la cuota y la entrega al beneficiario se realiza el día 20 igualmente (del dia 30 al 3) y la entrega. Las comisiones o cargos administrativos aplican según lo informado en cada grupo o aviso."
   }
 }
