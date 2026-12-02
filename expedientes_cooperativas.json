@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T21:11:32.293Z",
+  "updatedAt": "2026-12-02T21:13:01.391Z",
   "members": {
     "breidimaracunacastillo@gmail.com": {
       "email": "breidimaracunacastillo@gmail.com",
@@ -142,11 +142,11 @@
   "payments": [],
   "publicConfig": {
     "bcvRate": 932.09,
-    "adminWhatsapp": "584140000000",
-    "pmBank": "Banco de Venezuela (0102)",
-    "pmPhone": "0414-0000000",
-    "pmId": "V-00000000",
-    "pmHolder": "TuTurnoAhorra",
+    "adminWhatsapp": "584261740865",
+    "pmBank": "Banco Provincial (0108)",
+    "pmPhone": "04167172744",
+    "pmId": "V-27888181",
+    "pmHolder": "Breidimar Acuña Castillo",
     "announcementTitle": "Avisos y Novedades",
     "announcementText": "Bienvenidas a TuTurnoAhorra. Revisa los grupos disponibles, mantén tu perfil verificado y respeta las fechas de cada turno.",
     "bgPreset": "https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&w=1400&q=80",
