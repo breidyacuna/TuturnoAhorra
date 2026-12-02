@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T16:58:20.817Z",
+  "updatedAt": "2026-12-02T16:58:38.541Z",
   "members": {
     "breidimaracunacastillo@gmail.com": {
       "email": "breidimaracunacastillo@gmail.com",
@@ -144,7 +144,7 @@
     "bgPreset": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2U5Z2x0aW80eG56eG56eG56eG56eG56eG56eG56eG56eG56/26uf2JHNV0Tq3gK6A/giphy.gif",
     "bgGif": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2U5Z2x0aW80eG56eG56eG56eG56eG56eG56eG56eG56eG56/26uf2JHNV0Tq3gK6A/giphy.gif",
     "colorTheme": "violet",
-    "fontFamily": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
+    "fontFamily": "\"Trebuchet MS\", \"Segoe UI\", sans-serif",
     "welcomeTitle": "Bienvenidas a TuTurnoAhorra",
     "welcomeIntro": "Creamos este espacio para organizar grupos de ahorro por turnos con claridad, acompañamiento y fechas definidas para cada etapa.",
     "objectiveText": "Facilitar el ahorro colectivo ordenado por turnos para que cada participante alcance metas puntuales sin endeudamiento informal.",
