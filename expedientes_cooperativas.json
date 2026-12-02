@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T03:58:15.458Z",
+  "updatedAt": "2026-12-02T03:59:31.087Z",
   "members": {},
   "cooperatives": [
     {
@@ -118,7 +118,7 @@
   ],
   "payments": [],
   "publicConfig": {
-    "bcvRate": 50,
+    "bcvRate": 932.09,
     "announcementTitle": "Avisos y Novedades",
     "announcementText": "Bienvenidas a TuTurnoAhorra. Revisa los grupos disponibles, mantén tu perfil verificado y respeta las fechas de cada turno.",
     "bgGif": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2U5Z2x0aW80eG56eG56eG56eG56eG56eG56eG56eG56eG56/26uf2JHNV0Tq3gK6A/giphy.gif"
