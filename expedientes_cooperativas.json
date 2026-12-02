@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T21:08:18.580Z",
+  "updatedAt": "2026-12-02T21:08:58.370Z",
   "members": {
     "breidimaracunacastillo@gmail.com": {
       "email": "breidimaracunacastillo@gmail.com",
@@ -26,6 +26,64 @@
     }
   },
   "cooperatives": [
+    {
+      "id": "COOP-2474",
+      "title": "SAN DE 1000$ PAGANDO 100$ MENSUAL",
+      "frequency": "Quincenal (cada 15 días)",
+      "currency": "USD",
+      "quotaAmount": 100,
+      "amountUsd": 100,
+      "amountBs": 0,
+      "totalSlots": 11,
+      "startDate": "2027-01-15",
+      "slots": [
+        {
+          "slotNumber": 1,
+          "email": ""
+        },
+        {
+          "slotNumber": 2,
+          "email": ""
+        },
+        {
+          "slotNumber": 3,
+          "email": ""
+        },
+        {
+          "slotNumber": 4,
+          "email": ""
+        },
+        {
+          "slotNumber": 5,
+          "email": ""
+        },
+        {
+          "slotNumber": 6,
+          "email": ""
+        },
+        {
+          "slotNumber": 7,
+          "email": ""
+        },
+        {
+          "slotNumber": 8,
+          "email": ""
+        },
+        {
+          "slotNumber": 9,
+          "email": ""
+        },
+        {
+          "slotNumber": 10,
+          "email": ""
+        },
+        {
+          "slotNumber": 11,
+          "email": ""
+        }
+      ],
+      "createdAt": "2/12/2026"
+    },
     {
       "id": "COOP-5267",
       "title": "COOPERATIVA NUEVO AÑO PARA RECIBIR 500MIL Bs Pagando 50MIL Bs Quincenal",
