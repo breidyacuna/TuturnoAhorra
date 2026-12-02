@@ -1,6 +1,19 @@
 {
-  "updatedAt": "2026-12-02T04:28:56.412Z",
-  "members": {},
+  "updatedAt": "2026-12-02T04:32:05.258Z",
+  "members": {
+    "breidimaracunacastillo@gmail.com": {
+      "email": "breidimaracunacastillo@gmail.com",
+      "nombre": "Breidimar",
+      "apellido": "Acuña Castillo",
+      "cedula": "V27888181",
+      "telefono": "04167172744",
+      "verifiedEmail": true,
+      "acceptedTerms": true,
+      "acceptedTermsAt": "2026-12-02T04:29:09.319Z",
+      "kycSubmitted": false,
+      "kycApproved": false
+    }
+  },
   "cooperatives": [
     {
       "id": "COOP-2014",
@@ -15,7 +28,8 @@
       "slots": [
         {
           "slotNumber": 1,
-          "email": ""
+          "email": "breidimaracunacastillo@gmail.com",
+          "assignedAt": "2026-12-02T04:32:04.696Z"
         },
         {
           "slotNumber": 2,
