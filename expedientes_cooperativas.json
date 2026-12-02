@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-02T03:56:31.534Z",
+  "updatedAt": "2026-12-02T03:58:15.458Z",
   "members": {},
   "cooperatives": [
     {
       "id": "COOP-2014",
-      "title": "SAN DE 100$  pagando 1000$",
+      "title": "SAN DE 1000$  pagando 100$ mensual",
       "frequency": "Quincenal (cada 15 días)",
       "currency": "USD",
       "quotaAmount": 100,
@@ -58,7 +58,8 @@
           "email": ""
         }
       ],
-      "createdAt": "1/12/2026"
+      "createdAt": "1/12/2026",
+      "quotaUsd": 100
     },
     {
       "id": "COOP-8000",
