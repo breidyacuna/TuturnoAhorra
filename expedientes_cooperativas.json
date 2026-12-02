@@ -1,155 +1,21 @@
 {
-  "updatedAt": "2026-12-02T17:28:47.926Z",
-  "members": {
-    "breidimaracunacastillo@gmail.com": {
-      "email": "breidimaracunacastillo@gmail.com",
-      "nombre": "Breidimar",
-      "apellido": "Acuña Castillo",
-      "cedula": "V27888181",
-      "telefono": "04167172744",
-      "verifiedEmail": true,
-      "acceptedTerms": true,
-      "acceptedTermsAt": "2026-12-02T04:29:09.319Z",
-      "kycSubmitted": true,
-      "kycApproved": false,
-      "occupation": "Empleada / Sector Público o Privado",
-      "workplace": "PR HERMES GUDIÑO",
-      "address": "Loma de Bonilla Sector Llano Abajo",
-      "currencyPref": "Bolívares (tasa BCV del día)",
-      "emergencyContact": "Eulicer Castillo 04261740865"
-    }
-  },
-  "cooperatives": [
-    {
-      "id": "COOP-2014",
-      "title": "SAN DE 1000$  pagando 100$ mensual",
-      "frequency": "Quincenal (cada 15 días)",
-      "currency": "USD",
-      "quotaAmount": 100,
-      "amountUsd": 100,
-      "amountBs": 0,
-      "totalSlots": 11,
-      "startDate": "2027-01-15",
-      "slots": [
-        {
-          "slotNumber": 1,
-          "email": "breidimaracunacastillo@gmail.com",
-          "assignedAt": "2026-12-02T04:32:04.696Z"
-        },
-        {
-          "slotNumber": 2,
-          "email": ""
-        },
-        {
-          "slotNumber": 3,
-          "email": ""
-        },
-        {
-          "slotNumber": 4,
-          "email": ""
-        },
-        {
-          "slotNumber": 5,
-          "email": ""
-        },
-        {
-          "slotNumber": 6,
-          "email": ""
-        },
-        {
-          "slotNumber": 7,
-          "email": ""
-        },
-        {
-          "slotNumber": 8,
-          "email": ""
-        },
-        {
-          "slotNumber": 9,
-          "email": ""
-        },
-        {
-          "slotNumber": 10,
-          "email": ""
-        },
-        {
-          "slotNumber": 11,
-          "email": ""
-        }
-      ],
-      "createdAt": "1/12/2026",
-      "quotaUsd": 100
-    },
-    {
-      "id": "COOP-8000",
-      "title": "COOPERATIVA NUEVO AÑO PARA RECIBIR 500,000.00 pagando",
-      "frequency": "Quincenal (cada 15 días)",
-      "currency": "BS",
-      "quotaAmount": 50000,
-      "amountUsd": 0,
-      "amountBs": 50000,
-      "totalSlots": 10,
-      "startDate": "2027-01-15",
-      "slots": [
-        {
-          "slotNumber": 1,
-          "email": "breidimaracunacastillo@gmail.com",
-          "assignedAt": "2026-12-02T04:32:09.538Z"
-        },
-        {
-          "slotNumber": 2,
-          "email": ""
-        },
-        {
-          "slotNumber": 3,
-          "email": ""
-        },
-        {
-          "slotNumber": 4,
-          "email": ""
-        },
-        {
-          "slotNumber": 5,
-          "email": ""
-        },
-        {
-          "slotNumber": 6,
-          "email": ""
-        },
-        {
-          "slotNumber": 7,
-          "email": ""
-        },
-        {
-          "slotNumber": 8,
-          "email": ""
-        },
-        {
-          "slotNumber": 9,
-          "email": ""
-        },
-        {
-          "slotNumber": 10,
-          "email": ""
-        }
-      ],
-      "createdAt": "1/12/2026"
-    }
-  ],
+  "updatedAt": "2026-12-02T18:53:19.201Z",
+  "members": {},
+  "cooperatives": [],
   "payments": [],
   "publicConfig": {
     "bcvRate": 932.09,
     "announcementTitle": "Avisos y Novedades",
-    "announcementText": "Bienvenidas a TuTurnoAhorra. Revisa los grupos disponibles, mantén tu perfil verificado y respeta las fechas de cada turno.\n\nNOTA IMPORTANTE:  De no llegar a completar a la fecha el numero de participantes, se iniciara TuTurnoAhorro minimo con (06) o (08) integrantes, revaluandose la cantidad a recibir.",
+    "announcementText": "Bienvenidas a TuTurnoAhorra. Revisa los grupos disponibles, mantén tu perfil verificado y respeta las fechas de cada turno.",
     "bgPreset": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2U5Z2x0aW80eG56eG56eG56eG56eG56eG56eG56eG56eG56/26uf2JHNV0Tq3gK6A/giphy.gif",
     "bgGif": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2U5Z2x0aW80eG56eG56eG56eG56eG56eG56eG56eG56eG56/26uf2JHNV0Tq3gK6A/giphy.gif",
     "colorTheme": "violet",
-    "fontFamily": "\"Trebuchet MS\", \"Segoe UI\", sans-serif",
+    "fontFamily": "\"Segoe UI\", system-ui, -apple-system, sans-serif",
     "welcomeTitle": "Bienvenidas a TuTurnoAhorra",
     "welcomeIntro": "Creamos este espacio para organizar grupos de ahorro por turnos con claridad, acompañamiento y fechas definidas para cada etapa.",
     "objectiveText": "Facilitar el ahorro colectivo ordenado por turnos para que cada participante alcance metas puntuales sin endeudamiento informal.",
     "missionText": "Acompañar cada ciclo de ahorro con reglas claras, registro ordenado de turnos, verificación de comprobantes y respaldo transparente.",
     "visionText": "Consolidar una comunidad de ahorro confiable y accesible donde el compromiso mutuo impulse el crecimiento personal y familiar.",
-    "commissionNote": "Se otorgan 3 días de gracia (del 15 al 18) para cancelar la cuota y la entrega al beneficiario se realiza el día 20 igualmente (del dia 30 al 3) y la entrega. Las comisiones o cargos administrativos aplican según lo informado en cada grupo o aviso."
+    "commissionNote": "Se otorgan 5 días de gracia (del 15 al 20) para cancelar la cuota y la entrega al beneficiario se realiza el día 20. Las comisiones o cargos administrativos aplican según lo informado en cada grupo o aviso."
   }
 }
