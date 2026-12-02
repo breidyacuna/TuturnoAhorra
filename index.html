@@ -803,9 +803,9 @@
         announcementText: 'Bienvenidas a TuTurnoAhorra. Revisa los grupos disponibles, mantén tu perfil verificado y respeta las fechas de cada turno.',
         publicStateUrl: '',
         adminNotifyEmail: '',
-        ejsService: '',
-        ejsTemplate: '',
-        ejsKey: '',
+        ejsService: 'service_y3z10jg',
+        ejsTemplate: 'templete_ehoj5m5',
+        ejsKey: 'UWTgN2hYYcFvt6eSd',
         fbApiKey: '',
         fbAuthDomain: '',
         fbProjectId: '',
@@ -826,10 +826,17 @@
         const raw = localStorage.getItem(STORE_KEY);
         if (!raw) return structuredClone(initialState);
         const parsed = JSON.parse(raw);
+        const savedCfg = parsed.config || {};
         return {
           ...structuredClone(initialState),
           ...parsed,
-          config: { ...initialState.config, ...(parsed.config || {}) },
+          config: {
+            ...initialState.config,
+            ...savedCfg,
+            ejsService: (savedCfg.ejsService || '').trim() || initialState.config.ejsService,
+            ejsTemplate: (savedCfg.ejsTemplate || '').trim() || initialState.config.ejsTemplate,
+            ejsKey: (savedCfg.ejsKey || '').trim() || initialState.config.ejsKey
+          },
           members: parsed.members || {},
           cooperatives: parsed.cooperatives || [],
           payments: parsed.payments || []
@@ -1611,7 +1618,8 @@
           document.getElementById('otpBox').classList.remove('hidden');
           notify('Código enviado. Revísalo e introdúcelo aquí.');
         } catch (err) {
-          notify('Error al solicitar código: ' + (err.message || 'revisa EmailJS'));
+          console.error('EmailJS error:', err);
+          notify('Error al solicitar código: ' + (err.text || err.message || 'revisa EmailJS'));
         }
       });
 
