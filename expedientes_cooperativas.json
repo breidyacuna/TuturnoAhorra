@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T04:32:05.258Z",
+  "updatedAt": "2026-12-02T04:32:09.799Z",
   "members": {
     "breidimaracunacastillo@gmail.com": {
       "email": "breidimaracunacastillo@gmail.com",
@@ -88,7 +88,8 @@
       "slots": [
         {
           "slotNumber": 1,
-          "email": ""
+          "email": "breidimaracunacastillo@gmail.com",
+          "assignedAt": "2026-12-02T04:32:09.538Z"
         },
         {
           "slotNumber": 2,
