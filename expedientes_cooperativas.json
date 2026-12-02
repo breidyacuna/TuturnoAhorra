@@ -1,37 +1,12 @@
 {
-  "updatedAt": "2026-12-02T19:32:00.000Z",
+  "updatedAt": "2026-12-02T19:43:17.963Z",
   "members": {},
-  "cooperatives": [
-    {
-      "id": "COOP-1001",
-      "title": "COOPERATIVA INICIAL",
-      "frequency": "Quincenal (cada 15 días)",
-      "currency": "BS",
-      "quotaAmount": 50000.00,
-      "amountUsd": 0,
-      "amountBs": 50000.00,
-      "totalSlots": 10,
-      "startDate": "2026-12-15",
-      "slots": [
-        { "slotNumber": 1, "email": "" },
-        { "slotNumber": 2, "email": "" },
-        { "slotNumber": 3, "email": "" },
-        { "slotNumber": 4, "email": "" },
-        { "slotNumber": 5, "email": "" },
-        { "slotNumber": 6, "email": "" },
-        { "slotNumber": 7, "email": "" },
-        { "slotNumber": 8, "email": "" },
-        { "slotNumber": 9, "email": "" },
-        { "slotNumber": 10, "email": "" }
-      ],
-      "createdAt": "2/12/2026"
-    }
-  ],
+  "cooperatives": [],
   "payments": [],
   "publicConfig": {
     "bcvRate": 932.09,
     "announcementTitle": "Avisos y Novedades",
-    "announcementText": "Escribe aquí el anuncio público que quieres que vean en incógnito y en otros teléfonos. Recuerda que las cuotas se cancelan del 15 al 20 y la entrega es el día 20.",
+    "announcementText": "Bienvenidas a TuTurnoAhorra. Revisa los grupos disponibles, mantén tu perfil verificado y respeta las fechas de cada turno.",
     "bgPreset": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2U5Z2x0aW80eG56eG56eG56eG56eG56eG56eG56eG56eG56/26uf2JHNV0Tq3gK6A/giphy.gif",
     "bgGif": "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2U5Z2x0aW80eG56eG56eG56eG56eG56eG56eG56eG56eG56/26uf2JHNV0Tq3gK6A/giphy.gif",
     "colorTheme": "violet",
